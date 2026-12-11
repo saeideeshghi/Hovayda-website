@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- Exact local artwork and sizing from the approved reference. */
 import Link from "next/link";
+import styles from "./mobile-menu.module.css";
 import { Navigation } from "./navigation";
 import type { HeaderProps } from "./site-header";
 export function HeaderMarkup({
@@ -251,30 +252,53 @@ export function HeaderMarkup({
         aria-label="منوی اصلی"
         tabIndex={-1}
       >
-        <div className="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
-        <div className="relative z-10 flex flex-col h-full">
-          <div className="relative px-4 pt-4 pb-4 flex justify-end">
-            <div className="absolute inset-x-0 top-4 flex justify-center pointer-events-none">
-              <img
-                src="/approved-home/logo-hoveyda.png"
-                alt="Hoveyda logo"
-                className="h-9 w-auto"
-              />
-            </div>
+        <div className={styles.backdrop}></div>
+        <div className={styles.panel}>
+          <div className={styles.brand}>
+            <img src="/approved-home/logo-hoveyda.png" alt="هویدا" />
             <button
-              onClick={closeOverlay}
-              id="menu-close"
-              className="inline-flex items-center justify-center rounded-full border border-white/30 bg-black/40 p-2"
               type="button"
+              id="menu-close"
+              onClick={closeOverlay}
+              className={styles.close}
+              aria-label="بستن منو"
             >
-              <span className="sr-only">{"بستن منو"}</span>
-              <span className="relative inline-block w-5 h-5">
-                <span className="absolute left-0 top-1/2 block w-5 h-0.5 bg-[#F8D838] -translate-y-1/2 rotate-45"></span>
-                <span className="absolute left-0 top-1/2 block w-5 h-0.5 bg-[#F8D838] -translate-y-1/2 -rotate-45"></span>
-              </span>
+              ×
             </button>
           </div>
           <Navigation pathname={pathname} presentation="mobile" onNavigate={closeOverlay} />
+          <div className={styles.actions}>
+            <button type="button" onClick={toggleTheme}>
+              <span className={styles.icon}>☾</span>
+              <span>{dark ? "حالت روشن" : "حالت تیره"}</span>
+            </button>
+            <button type="button" onClick={() => openOverlay("search")}>
+              <svg
+                className={styles.icon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.4"
+              >
+                <circle cx="10" cy="10" r="7.5" />
+                <path d="m16 16 6 6" />
+              </svg>
+              <span>جست و جو</span>
+            </button>
+            <button type="button" onClick={() => openOverlay("auth")}>
+              <svg
+                className={styles.icon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.4"
+              >
+                <circle cx="12" cy="6" r="4" />
+                <path d="M3 17c0-5 18-5 18 0v3c-3 3-15 3-18 0Z" />
+              </svg>
+              <span>ورود/ثبت نام</span>
+            </button>
+          </div>
         </div>
       </div>
     </header>

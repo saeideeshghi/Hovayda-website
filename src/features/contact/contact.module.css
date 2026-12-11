@@ -470,3 +470,32 @@
 .form :focus-visible {
   outline-color: #259086;
 }
+/* Shared contact columns keep both icons and labels on the same axes. */
+.channel {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  width: 260px;
+}
+.channel > span {
+  text-align: right;
+}
+.channel > img,
+.channel > svg {
+  width: 32px;
+  height: 32px;
+  justify-self: center;
+}
+.introduction,
+.formSection,
+.lower {
+  border: 0;
+}
+.form h2::before,
+.form h2::after {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .channel {
+    width: 320px;
+  }
+}

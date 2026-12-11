@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./mobile-menu.module.css";
 
 import { mainNavigationLinks as links } from "./navigation-links";
 
@@ -13,25 +14,20 @@ export function Navigation({ pathname, presentation, onNavigate }: NavigationPro
   const active = (href: string) => !href.includes("#") && currentPath === href;
   if (presentation === "mobile") {
     return (
-      <nav
-        aria-label="منوی موبایل"
-        className="flex-1 flex flex-col items-center justify-start px-8 pt-6 space-y-6 text-base"
-      >
+      <nav aria-label="منوی موبایل" className={styles.navigation}>
         {links.map(({ href, label }) => (
           <Link
             key={href}
             href={href}
             onClick={onNavigate}
             aria-current={active(href) ? "page" : undefined}
-            className={`group flex flex-col items-center gap-2 ${active(href) ? "text-[#F8D838]" : "text-slate-100"}`}
+            className={styles.link}
             data-mobile-nav-link=""
           >
-            <span className="group-hover:text-[#F8D838] transition-colors duration-200">
-              {label}
-            </span>
-            <span
-              className={`h-px w-28 rounded-full transition-colors duration-200 ${active(href) ? "bg-[#F8D838]/80" : "bg-[#F8D838]/30 group-hover:bg-[#F8D838]/80"}`}
-            />
+            <span>{label}</span>
+            <svg className={styles.chevron} viewBox="0 0 16 16" fill="none" stroke="currentColor">
+              <path d={active(href) ? "m3 6 5 5 5-5" : "m10 3-5 5 5 5"} />
+            </svg>
           </Link>
         ))}
       </nav>

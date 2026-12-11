@@ -1,0 +1,129 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: #17140fcc;
+  backdrop-filter: blur(9px);
+}
+.panel {
+  position: relative;
+  margin-inline-start: 0;
+  margin-inline-end: auto;
+  width: min(82vw, 310px);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #efefef;
+  color: #191919;
+  border: 0;
+  border-radius: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.brand {
+  position: relative;
+  flex-shrink: 0;
+  padding: 48px 40px 42px;
+}
+.brand img {
+  width: 72px;
+  height: auto;
+  filter: brightness(0);
+  margin-inline-end: 0;
+}
+.close {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 12px;
+  width: 32px;
+  height: 32px;
+  color: #155d57;
+  font-size: 26px;
+  border: 0;
+  background: transparent;
+}
+.navigation {
+  flex: 1 0 auto;
+  padding: 0 24px;
+}
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  border-bottom: 1px solid #f8d8384d;
+  color: inherit;
+  font-size: 18px;
+  transition: color 240ms ease;
+}
+.link:last-child {
+  border-bottom: 0;
+}
+.link[aria-current="page"],
+.link:hover {
+  color: #f8d838;
+}
+.chevron {
+  width: 16px;
+  height: 16px;
+  color: #a0a5a5;
+}
+.link[aria-current="page"] .chevron {
+  color: #f8d838;
+}
+.actions {
+  flex-shrink: 0;
+  margin: clamp(28px, 6vh, 70px) 24px 0;
+  border-top: 1px solid #f8d8384d;
+  padding: 24px 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.actions button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  color: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.icon {
+  width: 24px;
+  height: 24px;
+  color: #155d57;
+  font-size: 28px;
+  line-height: 24px;
+  text-align: center;
+}
+:global(.dark) .panel {
+  background: #272d30;
+  color: #f1f5f9;
+}
+:global(.dark) .brand img {
+  filter: none;
+}
+:global(.dark) .icon,
+:global(.dark) .close {
+  color: #5eead4;
+}
+@media (max-height: 740px) {
+  .brand {
+    padding-block: 28px;
+  }
+  .link {
+    min-height: 54px;
+  }
+  .actions {
+    margin-top: 24px;
+    padding-block: 16px;
+  }
+}
+.brand img {
+  transform: scale(1.8);
+  transform-origin: right center;
+}
+:global(.website-shell:has(#menu-toggle[aria-expanded="true"]) #chat-toggle) {
+  visibility: hidden;
+}
