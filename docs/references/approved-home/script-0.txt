@@ -1,0 +1,32 @@
+
+  const themeToggles = document.querySelectorAll(".theme-toggle");
+
+  if (themeToggles.length > 0) {
+    themeToggles.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const currentMode = btn.dataset.mode || "dark";
+        const nextMode = currentMode === "dark" ? "light" : "dark";
+
+        // روی همه دکمه‌ها (موبایل + دسکتاپ) اعمال کن
+        themeToggles.forEach((b) => {
+          b.dataset.mode = nextMode;
+
+          const moonIcon = b.querySelector('[data-icon="moon"]');
+          const sunIcon  = b.querySelector('[data-icon="sun"]');
+
+          if (!moonIcon || !sunIcon) return;
+
+          if (nextMode === "dark") {
+            moonIcon.classList.remove("hidden");
+            sunIcon.classList.add("hidden");
+          } else {
+            moonIcon.classList.add("hidden");
+            sunIcon.classList.remove("hidden");
+          }
+        });
+
+        // اگر بعداً تم واقعی dark/light خواستی:
+        // document.documentElement.classList.toggle("dark", nextMode === "dark");
+      });
+    });
+  }

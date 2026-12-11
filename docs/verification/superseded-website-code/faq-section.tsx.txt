@@ -1,0 +1,59 @@
+"use client";
+import { useEffect, useRef, type MouseEvent } from "react";
+import Link from "next/link";
+import styles from "./faq-section.module.css";
+export type FaqItem = Readonly<{id:string;question:string;mobileQuestion?:string;answer:string}>;
+export function FaqSection({items,headingId="faq-title"}:{items:readonly FaqItem[];headingId?:string}) {
+  const motions = useRef(new Map<HTMLDetailsElement, {animation:Animation;expanded:boolean}>());
+  useEffect(() => {
+    const running = motions.current;
+    return () => {for (const {animation} of running.values()) animation.cancel();running.clear();};
+  }, []);
+  function animate(detail:HTMLDetailsElement, expanded:boolean) {
+    const from = detail.getBoundingClientRect().height;
+    const previous = motions.current.get(detail);
+    if (previous) {previous.animation.onfinish=null;previous.animation.cancel();motions.current.delete(detail);}
+    detail.style.height="";
+    detail.style.overflow="";
+    const summary=detail.querySelector("summary")!;
+    summary.setAttribute("aria-expanded",String(expanded));
+    detail.dataset.expanded=String(expanded);
+    if(expanded) detail.open=true;
+    const css=getComputedStyle(detail);
+    const closed=summary.getBoundingClientRect().height+parseFloat(css.paddingTop)+parseFloat(css.paddingBottom)+parseFloat(css.borderTopWidth)+parseFloat(css.borderBottomWidth);
+    const to=expanded ? detail.getBoundingClientRect().height : closed;
+    const timing=getComputedStyle(document.documentElement).getPropertyValue("--motion-card").trim();
+    const duration=(parseFloat(timing) || 0)*(timing.endsWith("ms") ? 1 : 1000);
+    if(!duration){detail.open=expanded;return;}
+    detail.style.overflow="hidden";
+    const animation=detail.animate([{height:`${from}px`},{height:`${to}px`}],{duration,easing:"cubic-bezier(.2,.7,.2,1)"});
+    motions.current.set(detail,{animation,expanded});
+    animation.onfinish=()=>{
+      detail.open=expanded;
+      detail.style.height="";detail.style.overflow="";
+      motions.current.delete(detail);
+    };
+  }
+  function toggle(event:MouseEvent<HTMLElement>){
+    event.preventDefault();
+    const detail=event.currentTarget.parentElement as HTMLDetailsElement;
+    const expanded=!(motions.current.get(detail)?.expanded ?? detail.open);
+    if(expanded){
+      const siblings=detail.parentElement!.querySelectorAll<HTMLDetailsElement>("details");
+      for(const sibling of siblings) if(sibling!==detail && (motions.current.get(sibling)?.expanded ?? sibling.open)) animate(sibling,false);
+    }
+    animate(detail,expanded);
+  }
+  return <section className={styles.section} aria-labelledby={headingId}>
+    <div className={styles.heading}>
+      <h2 id={headingId}>سوالات متداول</h2>
+      <Link href="/faq" prefetch={false}>بیشتر بخوانید <span aria-hidden="true">‹</span></Link>
+    </div>
+    <div className={styles.questions}>
+      {items.map((item, index) => <details key={item.id} open={index === 0} className={styles.item}>
+        <summary onClick={toggle}><h3>{item.mobileQuestion?<><span className={styles.questionDesktop}>{item.question}</span><span className={styles.questionMobile}>{item.mobileQuestion}</span></>:item.question}</h3><span className={styles.chevron} aria-hidden="true"/></summary>
+        <p>{item.answer}</p>
+      </details>)}
+    </div>
+  </section>;
+}

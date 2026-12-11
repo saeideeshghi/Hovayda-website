@@ -1,0 +1,33 @@
+{
+  "darkExpertise": {
+    "title": "rgb(241, 245, 249)",
+    "copy": "oklab(0.868141 -0.00580492 -0.0189921)"
+  },
+  "ctaHover": "rgb(92, 201, 191)",
+  "footerHover": {
+    "color": "rgb(255, 224, 76)",
+    "marker": "50%"
+  },
+  "serviceGroup": {
+    "gap": 24,
+    "centerOffset": 0
+  },
+  "faq": [
+    {
+      "route": "/",
+      "question": "rgb(94, 234, 212)",
+      "answer": "rgb(94, 234, 212)"
+    },
+    {
+      "route": "/services",
+      "question": "rgb(94, 234, 212)",
+      "answer": "rgb(94, 234, 212)"
+    },
+    {
+      "route": "/contact",
+      "question": "rgb(94, 234, 212)",
+      "answer": "rgb(94, 234, 212)"
+    }
+  ],
+  "errors": []
+}

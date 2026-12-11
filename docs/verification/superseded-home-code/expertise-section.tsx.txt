@@ -1,0 +1,75 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useMediaQuery } from "@/components/website/use-media-query";
+import { featuredServices } from "@/features/services/featured-services";
+import styles from "./expertise-section.module.css";
+
+const ACTIVE_INTERVAL = 4500;
+export function ExpertiseSection() {
+  const desktop = useMediaQuery("(min-width: 75rem)");
+  return <section className={styles.section} aria-labelledby="expertise-title">
+    <div className={styles.heading}>
+      <h2 id="expertise-title">حوزه های تخصص هویدا</h2>
+      <Link href="/services" prefetch={false}>بیشتر ببینید <span aria-hidden="true">‹</span></Link>
+    </div>
+    <ServiceHighlights key={desktop ? "desktop" : "mobile"} desktop={desktop}/>
+  </section>;
+}
+function ServiceHighlights({ desktop }: { desktop: boolean }) {
+  const ordered = useMemo(() => desktop ? [...featuredServices] : [featuredServices[1], featuredServices[0]], [desktop]);
+  const [selected, setSelected] = useState<string>("brand");
+  const [hovering, setHovering] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  const viewport = useRef<HTMLDivElement>(null);
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const running = !hovering && !focused && visible && pageVisible && !reducedMotion;
+
+  function selectAdjacent(offset: number) {
+    setSelected(current => {
+      const index = ordered.findIndex(service => service.id === current);
+      return ordered[(index + offset + ordered.length) % ordered.length]?.id ?? current;
+    });
+  }
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), { threshold: 0.1 });
+    observer.observe(element);
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => { observer.disconnect(); document.removeEventListener("visibilitychange", updateVisibility); };
+  }, []);
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setInterval(() => setSelected(current => {
+      const index = ordered.findIndex(service => service.id === current);
+      return ordered[(index + 1) % ordered.length]?.id ?? current;
+    }), ACTIVE_INTERVAL);
+    return () => window.clearInterval(timer);
+  }, [running, ordered]);
+
+  return <div className={styles.carousel}
+    onPointerEnter={event => { if (event.pointerType === "mouse") setHovering(true); }}
+    onPointerLeave={() => setHovering(false)}
+    onFocusCapture={() => setFocused(true)}
+    onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
+    <button className={styles.next} type="button" aria-label="خدمت بعدی" onClick={() => selectAdjacent(1)}><Image src="/assets/services/chevron.svg" alt="" width={52} height={52}/></button>
+    <div ref={viewport} className={styles.viewport}>
+      <div className={styles.cards}>
+        {ordered.map(service => <article key={service.id} className={styles.card} data-service={service.id} data-outlined={service.outlined} data-active={selected === service.id}
+          onPointerEnter={event => { if (event.pointerType === "mouse") setSelected(service.id); }} onFocusCapture={() => setSelected(service.id)}>
+          <h3 className={styles.cardHeading}><button type="button" className={styles.select} aria-label={service.title} aria-pressed={selected === service.id} onClick={() => setSelected(service.id)}>
+            <span className={styles.icon}><Image src={`/assets/services/${service.icon}.svg`} alt="" width={service.iconWidth} height={service.iconHeight}/></span>
+            <span className={styles.cardTitle}>{service.title}</span>
+          </button></h3>
+          <div className={styles.details}><p>{service.description}</p><Link className={styles.more} href={service.href} prefetch={false}>بیشتر بدانید</Link></div>
+        </article>)}
+      </div>
+    </div>
+    <button className={styles.previous} type="button" aria-label="خدمت قبلی" onClick={() => selectAdjacent(-1)}><Image src="/assets/services/chevron.svg" alt="" width={52} height={52}/></button>
+  </div>;
+}

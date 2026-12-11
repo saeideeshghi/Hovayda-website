@@ -1,0 +1,43 @@
+import type { ArticleSummary } from "./contracts";
+export const featuredArticles = [
+  {
+    id: "content-strategy",
+    title: "چرا استراتژی محتوا قلب بازاریابی مدرن است؟",
+    topic: "استراتژی محتوا",
+    description:
+      "بسیاری از کسب‌وکارها باور دارند که چرا استراتژی محتوا قلب بازاریابی مدرن است و چطور روی نتایج اثر می‌گذارد.",
+    cover: "/assets/articles/content-strategy.webp",
+    href: "/blog/content-strategy",
+    mobile: true,
+  },
+  {
+    id: "visual-identity",
+    title: "چرا هر برند به هویت بصری منسجم نیاز دارد؟",
+    topic: "هویت بصری",
+    description:
+      "هویت بصری منسجم، تصویر برند را در ذهن مخاطب ماندگار می‌کند و به ارتباط روشن‌تر و اعتماد بیشتر کمک می‌کند.",
+    cover: "/assets/articles/visual-identity-finance.webp",
+    href: "/blog/visual-identity",
+    mobile: true,
+  },
+  {
+    id: "brand-positioning",
+    title: "چطور برندت را در ذهن مخاطب قفل می‌کنی؟",
+    topic: "جایگاه برند",
+    description:
+      "با شناخت مخاطب و بیان یک هویت مشخص، جایگاه برندت را بساز و در میان انتخاب‌های او ماندگار شو.",
+    cover: "/assets/articles/visual-identity.webp",
+    href: "/blog/brand-positioning",
+    mobile: false,
+  },
+  {
+    id: "creative-advertising",
+    title: "تبلیغات خلاقانه؛ هنر دیده شدن در دنیا",
+    topic: "تبلیغات خلاقانه",
+    description:
+      "با ایده‌ای خلاقانه و پیامی روشن، توجه مخاطب را جلب کن و فرصتی تازه برای دیده‌شدن برندت بساز.",
+    cover: "/assets/articles/creative-advertising.webp",
+    href: "/blog/creative-advertising",
+    mobile: true,
+  },
+] as const satisfies readonly ArticleSummary[];

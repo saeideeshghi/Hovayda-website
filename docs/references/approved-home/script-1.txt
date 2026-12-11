@@ -1,0 +1,281 @@
+
+  // وضعیت لاگین - بعدها به لاجیک واقعی وصل کن
+  let isLoggedIn = false;
+  const headerRowMobile = document.getElementById("header-row-mobile");
+  const headerRowDesktop = document.getElementById("header-row-desktop");
+
+  const heroSection = document.getElementById("hero-section");
+  const headerBg = document.getElementById("header-bg");
+
+  // منوی موبایل
+  const menuBtn = document.getElementById("menu-toggle");
+  const menuOverlay = document.getElementById("mobile-menu-overlay");
+  const menuClose = document.getElementById("menu-close");
+  const mobileLinks = document.querySelectorAll("[data-mobile-nav-link]");
+
+  function openMenu() {
+    if (menuOverlay) menuOverlay.classList.remove("hidden");
+  }
+
+  function closeMenu() {
+    if (menuOverlay) menuOverlay.classList.add("hidden");
+  }
+
+  if (menuBtn) menuBtn.addEventListener("click", openMenu);
+  if (menuClose) menuClose.addEventListener("click", closeMenu);
+  mobileLinks.forEach((link) => link.addEventListener("click", closeMenu));
+
+  // مودال جستجو (دسکتاپ + موبایل)
+  const desktopSearchBtn = document.getElementById("desktop-search-open");
+  const mobileSearchBtn = document.getElementById("mobile-search-open");
+  const searchOverlay = document.getElementById("search-overlay");
+  const searchCloseBtn = document.getElementById("search-close");
+
+  function openSearch() {
+    if (!searchOverlay) return;
+    searchOverlay.classList.remove("hidden");
+    document.body.classList.add("overflow-hidden");
+  }
+
+  function closeSearch() {
+    if (!searchOverlay) return;
+    searchOverlay.classList.add("hidden");
+    document.body.classList.remove("overflow-hidden");
+  }
+
+  if (desktopSearchBtn) desktopSearchBtn.addEventListener("click", openSearch);
+  if (mobileSearchBtn) mobileSearchBtn.addEventListener("click", openSearch);
+  if (searchCloseBtn) searchCloseBtn.addEventListener("click", closeSearch);
+
+  if (searchOverlay) {
+    searchOverlay.addEventListener("click", (e) => {
+      if (e.target === searchOverlay) closeSearch();
+    });
+  }
+
+  // مودال ورود / ثبت‌نام
+  const authOverlay = document.getElementById("auth-overlay");
+  const authOpenButtons = document.querySelectorAll("[data-auth-open]");
+  const authCloseBtn = document.getElementById("auth-close");
+  const authTabButtons = document.querySelectorAll("[data-auth-tab]");
+  const authLoginForm = document.getElementById("auth-form-login");
+  const authRegisterForm = document.getElementById("auth-form-register");
+
+  function openAuthModal(initialTab = "login") {
+    if (!authOverlay) return;
+    authOverlay.classList.remove("hidden");
+    document.body.classList.add("overflow-hidden");
+    setActiveAuthTab(initialTab);
+  }
+
+  function closeAuthModal() {
+    if (!authOverlay) return;
+    authOverlay.classList.add("hidden");
+    document.body.classList.remove("overflow-hidden");
+  }
+
+  function setActiveAuthTab(tab) {
+    authTabButtons.forEach((btn) => {
+      const target = btn.getAttribute("data-auth-tab");
+      const isActive = target === tab;
+
+      if (isActive) {
+        btn.classList.add("bg-[#259086]", "text-white", "shadow");
+        btn.classList.remove("text-slate-200");
+      } else {
+        btn.classList.remove("bg-[#259086]", "text-white", "shadow");
+        btn.classList.add("text-slate-200");
+      }
+    });
+
+    if (!authLoginForm || !authRegisterForm) return;
+    if (tab === "login") {
+      authLoginForm.classList.remove("hidden");
+      authRegisterForm.classList.add("hidden");
+    } else {
+      authRegisterForm.classList.remove("hidden");
+      authLoginForm.classList.add("hidden");
+    }
+  }
+
+  authOpenButtons.forEach((btn) => {
+    btn.addEventListener("click", () => openAuthModal("login"));
+  });
+
+  if (authCloseBtn) {
+    authCloseBtn.addEventListener("click", closeAuthModal);
+  }
+
+  if (authOverlay) {
+    authOverlay.addEventListener("click", (e) => {
+      if (e.target === authOverlay) {
+        closeAuthModal();
+      }
+    });
+  }
+
+  authTabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-auth-tab") || "login";
+      setActiveAuthTab(target);
+    });
+  });
+
+  // ESC برای بستن مودال‌ها/اوورلی‌ها
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAuthModal();
+      closeSearch();
+      if (menuOverlay) menuOverlay.classList.add("hidden");
+      if (chatPanel) chatPanel.classList.add("hidden");
+    }
+  });
+
+  // منوی کاربر (اگر لاگین باشد)
+  const userMenuTriggers = document.querySelectorAll("[data-user-menu-trigger]");
+  const userMenus = document.querySelectorAll("#user-menu-mobile, #user-menu-desktop");
+
+  function closeAllUserMenus() {
+    userMenus.forEach((menu) => {
+      menu.classList.add("hidden");
+    });
+  }
+
+  userMenuTriggers.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const targetId = btn.getAttribute("data-user-menu-target");
+      const menuEl = targetId ? document.getElementById(targetId) : null;
+
+      if (!menuEl) {
+        openAuthModal("login");
+        return;
+      }
+
+      if (!isLoggedIn) {
+        openAuthModal("login");
+      } else {
+        const isHidden = menuEl.classList.contains("hidden");
+        closeAllUserMenus();
+        if (isHidden) {
+          menuEl.classList.remove("hidden");
+        }
+      }
+    });
+  });
+
+  document.addEventListener("click", () => {
+    closeAllUserMenus();
+  });
+
+  userMenus.forEach((menu) => {
+    menu.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+  });
+
+  // چت آنلاین - فقط بعد از تمام‌شدن هرو نمایش داده شود
+  const chatToggle = document.getElementById("chat-toggle");
+  const chatPanel = document.getElementById("chat-panel");
+  const chatClose = document.getElementById("chat-close");
+
+
+// اگر قبلاً chatToggle و chatPanel تعریف کردی، همونو نگه دار
+// const chatToggle = document.getElementById("chat-toggle");
+// const chatPanel  = document.getElementById("chat-panel");
+
+function updateOnScroll() {
+  if (!heroSection) return;
+
+  const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+  const scrollY = window.scrollY || window.pageYOffset;
+  const pastHero = scrollY > heroBottom - 80;
+
+  // نمایش دکمه چت بعد از Hero (اگر داری)
+  if (typeof chatToggle !== "undefined") {
+    if (pastHero) {
+      chatToggle.classList.remove("hidden");
+    } else {
+      chatToggle.classList.add("hidden");
+      if (typeof chatPanel !== "undefined" && chatPanel) {
+        chatPanel.classList.add("hidden");
+      }
+    }
+  }
+
+  // بک‌گراند و فاصله هدر: شفاف + فاصله قبل از Hero، شیشه‌ای + بدون فاصله بعدش
+  if (headerBg) {
+    if (pastHero) {
+      headerBg.classList.add(
+        "bg-[#363535]/50",
+        "backdrop-blur-[20px]",
+        "shadow-md",
+        "border-white/10"
+      );
+      headerBg.classList.remove(
+        "bg-transparent",
+        "border-transparent",
+        "backdrop-blur-0",
+        "mt-2"          // فاصله از بالا حذف شود
+      );
+    } else {
+      headerBg.classList.add(
+        "bg-transparent",
+        "border-transparent",
+        "backdrop-blur-0",
+        "mt-2"          // قبل از Hero کمی از بالا فاصله داشته باشد
+      );
+      headerBg.classList.remove(
+        "bg-[#363535]/50",
+        "backdrop-blur-[20px]",
+        "shadow-md",
+        "border-white/10"
+      );
+    }
+  }
+
+  // ارتفاع هدر موبایل
+  if (headerRowMobile) {
+    if (pastHero) {
+      headerRowMobile.classList.remove("py-3");
+      headerRowMobile.classList.add("py-2");
+    } else {
+      headerRowMobile.classList.remove("py-2");
+      headerRowMobile.classList.add("py-3");
+    }
+  }
+
+  // ارتفاع هدر دسکتاپ
+  if (headerRowDesktop) {
+    if (pastHero) {
+      headerRowDesktop.classList.remove("py-4");
+      headerRowDesktop.classList.add("py-2");
+    } else {
+      headerRowDesktop.classList.remove("py-2");
+      headerRowDesktop.classList.add("py-4");
+    }
+  }
+}
+
+window.addEventListener("scroll", updateOnScroll);
+window.addEventListener("load", updateOnScroll);
+window.addEventListener("resize", updateOnScroll);
+
+
+  if (chatToggle && chatPanel) {
+    chatToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      chatPanel.classList.toggle("hidden");
+    });
+  }
+
+  if (chatClose && chatPanel) {
+    chatClose.addEventListener("click", (e) => {
+      e.stopPropagation();
+      chatPanel.classList.add("hidden");
+    });
+  }
+
+  if (chatPanel) {
+    chatPanel.addEventListener("click", (e) => e.stopPropagation());
+  }

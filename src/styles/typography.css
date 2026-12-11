@@ -1,0 +1,43 @@
+@layer tokens {
+  :root {
+    --font-body: ApprovedPeyda, system-ui, sans-serif;
+    --font-display: ApprovedKalameh, system-ui, sans-serif;
+    --font-script: ApprovedDanstevis, cursive;
+    --font-card-copy: ApprovedKalameh, system-ui, sans-serif;
+    --site-type-hero: 28px;
+    --site-type-hero-body: 14px;
+    --site-type-section: 24px;
+    --site-type-body: 14px;
+    --site-type-control: 14px;
+    --site-type-small: 12px;
+    --site-type-panel: 13px;
+    --site-type-intro: 20px;
+    --site-type-phone: 16px;
+    --site-type-card-title: 14px;
+    --site-type-card-copy: 13px;
+    --leading-section-title: 1.4;
+  }
+  @media (min-width: 40rem) {
+    :root {
+      --site-type-hero: 36px;
+      --site-type-hero-body: 16px;
+    }
+  }
+  @media (min-width: 48rem) {
+    :root {
+      --site-type-section: 30px;
+      --site-type-body: 15px;
+      --site-type-control: 15px;
+      --site-type-small: 14px;
+      --site-type-panel: 15px;
+      --site-type-card-title: 15px;
+      --site-type-card-copy: 14px;
+    }
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --site-type-hero: 54px;
+      --site-type-hero-body: 22px;
+    }
+  }
+}

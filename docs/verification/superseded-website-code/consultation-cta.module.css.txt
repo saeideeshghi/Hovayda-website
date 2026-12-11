@@ -1,0 +1,27 @@
+@layer components {
+  .section {position:relative;isolation:isolate;overflow:clip;min-block-size:11.75rem;background:#686865;color:#fff;text-align:center;padding:3.5rem 1.5rem 2.5rem;}
+  .background {position:absolute;z-index:-2;inline-size:51.085rem;max-inline-size:none;block-size:28.673rem;inset-inline-start:calc(50% - 28.1rem);inset-block-start:-9.648rem;object-fit:cover;filter:blur(10px);}
+  .section::before {content:"";position:absolute;z-index:-1;inset:0;background:url('/assets/cta/overlay-mobile.svg') center/100% 100% no-repeat;transform:scaleY(-1);}
+  .section h2 {display:flex;align-items:center;justify-content:center;gap:.25em;font-family:var(--font-script);font-size:var(--text-bottom-cta);font-weight:400;line-height:1.4;}
+  .section h2 span {color:var(--color-brand-yellow);}
+  .section h2::before,.section h2::after {content:"";inline-size:1.625rem;block-size:1px;background:var(--color-brand-yellow);opacity:.5;flex-shrink:0;margin-inline:.5rem;}
+  .link {display:flex;align-items:center;justify-content:center;gap:.5rem;width:fit-content;margin-inline:auto;margin-block-start:1.875rem;color:var(--color-brand-yellow);font-size:var(--text-bottom-cta-link);font-weight:700;line-height:1.5;text-decoration:none;}
+  .link img {inline-size:1.375rem;block-size:1.375rem;}
+  .link {transition:color var(--motion-card) var(--motion-ease);}
+  .phone {position:relative;display:grid;}
+  .phone img {grid-area:1/1;transition:opacity var(--motion-card) var(--motion-ease);}
+  .phone .phoneHover {opacity:0;}
+  .link:hover,.link:focus-visible {color:var(--color-consultation-hover);}
+  .link:hover .phoneHover,.link:focus-visible .phoneHover {opacity:1;}
+  .link:hover .phoneDefault,.link:focus-visible .phoneDefault {opacity:0;}
+  @media(max-width:23rem){.section {padding-inline:1rem;}.section h2 {font-size:var(--text-bottom-cta);}.section h2::before,.section h2::after {inline-size:.75rem;margin-inline:.25rem;}}
+  @media(min-width:75rem){
+    .section {min-block-size:16rem;padding-block:3.5rem;}
+    .background {inline-size:104%;block-size:auto;aspect-ratio:1496.6/840;inset-inline-start:-2%;inset-block-start:calc(-293.17 / 1440 * 100vw);}
+    .section::before {background-image:url('/assets/cta/overlay-desktop.svg');}
+    .section h2 {line-height:1.1;}
+    .section h2::before,.section h2::after {inline-size:4.25rem;margin-inline:1.5rem;}
+    .link {gap:.75rem;margin-block-start:2rem;}
+    .link img {inline-size:2rem;block-size:2rem;}
+  }
+}

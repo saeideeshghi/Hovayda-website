@@ -1,0 +1,51 @@
+import type { ServiceSummary } from "./contracts";
+export const featuredServices = [
+  {
+    id: "brand",
+    title: "مسیر رشد برند شما",
+    description:
+      "ما مسیر رشد برندتان را شفاف می‌کنیم؛ از شناخت دقیق بازار تا تعریف هویت و برنامه‌ریزی قدم به قدم برای رسیدن به جایگاهی که لایقش هستید",
+    icon: "target",
+    iconWidth: 176,
+    iconHeight: 172,
+    href: "/services#brand-growth",
+    mobile: true,
+    outlined: false,
+  },
+  {
+    id: "content",
+    title: "تولید محتوای اثر گذار",
+    description:
+      "محتوایی طراحی می‌کنیم که هم هویت برندتان را نشان دهد، هم مخاطب را جذب کند و هم شما را در ذهن او ماندگار نگه دارد",
+    icon: "content",
+    iconWidth: 153,
+    iconHeight: 122,
+    href: "/services#content",
+    mobile: true,
+    outlined: true,
+  },
+  {
+    id: "search",
+    title: "صدر نتایج گوگل",
+    description:
+      "سایت شما را از نظر فنی بهینه می‌کنیم. محتوا و کلمات کلیدی‌تان را هدفمند می‌سازیم. با تحلیل و اصلاح مداوم، جایگاه‌تان در گوگل بالا می‌رود",
+    icon: "google",
+    iconWidth: 180,
+    iconHeight: 180,
+    href: "/services#seo",
+    mobile: false,
+    outlined: false,
+  },
+  {
+    id: "support",
+    title: "پشتیبانی 24 ساعته",
+    description:
+      "عملکرد برند، سایت یا محتوا را به‌صورت مداوم بررسی می‌کنیم و با تحلیل داده‌ها مسیر رشد را اصلاح می‌کنیم تا همیشه در بهترین حالت دیده شوید.",
+    icon: "support",
+    iconWidth: 180,
+    iconHeight: 180,
+    href: "/services#support",
+    mobile: false,
+    outlined: true,
+  },
+] as const satisfies readonly ServiceSummary[];

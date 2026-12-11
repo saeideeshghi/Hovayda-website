@@ -1,0 +1,7 @@
+import localFont from "next/font/local";
+export const peyda = localFont({ src: [{ path: "../assets/fonts/peyda-regular.ttf", weight: "400" }, { path: "../assets/fonts/peyda-medium.ttf", weight: "500" }, { path: "../assets/fonts/peyda-semibold.ttf", weight: "600" },
+    { path: "../assets/fonts/peyda-bold.ttf", weight: "700" },
+    { path: "../assets/fonts/peyda-extrabold.ttf", weight: "800" }], variable: "--font-peyda", display: "swap" });
+export const dastNevis = localFont({ src: "../assets/fonts/dast-nevis.otf", weight: "400", variable: "--font-dast-nevis", display: "swap" });
+
+export const kalameh = localFont({src:"../assets/fonts/kalameh-regular.ttf",weight:"400",variable:"--font-kalameh",display:"swap",preload:false});

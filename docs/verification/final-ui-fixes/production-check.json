@@ -1,0 +1,31 @@
+{
+  "frame": {
+    "width": 262,
+    "strokeWidth": "262px"
+  },
+  "services": {
+    "topInset": 32,
+    "gap": 24,
+    "labelOffset": 0
+  },
+  "menu": [
+    "صفحه اصلی",
+    "خدمات",
+    "تماس با ما",
+    "سوالات متداول",
+    "نمونه کارها",
+    "درباره ما",
+    "تعرفه‌ها"
+  ],
+  "overflow": false,
+  "focus": {
+    "outline": "none",
+    "border": "rgb(37, 144, 134)",
+    "shadow": "rgba(37, 144, 134, 0.25) 0px 0px 0px 2px"
+  },
+  "faq": {
+    "height": "1px",
+    "gradient": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(94, 234, 212, 0.4) 28.85%, rgba(94, 234, 212, 0.4) 64.9%, rgba(0, 0, 0, 0) 100%)"
+  },
+  "errors": []
+}

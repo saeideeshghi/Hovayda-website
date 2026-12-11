@@ -1,0 +1,39 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, type KeyboardEvent } from "react";
+import { ThemeToggle } from "./theme-toggle";
+import styles from "./site-header.module.css";
+const navigation = [{ label: "صفحه اصلی", href: "/" }, { label: "خدمات", href: "/services" }, { label: "نمونه کار ها", href: "/projects" }, { label: "درباره ما", href: "/about" }, { label: "تماس با ما", href: "/contact" }, { label: "تعرفه ها", href: "/pricing" }] as const;
+export function SiteHeader() {
+    const pathname = usePathname();
+    const isActive = (href:string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+    const dialog = useRef<HTMLDialogElement>(null);
+    const trigger = useRef<HTMLButtonElement>(null);
+    useEffect(() => { const el = dialog.current; if (!el)
+        return; const restore = () => { document.body.style.overflow = ""; trigger.current?.focus(); }; el.addEventListener("close", restore); return () => { el.removeEventListener("close", restore); document.body.style.overflow = ""; }; }, []);
+    const openMenu = () => { dialog.current?.showModal(); document.body.style.overflow = "hidden"; };
+    const closeMenu = () => dialog.current?.close();
+    const containFocus = (event: KeyboardEvent<HTMLDialogElement>) => {
+        if (event.key !== "Tab") return;
+        const controls = [...event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not(:disabled)')].filter(el => el.getClientRects().length > 0);
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (!first || !last) return;
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault(); first.focus();
+        }
+    };
+
+    return <header className={styles.header}>
+    <Link href="/" aria-label="هویدا، صفحه اصلی" className={styles.logo}><Image src="/assets/brand/logo.png" alt="هویدا" width={141} height={141}/></Link>
+    <nav className={styles.navigation} aria-label="منوی اصلی">{navigation.map(item => <Link key={item.href} href={item.href} prefetch={false} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}</Link>)}</nav>
+    <div data-header-actions className={styles.actions}><button type="button" className={styles.search} disabled aria-label="جست‌وجو؛ به‌زودی"><Image src="/assets/icons/search.svg" alt="" width={32} height={32}/></button><span className={styles.divider} aria-hidden="true"/><ThemeToggle className={styles.themeDesktop}/><button type="button" className={styles.login} disabled title="ورود و ثبت‌نام به‌زودی"><Image className={styles.person} src="/assets/icons/person.svg" alt="" width={36} height={36}/><span>ورود/ثبت نام</span></button></div>
+    <button ref={trigger} type="button" className={styles.menuTrigger} onClick={openMenu} aria-label="باز کردن منو" aria-haspopup="dialog" aria-controls="mobile-navigation"><Image src="/assets/icons/menu.svg" alt="" width={36} height={36}/></button>
+    <dialog onKeyDown={containFocus} ref={dialog} id="mobile-navigation" aria-label="منوی موبایل" className={styles.dialog} onClick={event => { if (event.target === event.currentTarget)
+        closeMenu(); }}><div className={styles.drawer}><button type="button" className={styles.close} onClick={closeMenu} aria-label="بستن منو">×</button><Image src="/assets/brand/logo-dark.png" alt="هویدا" width={141} height={141} className={styles.drawerLogo}/><nav aria-label="منوی موبایل">{navigation.map(item => <Link key={item.href} href={item.href} prefetch={false} onClick={closeMenu} aria-current={isActive(item.href) ? "page" : undefined}>{item.label}<span aria-hidden="true">{isActive(item.href) ? "⌄" : "‹"}</span></Link>)}</nav><div data-menu-utilities className={styles.utilities}><ThemeToggle showLabel/><button disabled><Image src="/assets/icons/search.svg" alt="" width={24} height={24}/><span>جست و جو</span></button><button disabled><Image src="/assets/icons/person.svg" alt="" width={24} height={24}/><span>ورود/ثبت نام</span></button></div></div></dialog>
+    </header>;
+}

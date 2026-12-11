@@ -1,0 +1,17 @@
+import Image from "next/image";
+import { SiteHeader } from "@/components/website/site-header";
+import styles from "./home-hero.module.css";
+export function HomeHero() {
+    return <section className={styles.hero} aria-labelledby="hero-title">
+    <picture className={styles.media}><source media="(min-width:75rem)" srcSet="/assets/home/hero-desktop.webp"/>
+    {/* Art-directed picture selects one local LCP photograph. */}
+    <img src="/assets/home/hero-mobile.webp" alt="" width={440} height={956} fetchPriority="high" loading="eager"/></picture>
+    <SiteHeader />
+    <div className={styles.main}><div className={styles.copy}>
+    <p className={styles.script}><span>هویدا</span>،معمار ظهور برند تو !</p>
+    <h1 id="hero-title" className={styles.title}><span>دیده شدن اتفاقی نیست، <strong>انتخابه</strong></span></h1>
+    <p className={styles.description}>هیچ برندی تصادفی دیده نمی‌شود، همه چیز با انتخاب درست شروع می‌شود. هویدا به تو کمک می‌کند تا برندت را متمایز کنی، مسیرت را مشخص کنی و با حرفه‌ای‌ها در یک سطح دیده شوی. همین حالا اقدام کن و فرصتت برای دیده شدن را از دست نده .</p>
+    </div></div>
+    <a className={styles.consultation} href="/contact"><span>مشاوره ی رایگان</span><Image src="/assets/icons/phone.svg" alt="" width={58} height={58}/></a>
+    </section>;
+}

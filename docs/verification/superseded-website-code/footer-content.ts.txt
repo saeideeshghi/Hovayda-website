@@ -1,0 +1,23 @@
+export const footerLinks = [
+  [
+    {label:"خدمات",href:"/services"},
+    {label:"نمونه کار ها",href:"/projects"},
+    {label:"درباره ی ما",href:"/about"},
+    {label:"تماس با ما",href:"/contact"},
+  ],
+  [
+    {label:"مقالات",href:"/blog"},
+    {label:"دوره های آموزشی",href:"/courses"},
+    {label:"همکاری با ما",href:"/careers"},
+    {label:"شرایط و قوانین",href:"/terms"},
+  ],
+] as const;
+
+// Account URLs will be supplied later; no placeholder destinations are published.
+export const footerSocials: readonly {id:string;label:string;href:string|null}[] = [
+  {id:"instagram",label:"اینستاگرام",href:null},
+  {id:"telegram",label:"تلگرام",href:null},
+  {id:"whatsapp",label:"واتساپ",href:null},
+];
+
+export const footerContact = {phoneLabel:"051-97767101",phoneHref:"tel:+985197767101"} as const;

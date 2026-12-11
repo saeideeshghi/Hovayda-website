@@ -1,0 +1,20 @@
+@layer components {
+.section { padding-block:var(--section-space); color:var(--color-text); background:var(--color-page); text-align:center; }
+.section h2 { font-size:var(--text-section-title); font-weight:700; line-height:var(--leading-section-title); margin:0; }
+.tagline { display:flex; align-items:center; justify-content:center; gap:1.5rem; font-family:var(--font-script); font-size:var(--text-why-script); line-height:1.5; color:var(--color-brand-teal); margin-block-start:var(--why-tagline-gap); }
+.description { inline-size:var(--content-width); margin-inline:auto; margin-block-start:var(--why-description-gap); font-family:var(--font-card-copy); font-size:var(--text-why-body); line-height:var(--leading-why-body); text-align:justify; }
+.cta { position:relative; display:flex; align-items:center; justify-content:flex-start; gap:1.5rem; inline-size:var(--why-button-width); max-inline-size:calc(100% - 6rem); min-block-size:var(--why-button-height); padding-inline:var(--why-button-inset) 1.25rem; margin-inline:auto; margin-block-start:var(--why-cta-gap); background-image:url('/assets/home/why-button.svg'); background-size:100% 100%; color:#f9fafb; font-size:var(--text-why-button); font-weight:800; text-decoration:none; isolation:isolate; }
+.cta>span {white-space:nowrap;}
+/* Overlay uses the original silhouette; the mascot is never recolored. */
+.cta::before {content:"";position:absolute;inset:0;z-index:-1;background-color:var(--color-action-hover);mask-image:url('/assets/home/why-button.svg');mask-size:100% 100%;opacity:0;}
+.cta:hover::before,.cta:focus-visible::before {opacity:1;}
+.arrow { inline-size:var(--why-arrow-width); block-size:auto; }
+.mascot { position:absolute; inset-inline-start:var(--why-mascot-inset); inset-block-start:var(--why-mascot-top); inline-size:var(--why-mascot-size); block-size:var(--why-mascot-size); pointer-events:none; }
+@media (min-width:75rem) {
+.cta {padding-inline-end:1.5rem;}
+
+
+.tagline::before,.tagline::after { content:""; inline-size:2.75rem; block-size:1px; background:currentColor; }
+}
+@media (max-width:23rem) { .cta {max-inline-size:calc(100% - 4.5rem);gap:.5rem;} }
+}

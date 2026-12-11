@@ -1,0 +1,69 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { useMediaQuery } from "@/components/website/use-media-query";
+import { featuredArticles } from "@/features/articles/featured-articles";
+import styles from "./articles-section.module.css";
+export function ArticlesSection() {
+  const desktop = useMediaQuery("(min-width: 64rem)");
+  const tablet = useMediaQuery("(min-width: 40rem)");
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  const [interacting, setInteracting] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [start, setStart] = useState(0);
+  const touchStart = useRef<{x:number;y:number} | null>(null);
+  const count = desktop ? 3 : tablet ? 2 : 1;
+  const visibleArticles = Array.from({length:count}, (_, index) => featuredArticles[(start + index) % featuredArticles.length]!);
+  function selectAdjacent(offset: number) {
+    setStart(current => (current + offset + featuredArticles.length) % featuredArticles.length);
+    setSelected(null);
+  }
+  useEffect(() => {
+    const element = sectionRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), {threshold:.1});
+    observer.observe(element);
+    const sync = () => setPageVisible(!document.hidden);
+    sync();document.addEventListener("visibilitychange", sync);
+    return () => {observer.disconnect();document.removeEventListener("visibilitychange", sync);};
+  }, []);
+  useEffect(() => {
+    if (desktop || reducedMotion || !visible || !pageVisible || interacting || focused || selected !== null) return;
+    const timer = window.setInterval(() => setStart(current => (current + 1) % featuredArticles.length),4500);
+    return () => window.clearInterval(timer);
+  }, [desktop,reducedMotion,visible,pageVisible,interacting,focused,selected]);
+  return <section ref={sectionRef}
+    onPointerEnter={event => {if(event.pointerType === "mouse") setInteracting(true);}}
+    onFocusCapture={() => setFocused(true)}
+    onBlurCapture={event => {if(!event.currentTarget.contains(event.relatedTarget)) setFocused(false);}}
+    className={styles.section} aria-labelledby="articles-title" onPointerLeave={() => {setSelected(null);setInteracting(false);}}>
+    <div className={styles.heading}><h2 id="articles-title">مقالات</h2><Link href="/blog" prefetch={false}>بیشتر بخوانید <span aria-hidden="true">‹</span></Link></div>
+    <div className={styles.gallery}>
+      <button type="button" className={styles.next} aria-label="مقاله بعدی" onClick={() => selectAdjacent(1)}><Image src="/assets/services/chevron.svg" alt="" width={42} height={42}/></button>
+      <div key={start} className={styles.cards}
+        onTouchStart={event => {const point=event.touches[0];if(point) touchStart.current={x:point.clientX,y:point.clientY};}}
+        onTouchEnd={event => {const point=event.changedTouches[0];const origin=touchStart.current;touchStart.current=null;if(!point||!origin)return;const dx=point.clientX-origin.x;const dy=point.clientY-origin.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))selectAdjacent(dx>0?1:-1);}}>
+        {visibleArticles.map(article => <article key={article.id} className={styles.card} data-article={article.id}
+          data-active={selected === article.id}
+          onPointerEnter={event => { if (desktop && event.pointerType === "mouse") setSelected(article.id); }}>
+          <h3 className={styles.title}><Link href={article.href} prefetch={false}>{article.title}</Link></h3>
+          <Link className={styles.imageLink} href={article.href} prefetch={false} aria-label={`خواندن مقاله: ${article.title}`}
+            onClick={event => { if (!desktop && selected !== article.id) { event.preventDefault(); setSelected(article.id); } }}>
+            <Image className={styles.cover} src={article.cover} alt="" fill sizes="(min-width:1024px) 336px, (min-width:640px) 45vw, calc(100vw - 32px)"/>
+            <span className={styles.overlay}>
+              <span className={styles.topic}>{article.topic}</span>
+              <span className={styles.excerpt}>{article.description}</span>
+              <span className={styles.readMore}>بیشتر بدانید <span aria-hidden="true">‹</span></span>
+            </span>
+          </Link>
+        </article>)}
+      </div>
+      <button type="button" className={styles.previous} aria-label="مقاله قبلی" onClick={() => selectAdjacent(-1)}><Image src="/assets/services/chevron.svg" alt="" width={42} height={42}/></button>
+    </div>
+  </section>;
+}

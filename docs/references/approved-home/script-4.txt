@@ -1,0 +1,82 @@
+
+  // آکاردئون سوالات متداول
+  function initHoveydaFaqAccordion() {
+    const faqItems = document.querySelectorAll("[data-faq-item]");
+    if (!faqItems.length) return;
+
+    faqItems.forEach((item, index) => {
+      const btn = item.querySelector("[data-faq-trigger]");
+      const body = item.querySelector("[data-faq-body]");
+      const icon = item.querySelector(".faq-icon");
+      const separator = item.querySelector("[data-faq-separator]");
+      if (!btn || !body || !icon) return;
+
+      const closeItem = () => {
+        body.style.maxHeight = "0px";
+        body.classList.add("opacity-0");
+        body.classList.remove("text-[#155D57]");
+        body.classList.add("text-slate-600");
+
+        btn.classList.remove("text-[#155D57]");
+        btn.classList.add("text-[#191818]");
+
+        icon.classList.remove("text-emerald-600");
+        icon.classList.add("text-slate-500");
+        icon.style.transform = "rotate(180deg)";
+      };
+
+      const openItem = () => {
+        body.style.maxHeight = body.scrollHeight + "px";
+        body.classList.remove("opacity-0");
+        body.classList.remove("text-slate-600");
+        body.classList.add("text-[#155D57]");
+
+        btn.classList.remove("text-[#191818]");
+        btn.classList.add("text-[#155D57]");
+
+        icon.classList.remove("text-slate-500");
+        icon.classList.add("text-emerald-600");
+        icon.style.transform = "rotate(0deg)";
+      };
+
+      // آیتم اول: باز پیش‌فرض
+      if (index === 0) {
+        openItem();
+      } else {
+        closeItem();
+      }
+
+      btn.addEventListener("click", () => {
+        const isOpen =
+          body.style.maxHeight && body.style.maxHeight !== "0px";
+
+        // همه آیتم‌ها رو ببند
+        faqItems.forEach((other) => {
+          const ob = other.querySelector("[data-faq-body]");
+          const obBtn = other.querySelector("[data-faq-trigger]");
+          const obIcon = other.querySelector(".faq-icon");
+
+          if (!ob || !obBtn || !obIcon) return;
+
+          ob.style.maxHeight = "0px";
+          ob.classList.add("opacity-0");
+          ob.classList.remove("text-[#155D57]");
+          ob.classList.add("text-slate-600");
+
+          obBtn.classList.remove("text-[#155D57]");
+          obBtn.classList.add("text-[#191818]");
+
+          obIcon.classList.remove("text-emerald-600");
+          obIcon.classList.add("text-slate-500");
+          obIcon.style.transform = "rotate(180deg)";
+        });
+
+        // اگر این یکی بسته بود، بازش کن
+        if (!isOpen) {
+          openItem();
+        }
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", initHoveydaFaqAccordion);

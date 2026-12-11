@@ -1,0 +1,32 @@
+@layer tokens {
+  :root {
+    color-scheme: light;
+    --color-page: #f9fafb;
+    --color-text: #373733;
+    --color-muted: #808080;
+    --color-panel: #efefef;
+    --color-link: #155d57;
+    --color-faq-rule: #155d5780;
+    --color-card: #f9fafb;
+    --color-card-text: #191818;
+    --color-brand-yellow: #ffe04c;
+    --color-brand-teal: #259086;
+    --color-action-hover: #fca311;
+    --color-services-consultation: #f1f5f4;
+    --content-max: 70rem;
+    --content-width: min(70rem, calc(100% - 2rem));
+    --section-space: 2rem;
+    --motion-card: 320ms;
+    --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @media (min-width: 64rem) {
+    :root {
+      --section-space: 3rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-card: 0ms;
+    }
+  }
+}

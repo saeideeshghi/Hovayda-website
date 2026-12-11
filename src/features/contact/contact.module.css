@@ -1,0 +1,472 @@
+@layer components {
+  .channels {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1.75rem 1rem;
+    min-height: 210px;
+  }
+  .channel {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    color: white;
+    text-align: right;
+    font-size: 16px;
+    transition: color 200ms;
+  }
+  .channel > span {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .channel img,
+  .channel svg {
+    flex-shrink: 0;
+    color: #f8d838;
+  }
+  .channel small {
+    color: #ffffffb3;
+    font-size: 14px;
+  }
+  .channel:hover {
+    color: #f8d838;
+  }
+  .introduction,
+  .formSection,
+  .lower {
+    background: var(--color-page);
+    color: var(--color-text);
+  }
+  .introduction {
+    padding: 3rem 0;
+  }
+  .introduction p {
+    width: var(--content-width);
+    margin-inline: auto;
+    font-size: var(--site-type-body);
+    line-height: 1.85;
+    text-align: justify;
+  }
+  .formStage {
+    position: relative;
+    width: var(--content-width);
+    margin: auto;
+  }
+  .teamImage {
+    display: none;
+  }
+  .form {
+    position: relative;
+    scroll-margin-top: 100px;
+    padding-block: 0 3rem;
+  }
+  .form h2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.3em;
+    font-size: 28px;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .form h2 span {
+    color: #259086;
+  }
+  .form h2::before,
+  .form h2::after {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: #25908666;
+    margin-inline: 0.25rem;
+  }
+  .formNote {
+    font-size: 11px;
+    color: var(--color-muted);
+    text-align: center;
+    line-height: 1.8;
+    margin-top: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .fields label {
+    min-width: 0;
+  }
+  .fields input,
+  .fields select,
+  .fields textarea {
+    width: 100%;
+    border: 1px solid #a69b90;
+    border-radius: 32px;
+    padding: 0.65rem 1rem;
+    background: transparent;
+    color: var(--color-text);
+    font-size: 13px;
+    line-height: 1.5;
+    transition:
+      border-color 200ms,
+      box-shadow 200ms;
+  }
+  .fields input::placeholder,
+  .fields textarea::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+  .fields input:focus,
+  .fields select:focus,
+  .fields textarea:focus {
+    border-color: #259086;
+    box-shadow: 0 0 0 2px #25908640;
+    outline: none;
+    outline-offset: 0;
+  }
+  .fields select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23808080'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 16px center;
+    padding-left: 2.5rem;
+  }
+  .fields select option {
+    background: var(--color-page);
+    color: var(--color-text);
+  }
+  .name,
+  .email {
+    grid-column: span 2;
+  }
+  .phone {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .subject {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .message {
+    grid-column: 1/-1;
+  }
+  .fields textarea {
+    display: block;
+    min-height: 110px;
+    border-radius: 20px;
+    resize: vertical;
+    max-height: 400px;
+  }
+  .formActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+    font-size: 12px;
+  }
+  .confirm {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-muted);
+  }
+  .confirm input {
+    accent-color: #259086;
+    width: 14px;
+    height: 14px;
+  }
+  .formActions button {
+    background: #259086;
+    color: white;
+    border: 0;
+    border-radius: 32px;
+    min-height: 36px;
+    min-width: 80px;
+    padding: 0.35rem 1.5rem;
+    transition: background-color 300ms;
+  }
+  .formActions button:hover {
+    background: #fca311;
+  }
+  .status {
+    font-size: 13px;
+    line-height: 1.8;
+    background: #25908612;
+    border: 1px solid #25908644;
+    border-radius: 16px;
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+  .status a {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
+  .lowerInner {
+    display: grid;
+  }
+  .support {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    color: white;
+  }
+  .supportBackdrop {
+    object-fit: cover;
+    filter: blur(2px);
+    z-index: -1;
+  }
+  .support::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #0003;
+    z-index: 0;
+  }
+  .supportContent {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .mascot {
+    width: 110px;
+    height: auto;
+  }
+  .contactPill {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #fca311;
+    padding: 5px;
+    border-radius: 40px;
+    box-shadow: 0 3px 8px #00000014;
+  }
+  .contactPill a:first-child {
+    background: #f9fafb;
+    color: #373733;
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    font-size: 12px;
+    transition: background-color 300ms;
+  }
+  .contactPill a:first-child:hover {
+    background: #f8d838;
+  }
+  .contactPill a:last-child {
+    color: white;
+    font-size: 15px;
+    padding-inline: 0.25rem;
+  }
+  .support p {
+    font-size: 12px;
+    text-align: center;
+  }
+  .support p span {
+    color: #fca311;
+  }
+  .questions {
+    width: var(--content-width);
+    margin: auto;
+    padding: 3rem 0 4rem;
+  }
+  .questions h2 {
+    margin-bottom: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .channels {
+      flex-direction: row;
+      gap: 5rem;
+      min-height: 120px;
+      padding: 1.5rem;
+    }
+    .channel {
+      font-size: 22px;
+      gap: 1.5rem;
+    }
+    .channel small {
+      font-size: 16px;
+    }
+    .introduction {
+      padding: 4rem 0;
+    }
+    .form h2 {
+      font-size: 36px;
+    }
+    .formNote {
+      font-size: 12px;
+    }
+    .fields input,
+    .fields select,
+    .fields textarea {
+      font-size: 15px;
+    }
+  }
+  @media (min-width: 64rem) {
+    .contactPill {
+      background: #155d57;
+    }
+    .contactPill a:first-child {
+      color: #155d57;
+    }
+    .formSection {
+      padding-bottom: 3rem;
+    }
+    .formStage {
+      padding-top: 48px;
+      display: flow-root;
+    }
+    .teamImage {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 80%;
+      height: calc(100% - 80px);
+      min-height: 500px;
+      overflow: hidden;
+      border-radius: 48px;
+      box-shadow: 0 16px 40px #155d5712;
+    }
+    .teamImage img {
+      object-fit: cover;
+    }
+    .teamImage span {
+      position: absolute;
+      bottom: 0;
+      left: 20%;
+      background: #f9fafb;
+      color: #155d57;
+      border-radius: 40px 40px 0 0;
+      padding: 1rem 2rem;
+      font-size: 14px;
+    }
+    .form {
+      margin-left: auto;
+      width: 55%;
+      padding: 48px;
+      background: var(--color-page);
+      border: 1px solid #a69b90;
+      border-radius: 48px;
+      box-shadow: 0 16px 40px #155d5712;
+    }
+    .form h2 span {
+      color: #fca311;
+    }
+    .form h2::before,
+    .form h2::after {
+      background: #fca31166;
+    }
+    .formNote {
+      margin-bottom: 2.5rem;
+    }
+    .fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .name,
+    .email {
+      grid-column: 1/-1;
+    }
+    .phone {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .subject {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .fields input,
+    .fields select {
+      min-height: 50px;
+    }
+    .fields textarea {
+      min-height: 150px;
+      border-radius: 32px;
+    }
+    .formActions {
+      font-size: 14px;
+      margin-top: 1.5rem;
+    }
+    .formActions button {
+      min-width: 110px;
+      min-height: 42px;
+      font-size: 18px;
+      background: #fca311;
+    }
+    .formActions button:hover {
+      background: #259086;
+    }
+    .lower {
+      padding-block: 3rem 4rem;
+    }
+    .lowerInner {
+      width: var(--content-width);
+      margin: auto;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 3rem;
+      direction: ltr;
+      align-items: center;
+    }
+    .questions {
+      direction: rtl;
+      width: 100%;
+      padding: 0;
+    }
+    .support {
+      padding: 2rem 0;
+      min-height: 0;
+      color: var(--color-text);
+      direction: rtl;
+    }
+    .supportBackdrop,
+    .support::before {
+      display: none;
+    }
+    .mascot {
+      width: 176px;
+    }
+    .contactPill a:last-child {
+      font-size: 17px;
+    }
+  }
+  @media (max-width: 23rem) {
+    .form h2 {
+      font-size: 23px;
+    }
+    .fields {
+      gap: 0.5rem;
+    }
+    .fields input,
+    .fields select {
+      padding-inline: 0.6rem;
+      font-size: 12px;
+    }
+    .fields select {
+      padding-left: 1.75rem;
+      background-position: 8px center;
+    }
+  }
+}
+
+:global(.website-shell[data-mode="dark"]) .formActions button {
+  background: #5eead4;
+  color: #102b28;
+}
+:global(.website-shell[data-mode="dark"]) .formActions button:is(:hover, :focus-visible) {
+  background: #ffe04c;
+  color: #191818;
+}
+
+.form :focus-visible {
+  outline-color: #259086;
+}

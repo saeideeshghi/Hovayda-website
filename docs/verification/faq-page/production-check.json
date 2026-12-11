@@ -1,0 +1,38 @@
+[
+  {
+    "width": 390,
+    "status": 200,
+    "search": "۱ سوال مرتبط پیدا شد",
+    "errors": [],
+    "layout": {
+      "overflow": false,
+      "headers": 1,
+      "footers": 1,
+      "brokenImages": []
+    }
+  },
+  {
+    "width": 768,
+    "status": 200,
+    "search": "۱ سوال مرتبط پیدا شد",
+    "errors": [],
+    "layout": {
+      "overflow": false,
+      "headers": 1,
+      "footers": 1,
+      "brokenImages": []
+    }
+  },
+  {
+    "width": 1440,
+    "status": 200,
+    "search": "۱ سوال مرتبط پیدا شد",
+    "errors": [],
+    "layout": {
+      "overflow": false,
+      "headers": 1,
+      "footers": 1,
+      "brokenImages": []
+    }
+  }
+]

@@ -1,0 +1,35 @@
+import Image from "next/image";
+import Link from "next/link";
+import { footerContact, footerLinks, footerSocials } from "./footer-content";
+import styles from "./site-footer.module.css";
+
+export function SiteFooter() {
+  return <footer className={styles.footer} aria-label="پاورقی هویدا">
+    <div className={styles.inner}>
+      <div className={styles.main}>
+        <div className={styles.brand}>
+          <Link className={styles.identity} href="/" aria-label="هویدا، صفحه اصلی">
+            <span className={styles.logo}><Image src="/assets/footer/logo.png" alt="" width={147} height={147}/></span>
+            <span className={styles.signature}>تیم تبلیغاتی هویدا</span>
+          </Link>
+          <p>در هویدا، ما طراحی را فقط زیبا کردن نمی‌دانیم؛ هر پروژه فرصتی‌ست برای ساختن هویتی که ماندگار بماند و تأثیر بگذارد. با ترکیب خلاقیت، دقت و شناخت برند، کمک می‌کنیم صدای واقعی کسب‌وکارت شنیده شود؛ چون زمانش رسیده هویدا شوی.</p>
+        </div>
+        <nav className={styles.navigation} aria-label="دسترسی‌های پاورقی">
+          {footerLinks.map((column,index)=><ul key={index}>{column.map(item=><li key={item.href}><Link href={item.href} prefetch={false}>{item.label}</Link></li>)}</ul>)}
+        </nav>
+        <div className={styles.contact}>
+          <ul className={styles.socials} aria-label="شبکه‌های اجتماعی هویدا">
+            {footerSocials.map(social=>{
+              const icons=<><Image className={styles.iconDefault} src={`/assets/footer/${social.id}.svg`} alt="" width={48} height={48}/><Image className={styles.iconHover} src={`/assets/footer/${social.id}-hover.svg`} alt="" width={48} height={48}/></>;
+              return <li key={social.id}>{social.href
+                ? <a className={styles.social} data-social={social.id} href={social.href} aria-label={social.label} target="_blank" rel="noopener noreferrer">{icons}</a>
+                : <span className={styles.social} data-social={social.id} role="img" aria-label={social.label}>{icons}</span>}</li>;
+            })}
+          </ul>
+          <a className={styles.phone} href={footerContact.phoneHref} dir="ltr">{footerContact.phoneLabel}</a>
+        </div>
+      </div>
+      <div className={styles.copyright}><p>تمامی حقوق این وب‌سایت متعلق به تیم تبلیغاتی هویدا و همکارانش است.</p></div>
+    </div>
+  </footer>;
+}

@@ -1,0 +1,26 @@
+"use client";
+import { useSyncExternalStore } from "react";
+import Image from "next/image";
+const key = "hovayda-theme";
+function systemTheme() { return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; }
+function storedTheme() { try { const value = localStorage.getItem(key); return value === "dark" || value === "light" ? value : null; } catch { return null; } }
+function subscribe(notify: () => void) {
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  const sync = () => { document.documentElement.dataset.theme = storedTheme() ?? systemTheme(); notify(); };
+  window.addEventListener("storage", sync); media.addEventListener("change", sync); window.addEventListener("hovayda-theme-change", notify);
+  return () => { window.removeEventListener("storage", sync); media.removeEventListener("change", sync); window.removeEventListener("hovayda-theme-change", notify); };
+}
+function snapshot() { return document.documentElement.dataset.theme ?? systemTheme(); }
+export function ThemeToggle({className,showLabel=false}: {className?:string;showLabel?:boolean}) {
+  const theme = useSyncExternalStore(subscribe, snapshot, () => "light");
+  const isDark = theme === "dark";
+  function toggle() {
+    const next = isDark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(key, next); } catch { /* The in-memory choice still works with blocked storage. */ }
+    window.dispatchEvent(new Event("hovayda-theme-change"));
+  }
+  return <button type="button" className={className} aria-label="تغییر پوسته" aria-pressed={isDark} onClick={toggle}>
+    <span data-theme-icon aria-hidden="true"><Image src="/assets/icons/moon.svg" alt="" width={32} height={32}/></span>{showLabel && <span>{isDark ? "حالت روشن" : "حالت تیره"}</span>}
+  </button>;
+}

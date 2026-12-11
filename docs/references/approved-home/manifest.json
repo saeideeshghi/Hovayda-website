@@ -1,0 +1,317 @@
+{
+  "commit": "89cd5dfeb15357b4ffc92d2df9019b3a2f248c2d",
+  "assets": [
+    {
+      "path": "assets/Vector.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a00522c56fc139fc949b3a80ffd4aa661b9644fa",
+      "size": 2318,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/a00522c56fc139fc949b3a80ffd4aa661b9644fa"
+    },
+    {
+      "path": "assets/Vector.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbe7fbb684915a11e632ddaa818db31f4d2ee75a",
+      "size": 8780,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/cbe7fbb684915a11e632ddaa818db31f4d2ee75a"
+    },
+    {
+      "path": "assets/article-1.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "955c534590ea5692a48f9df4095d2a88f04ecd59",
+      "size": 2382405,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/955c534590ea5692a48f9df4095d2a88f04ecd59"
+    },
+    {
+      "path": "assets/article-2.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e1b789b801f1248b31c9f170a17a2c3230d6a1e",
+      "size": 1971089,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/9e1b789b801f1248b31c9f170a17a2c3230d6a1e"
+    },
+    {
+      "path": "assets/article-3.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad096963aa390b4056ae16a9f735aeb9966454c2",
+      "size": 1125898,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/ad096963aa390b4056ae16a9f735aeb9966454c2"
+    },
+    {
+      "path": "assets/article-4.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fafe22c2b51cfe9a422f39ea81b370d32726c513",
+      "size": 3273512,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/fafe22c2b51cfe9a422f39ea81b370d32726c513"
+    },
+    {
+      "path": "assets/article-5.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7dbf781eac473c2351a8d794946eed6aa6052156",
+      "size": 3600255,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/7dbf781eac473c2351a8d794946eed6aa6052156"
+    },
+    {
+      "path": "assets/article-6.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db25476130f2b7963d5f6152d19a6484cc19f441",
+      "size": 1132508,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/db25476130f2b7963d5f6152d19a6484cc19f441"
+    },
+    {
+      "path": "assets/contac2.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91b9e23916db0381dcc0fd89dc5d792b68eec980",
+      "size": 1566,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/91b9e23916db0381dcc0fd89dc5d792b68eec980"
+    },
+    {
+      "path": "assets/contact.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4005aef5f2de3539babc8bd58608993b9c55bdb",
+      "size": 716,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/b4005aef5f2de3539babc8bd58608993b9c55bdb"
+    },
+    {
+      "path": "assets/contact.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72f98509e57218eb0e4fd1f10167d08647997a0b",
+      "size": 1529,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/72f98509e57218eb0e4fd1f10167d08647997a0b"
+    },
+    {
+      "path": "assets/cta-bg.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "309ba957b0ae67279e540ae04304822761da4a19",
+      "size": 681184,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/309ba957b0ae67279e540ae04304822761da4a19"
+    },
+    {
+      "path": "assets/google icon.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f9b5b0f4a73d7dfd55d0ca5622b0e1b4b6324f0",
+      "size": 1602,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/4f9b5b0f4a73d7dfd55d0ca5622b0e1b4b6324f0"
+    },
+    {
+      "path": "assets/google icon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d5b420465cc04e7af3bb14373fc236dbaa60a68",
+      "size": 5249,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/9d5b420465cc04e7af3bb14373fc236dbaa60a68"
+    },
+    {
+      "path": "assets/headphone icon.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "793b205ee83197b52a3492650fb19464bc3eda96",
+      "size": 1529,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/793b205ee83197b52a3492650fb19464bc3eda96"
+    },
+    {
+      "path": "assets/headphone icon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "937d73b3a5266a781613f452cd16e5f92d42c762",
+      "size": 5292,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/937d73b3a5266a781613f452cd16e5f92d42c762"
+    },
+    {
+      "path": "assets/hoveyda-hero-desktop.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c6637c014c0b481a5bb24a7d109899ee963c673",
+      "size": 1933252,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/3c6637c014c0b481a5bb24a7d109899ee963c673"
+    },
+    {
+      "path": "assets/hoveyda-hero-mobile.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d3f872a27a8ae9edd26a127ecf3c3b9d308be10",
+      "size": 754472,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/8d3f872a27a8ae9edd26a127ecf3c3b9d308be10"
+    },
+    {
+      "path": "assets/hoveyda-mascot.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b2472c6ae0e4d267338a9118bfb505bb5329bb8",
+      "size": 153462,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/6b2472c6ae0e4d267338a9118bfb505bb5329bb8"
+    },
+    {
+      "path": "assets/icon-instagram-yellow.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "285926d716ae14e8834f096403b73403e62c59da",
+      "size": 940,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/285926d716ae14e8834f096403b73403e62c59da"
+    },
+    {
+      "path": "assets/icon-telegram-yellow.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76dbe16a7c2fbd4eedb3a6331b97b09ad9850b7a",
+      "size": 1860,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/76dbe16a7c2fbd4eedb3a6331b97b09ad9850b7a"
+    },
+    {
+      "path": "assets/icon-whatsapp-yellow.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c869d3d6cc9564913e74e1639c5814816a4f0762",
+      "size": 2465,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/c869d3d6cc9564913e74e1639c5814816a4f0762"
+    },
+    {
+      "path": "assets/icons8_google_meet 2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fcb441f94b2b4678cd3a58936394cf11e8e114f",
+      "size": 1313,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/7fcb441f94b2b4678cd3a58936394cf11e8e114f"
+    },
+    {
+      "path": "assets/icons8_google_meet 2.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bc7b914282df5dbbefe2ad56514dd32b79efe36",
+      "size": 5537,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/6bc7b914282df5dbbefe2ad56514dd32b79efe36"
+    },
+    {
+      "path": "assets/insta icon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "443cb7f7701fe12c422ddf0d52d29b7e42cdcdb1",
+      "size": 897,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/443cb7f7701fe12c422ddf0d52d29b7e42cdcdb1"
+    },
+    {
+      "path": "assets/logo-hoveyda.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4602b2d188952a13f44330ae1fa27c2c992e95e4",
+      "size": 57443,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/4602b2d188952a13f44330ae1fa27c2c992e95e4"
+    },
+    {
+      "path": "assets/phone.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1ce32925473d23c882cd6704edc1ec2e6be8020",
+      "size": 1362,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/d1ce32925473d23c882cd6704edc1ec2e6be8020"
+    },
+    {
+      "path": "assets/phone.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2cf223eb255f5d6b1532991af3f3f4c8020093c6",
+      "size": 1678,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/2cf223eb255f5d6b1532991af3f3f4c8020093c6"
+    },
+    {
+      "path": "assets/phone1.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03f9d5c28e040ec40c13ac0ffa6ef92200a1a82d",
+      "size": 1715,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/03f9d5c28e040ec40c13ac0ffa6ef92200a1a82d"
+    },
+    {
+      "path": "assets/search.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7b031712735b540873f9e7139adeef228fd08ea",
+      "size": 747,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/a7b031712735b540873f9e7139adeef228fd08ea"
+    },
+    {
+      "path": "assets/search.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52bb7f27d4769c05f16c35da20dddd52fbf19661",
+      "size": 810,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/52bb7f27d4769c05f16c35da20dddd52fbf19661"
+    },
+    {
+      "path": "assets/search1.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52f89ff48d17dc73928efc0fb0e553568f881633",
+      "size": 847,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/52f89ff48d17dc73928efc0fb0e553568f881633"
+    },
+    {
+      "path": "assets/sup.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1af236f7867eac3fd4a6077b99c2b4508737ba7f",
+      "size": 1533830,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/1af236f7867eac3fd4a6077b99c2b4508737ba7f"
+    },
+    {
+      "path": "assets/telegram icon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7ddbb5ce13e44be32caa457cc9fb79832478d85",
+      "size": 1819,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/e7ddbb5ce13e44be32caa457cc9fb79832478d85"
+    },
+    {
+      "path": "assets/watsup icon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ee7b7a55c7e8f7b670f6ab423e4a456a659860b",
+      "size": 2426,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/5ee7b7a55c7e8f7b670f6ab423e4a456a659860b"
+    },
+    {
+      "path": "assets/watsup icon1 (3).svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "285926d716ae14e8834f096403b73403e62c59da",
+      "size": 940,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/285926d716ae14e8834f096403b73403e62c59da"
+    },
+    {
+      "path": "fonts/Kalameh.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef403e3eb0212044178ce18a128ee9def5c21dce",
+      "size": 139168,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/ef403e3eb0212044178ce18a128ee9def5c21dce"
+    },
+    {
+      "path": "fonts/Peyda.ttf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70b81bb67c682683e0b82eabd6cdac584f23ee14",
+      "size": 202264,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/70b81bb67c682683e0b82eabd6cdac584f23ee14"
+    },
+    {
+      "path": "fonts/danstevis.otf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3c7f22e36eca389b2cbc6d26a4f82e3c4cce3ec",
+      "size": 50376,
+      "url": "https://api.github.com/repos/saeideeshghi/Hoveida-landing/git/blobs/f3c7f22e36eca389b2cbc6d26a4f82e3c4cce3ec"
+    }
+  ]
+}

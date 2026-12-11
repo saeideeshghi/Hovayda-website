@@ -1,0 +1,71 @@
+/* 1) تعریف فونت‌ها */
+
+/* فونت اصلی UI: Peyda */
+@font-face {
+  font-family: "Peyda";
+  src: url("../fonts/Peyda.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* فونت تیترها: Kalameh */
+@font-face {
+  font-family: "Kalameh";
+  src: url("../fonts/Kalameh.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* فونت تزئینی: Danstevis */
+@font-face {
+  font-family: "Danstevis";
+  src: url("../fonts/danstevis.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2) Tailwind core */
+@import "tailwindcss";
+
+/* 3) تنظیمات پایهٔ تایپوگرافی (base layer) */
+@layer base {
+  /* فونت پیش‌فرض کل سایت */
+  body {
+    font-family: "Peyda", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+  }
+
+  /* تیترها به صورت پیش‌فرض Kalameh */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Kalameh", "Peyda", system-ui, sans-serif;
+  }
+}
+
+/* 4) Utility کلاس‌های اختصاصی برای سوییچ بین فونت‌ها */
+@layer utilities {
+  /* فونت UI / متن عمومی */
+  .font-ui {
+    font-family: "Peyda", system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+  }
+
+  /* فونت تیتر / دیسپلی */
+  .font-display {
+    font-family: "Kalameh", "Peyda", system-ui, sans-serif;
+  }
+
+  /* فونت تزئینی برای لوگو، امضا، کلمه‌ی برند */
+  .font-signature {
+    font-family: "Danstevis", "Kalameh", cursive;
+  }
+}
+
+
+
+

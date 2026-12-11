@@ -1,0 +1,13 @@
+import Image from "next/image";
+import Link from "next/link";
+import styles from "./consultation-cta.module.css";
+
+export function ConsultationCta() {
+  return <section className={styles.section} aria-labelledby="consultation-title">
+    <Image className={styles.background} src="/assets/cta/advertising.webp" alt="" width={1600} height={898} sizes="100vw"/>
+    <h2 id="consultation-title">با <span>هویدا</span> وارد جهان تبلیغات شوید</h2>
+    <Link href="/contact" prefetch={false} className={styles.link}>
+      <span>مشاوره ی رایگان</span><span className={styles.phone} aria-hidden="true"><Image className={styles.phoneDefault} src="/assets/cta/phone.svg" alt="" width={44} height={44}/><Image className={styles.phoneHover} src="/assets/cta/phone-hover.svg" alt="" width={44} height={44}/></span>
+    </Link>
+  </section>;
+}

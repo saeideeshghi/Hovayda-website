@@ -1,0 +1,95 @@
+.website-shell .articles-loading {
+  min-height: 428px;
+  background: #f8fafc;
+}
+.website-shell #articles article:focus-within .opacity-0 {
+  opacity: 1;
+}
+.website-shell #articles article:focus-within [data-article-title] {
+  color: var(--color-link);
+}
+
+.website-shell[data-mode="dark"] :is(#expertise, #about, #articles) {
+  background: var(--color-page);
+  color: var(--color-text);
+}
+.website-shell[data-mode="dark"] :is(#expertise, #about, #articles) h2 {
+  color: var(--color-text);
+}
+.website-shell[data-mode="dark"] #expertise article {
+  background: var(--color-card);
+  color: var(--color-text);
+}
+.website-shell[data-mode="dark"] #expertise article h3 {
+  color: var(--color-text);
+}
+.website-shell[data-mode="dark"] #expertise article p {
+  color: var(--color-muted);
+}
+.website-shell[data-mode="dark"] #expertise article button {
+  color: var(--color-link);
+}
+.website-shell[data-mode="dark"] #expertise article button span:empty {
+  background: currentColor;
+  opacity: 0.5;
+}
+.website-shell[data-mode="dark"] #expertise article:is(:hover, :focus-within) button {
+  color: #ffe04c;
+}
+.website-shell[data-mode="dark"] #about p {
+  color: var(--color-muted);
+}
+.website-shell[data-mode="dark"] #about p.font-signature {
+  color: var(--color-link);
+}
+.website-shell[data-mode="dark"] [data-article-title] {
+  color: var(--color-text);
+}
+.website-shell[data-mode="dark"]
+  [data-article-card]:is(:hover, :focus-within)
+  [data-article-title] {
+  color: var(--color-link);
+}
+.website-shell[data-mode="dark"] [data-article-title] + span {
+  background: #5eead466;
+}
+.website-shell[data-mode="dark"]
+  [data-article-card]:is(:hover, :focus-within)
+  [data-article-title]
+  + span {
+  background: #5eead4;
+}
+
+.website-shell[data-mode="dark"] :is([data-articles-next], [data-articles-prev]) {
+  color: var(--color-link);
+}
+.website-shell[data-mode="dark"] #about a:is(:hover, :focus-visible) {
+  color: #191818;
+}
+
+/* One continuous frame, aligned with the actual outer edge in both themes. */
+.website-shell #expertise [data-border-decoration] {
+  border-width: 0;
+  padding: 1px;
+}
+.website-shell #expertise [data-border-decoration]::before,
+.website-shell #expertise [data-border-decoration]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 20;
+}
+.website-shell #expertise [data-border-decoration]::before {
+  border: 1px solid #d3d3d3;
+}
+.website-shell #expertise [data-border-decoration]::after {
+  border: 3px solid #259086;
+  mask-image: conic-gradient(
+    #000 0deg 90deg,
+    transparent 90deg 180deg,
+    #000 180deg 270deg,
+    transparent 270deg 360deg
+  );
+}

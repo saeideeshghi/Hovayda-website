@@ -1,0 +1,7 @@
+# Expertise and theme
+Reference: Landing Services desktop4056:920, mobile4056:1649; local PNG crops in docs/references.
+Desktop: heading56, four cards290x683 at sectiony215; section1019. Card titles30 (fluid down to25 at1200 to avoid overlap), Kalameh body20, link24. Cards use original SVG artwork; outlined content/support, neutral search, selected brand.
+Mobile: heading24, content then brand; cards339x146 around sectiony139/307; descriptions12 Kalameh, titles15 and link12. Other two cards are not forced into the reference mobile composition. Tablet and320 behavior inferred without hiding text.
+States: active selection changes with card button and desktop directional controls. Hover and focus reveal more link; mobile links remain visible. No autoplay, no invented hidden content. Service routes are future destinations, not implemented pages.
+Theme: fixed prepaint script chooses validated localStorage override or OS preference. Client toggle uses useSyncExternalStore; storage errors don't prevent in-memory switching. Cross-tab storage and OS changes observed. Only theme enum stored; no personal data. Dark palette is proposed implementation because no dark design reference was supplied; controls expose aria-pressed. Root hydration exception limited to intentional prepaint html attribute.
+User overrides: utilities aligned to RTL start/right; menu remains square-cornered; no rounded top Hero corners.

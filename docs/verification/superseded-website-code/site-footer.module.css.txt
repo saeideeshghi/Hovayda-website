@@ -1,0 +1,51 @@
+@layer components {
+  .footer {background:var(--color-footer);color:var(--color-footer-text);padding-block:2rem 1.25rem;}
+  .inner {inline-size:var(--content-width);margin-inline:auto;}
+  .main {display:grid;gap:1.75rem;}
+  .brand {min-inline-size:0;}
+  .identity {display:flex;align-items:center;justify-content:center;gap:1rem;text-decoration:none;}
+  .logo {position:relative;display:block;flex-shrink:0;inline-size:2.875rem;block-size:4.6875rem;overflow:hidden;filter:drop-shadow(0 4px 10px #0004);}
+  .logo img {position:absolute;inset-block-start:0;left:-33.33%;inline-size:163.94%;max-inline-size:none;block-size:100%;}
+  .signature {font-family:var(--font-script);font-size:var(--text-footer-signature);font-weight:400;line-height:1.5;color:var(--color-brand-yellow);text-shadow:0 4px 10px #0004;}
+  .brand p {font-size:var(--text-footer-body);font-weight:600;line-height:1.7;text-align:justify;margin-block-start:.75rem;}
+  .navigation {display:grid;grid-template-columns:repeat(2,minmax(0,max-content));justify-content:center;gap:2.5rem;}
+  .navigation ul {display:grid;gap:1.5rem;list-style:none;padding:0;margin:0;}
+  .navigation a {display:flex;align-items:center;gap:.5rem;min-block-size:1.5rem;font-size:var(--text-footer-nav);font-weight:600;text-decoration:none;white-space:nowrap;transition:color var(--motion-card) var(--motion-ease);}
+  .navigation a::before {content:"";inline-size:.8125rem;block-size:1px;background:var(--color-brand-yellow);opacity:.5;flex-shrink:0;transition:border-radius var(--motion-card),inline-size var(--motion-card),block-size var(--motion-card),opacity var(--motion-card),margin-inline-end var(--motion-card);}
+  .navigation a:hover,.navigation a:focus-visible {color:var(--color-brand-yellow);}
+  .navigation a:hover::before,.navigation a:focus-visible::before {inline-size:.375rem;block-size:.375rem;margin-inline-end:.4375rem;border-radius:50%;opacity:1;}
+  .contact {display:flex;flex-direction:column;align-items:center;gap:.75rem;}
+  .socials {display:flex;align-items:center;justify-content:center;gap:.75rem;list-style:none;padding:0;margin:0;}
+  .social {display:grid;place-items:center;inline-size:2.25rem;block-size:2.25rem;}
+  .social img {grid-area:1/1;inline-size:1.8125rem;block-size:1.8125rem;object-fit:contain;transition:opacity var(--motion-card) var(--motion-ease);}
+  .social[data-social="telegram"] img {inline-size:1.96875rem;block-size:1.7578rem;}
+  .social[data-social="whatsapp"] img {inline-size:1.875rem;block-size:2.045rem;}
+  .iconHover {opacity:0;}
+  .social:hover .iconHover,.social:focus-visible .iconHover {opacity:1;}
+  .social:hover .iconDefault,.social:focus-visible .iconDefault {opacity:0;}
+  .phone {font-size:var(--text-footer-phone);font-weight:400;line-height:1.5;text-decoration:none;transition:color var(--motion-card) var(--motion-ease);}
+  .phone:hover,.phone:focus-visible {color:var(--color-brand-yellow);}
+  .copyright {position:relative;margin-block-start:2rem;padding-block-start:1.25rem;}
+  .copyright::before {content:"";position:absolute;inset-block-start:0;inset-inline:0;block-size:2px;background:linear-gradient(90deg,transparent,#ffe04c40,transparent);}
+  .copyright p {font-size:var(--text-footer-copyright);font-weight:400;line-height:1.8;text-align:center;color:var(--color-footer-copyright);}
+  @media(max-width:23rem){.navigation {gap:1.5rem;}}
+  @media(min-width:48rem) and (max-width:74.999rem){
+    .main {grid-template-columns:1fr 1fr;gap:2.5rem 2rem;align-items:center;}
+    .brand {grid-column:1/-1;max-inline-size:36rem;justify-self:center;}
+    .navigation {gap:2rem;}
+    .contact {align-self:center;}
+  }
+  @media(min-width:75rem){
+    .footer {padding-block:1rem 1.5rem;}
+    .main {grid-template-columns:minmax(0,1.9fr) minmax(0,1.4fr) minmax(0,1fr);gap:3rem;align-items:center;}
+    .identity {justify-content:flex-start;gap:1.25rem;}
+    .logo {inline-size:4.358rem;block-size:7.1458rem;}
+    .signature {white-space:nowrap;}
+    .brand p {margin-block-start:.25rem;line-height:1.5;}
+    .navigation {gap:2.5rem;}
+    .navigation ul {gap:1.375rem;}
+    .navigation a {min-block-size:2rem;}
+    .copyright {margin-block-start:1.75rem;padding-block-start:1.125rem;}
+    .copyright p {text-align:start;}
+  }
+}

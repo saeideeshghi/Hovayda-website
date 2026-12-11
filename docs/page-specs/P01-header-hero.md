@@ -1,0 +1,8 @@
+# P01 Header / Hero
+Reference: final Landing Desktop 4056:898 and Mobile 4056:1632. Read-only Figma inspection; local PNG exports visual target.
+Scope: header, mobile navigation, hero copy/media, consultation strip. No V2, no backend, no other page sections.
+Desktop: hero 1031 high incl. consultation starting y793; header x67 y10 w1333 h141; heading54 bold, script42, body24/50 medium. Mobile: hero956 incl. consultation starting822; navigation x24 y49 w392 h42; heading26 bold, script26, body22/30 medium at x43 y421 w360.
+Assets: original per-device photographs and logo; exact exported search, moon, person, menu, phone SVGs. No screenshot used as UI. Mouse pointer marks in Figma are reference annotations, not page content.
+Responsive: mobile-first; intermediate layouts inferred. Desktop nav switches at 1200 to avoid overflow. At reference sizes use exact typography; smaller phones reduce heading gracefully and body keeps readable size. Containers grow with text, no content clipped on zoom. Frame corner treatment applied to hero only; not whole scrolling document.
+Navigation to future pages remains route links; destinations are outside this first milestone and not claimed implemented. No fake login, search result or form persistence. Login/search presented disabled until their scope is implemented. Consultation goes to contact route which is a later milestone.
+Acceptance: local fonts loaded; one semantic h1; no horizontal overflow320-1920; visible focus; mobile menu keyboard/escape/backdrop dismissal and focus return; screenshots1440/440 plus360/768/1024; no external image/font requests.

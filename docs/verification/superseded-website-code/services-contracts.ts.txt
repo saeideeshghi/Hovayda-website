@@ -1,0 +1,11 @@
+export type ServiceSummary = Readonly<{
+  id: string;
+  title: string;
+  description: string;
+  icon: string;
+  iconWidth: number;
+  iconHeight: number;
+  href: string;
+  mobile: boolean;
+  outlined: boolean;
+}>;

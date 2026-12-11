@@ -1,0 +1,570 @@
+[
+  {
+    "path": "/",
+    "width": 320,
+    "overflow": false,
+    "h1": 20.6667,
+    "section": 22,
+    "faq": 22,
+    "rails": [
+      {
+        "left": 16,
+        "right": 304,
+        "width": 288
+      },
+      {
+        "left": 16,
+        "right": 304,
+        "width": 288
+      },
+      {
+        "left": 16,
+        "right": 304,
+        "width": 288
+      },
+      {
+        "left": 16,
+        "right": 304,
+        "width": 288
+      },
+      {
+        "left": 16,
+        "right": 304,
+        "width": 288
+      }
+    ],
+    "articles": 22,
+    "why": 22,
+    "body": 16
+  },
+  {
+    "path": "/",
+    "width": 440,
+    "overflow": false,
+    "h1": 23.1667,
+    "section": 22,
+    "faq": 22,
+    "rails": [
+      {
+        "left": 16,
+        "right": 424,
+        "width": 408
+      },
+      {
+        "left": 16,
+        "right": 424,
+        "width": 408
+      },
+      {
+        "left": 16,
+        "right": 424,
+        "width": 408
+      },
+      {
+        "left": 16,
+        "right": 424,
+        "width": 408
+      },
+      {
+        "left": 16,
+        "right": 424,
+        "width": 408
+      }
+    ],
+    "articles": 22,
+    "why": 22,
+    "body": 16
+  },
+  {
+    "path": "/",
+    "width": 768,
+    "overflow": false,
+    "h1": 30,
+    "section": 23.6,
+    "faq": 23.6,
+    "rails": [
+      {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      }
+    ],
+    "articles": 23.6,
+    "why": 23.6,
+    "body": 17.2
+  },
+  {
+    "path": "/",
+    "width": 1024,
+    "overflow": false,
+    "h1": 35.3333,
+    "section": 26.8,
+    "faq": 26.8,
+    "rails": [
+      {
+        "left": 64,
+        "right": 960,
+        "width": 896
+      },
+      {
+        "left": 64,
+        "right": 960,
+        "width": 896
+      },
+      {
+        "left": 64,
+        "right": 960,
+        "width": 896
+      },
+      {
+        "left": 64,
+        "right": 960,
+        "width": 896
+      },
+      {
+        "left": 64,
+        "right": 960,
+        "width": 896
+      }
+    ],
+    "articles": 26.8,
+    "why": 26.8,
+    "body": 18.2667
+  },
+  {
+    "path": "/",
+    "width": 1199,
+    "overflow": false,
+    "h1": 38.9791,
+    "section": 28.9875,
+    "faq": 28.9875,
+    "rails": [
+      {
+        "left": 64,
+        "right": 1135,
+        "width": 1071
+      },
+      {
+        "left": 64,
+        "right": 1135,
+        "width": 1071
+      },
+      {
+        "left": 64,
+        "right": 1135,
+        "width": 1071
+      },
+      {
+        "left": 64,
+        "right": 1135,
+        "width": 1071
+      },
+      {
+        "left": 64,
+        "right": 1135,
+        "width": 1071
+      }
+    ],
+    "articles": 28.9875,
+    "why": 28.9875,
+    "body": 18.9958
+  },
+  {
+    "path": "/",
+    "width": 1200,
+    "overflow": false,
+    "h1": 39,
+    "section": 29,
+    "faq": 29,
+    "rails": [
+      {
+        "left": 64,
+        "right": 1136,
+        "width": 1072
+      },
+      {
+        "left": 64,
+        "right": 1136,
+        "width": 1072
+      },
+      {
+        "left": 64,
+        "right": 1136,
+        "width": 1072
+      },
+      {
+        "left": 64,
+        "right": 1136,
+        "width": 1072
+      },
+      {
+        "left": 64,
+        "right": 1136,
+        "width": 1072
+      }
+    ],
+    "articles": 29,
+    "why": 29,
+    "body": 19
+  },
+  {
+    "path": "/",
+    "width": 1440,
+    "overflow": false,
+    "h1": 44,
+    "section": 32,
+    "faq": 32,
+    "rails": [
+      {
+        "left": 160,
+        "right": 1280,
+        "width": 1120
+      },
+      {
+        "left": 160,
+        "right": 1280,
+        "width": 1120
+      },
+      {
+        "left": 160,
+        "right": 1280,
+        "width": 1120
+      },
+      {
+        "left": 160,
+        "right": 1280,
+        "width": 1120
+      },
+      {
+        "left": 160,
+        "right": 1280,
+        "width": 1120
+      }
+    ],
+    "articles": 32,
+    "why": 32,
+    "body": 20
+  },
+  {
+    "path": "/",
+    "width": 1920,
+    "overflow": false,
+    "h1": 48,
+    "section": 38,
+    "faq": 38,
+    "rails": [
+      {
+        "left": 320,
+        "right": 1600,
+        "width": 1280
+      },
+      {
+        "left": 320,
+        "right": 1600,
+        "width": 1280
+      },
+      {
+        "left": 320,
+        "right": 1600,
+        "width": 1280
+      },
+      {
+        "left": 320,
+        "right": 1600,
+        "width": 1280
+      },
+      {
+        "left": 320,
+        "right": 1600,
+        "width": 1280
+      }
+    ],
+    "articles": 38,
+    "why": 38,
+    "body": 22
+  },
+  {
+    "path": "/services",
+    "width": 320,
+    "overflow": false,
+    "h1": 20.6667,
+    "section": 22,
+    "faq": 22,
+    "rails": [
+      {
+        "left": 16,
+        "right": 304,
+        "width": 288
+      },
+      {
+        "left": 16,
+        "right": 304,
+        "width": 288
+      },
+      {
+        "left": 16,
+        "right": 304,
+        "width": 288
+      },
+      {
+        "left": 16,
+        "right": 304,
+        "width": 288
+      }
+    ],
+    "articles": null,
+    "why": null,
+    "body": 16
+  },
+  {
+    "path": "/services",
+    "width": 440,
+    "overflow": false,
+    "h1": 23.1667,
+    "section": 22,
+    "faq": 22,
+    "rails": [
+      {
+        "left": 16,
+        "right": 424,
+        "width": 408
+      },
+      {
+        "left": 16,
+        "right": 424,
+        "width": 408
+      },
+      {
+        "left": 16,
+        "right": 424,
+        "width": 408
+      },
+      {
+        "left": 16,
+        "right": 424,
+        "width": 408
+      }
+    ],
+    "articles": null,
+    "why": null,
+    "body": 16
+  },
+  {
+    "path": "/services",
+    "width": 768,
+    "overflow": false,
+    "h1": 30,
+    "section": 23.6,
+    "faq": 23.6,
+    "rails": [
+      {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      },
+      {
+        "left": 24,
+        "right": 744,
+        "width": 720
+      }
+    ],
+    "articles": null,
+    "why": null,
+    "body": 17.2
+  },
+  {
+    "path": "/services",
+    "width": 1024,
+    "overflow": false,
+    "h1": 35.3333,
+    "section": 26.8,
+    "faq": 26.8,
+    "rails": [
+      {
+        "left": 64,
+        "right": 960,
+        "width": 896
+      },
+      {
+        "left": 64,
+        "right": 960,
+        "width": 896
+      },
+      {
+        "left": 64,
+        "right": 960,
+        "width": 896
+      },
+      {
+        "left": 64,
+        "right": 960,
+        "width": 896
+      }
+    ],
+    "articles": null,
+    "why": null,
+    "body": 18.2667
+  },
+  {
+    "path": "/services",
+    "width": 1199,
+    "overflow": false,
+    "h1": 38.9791,
+    "section": 28.9875,
+    "faq": 28.9875,
+    "rails": [
+      {
+        "left": 64,
+        "right": 1135,
+        "width": 1071
+      },
+      {
+        "left": 64,
+        "right": 1135,
+        "width": 1071
+      },
+      {
+        "left": 64,
+        "right": 1135,
+        "width": 1071
+      },
+      {
+        "left": 64,
+        "right": 1135,
+        "width": 1071
+      }
+    ],
+    "articles": null,
+    "why": null,
+    "body": 18.9958
+  },
+  {
+    "path": "/services",
+    "width": 1200,
+    "overflow": false,
+    "h1": 39,
+    "section": 29,
+    "faq": 29,
+    "rails": [
+      {
+        "left": 64,
+        "right": 1136,
+        "width": 1072
+      },
+      {
+        "left": 64,
+        "right": 1136,
+        "width": 1072
+      },
+      {
+        "left": 64,
+        "right": 1136,
+        "width": 1072
+      },
+      {
+        "left": 64,
+        "right": 1136,
+        "width": 1072
+      }
+    ],
+    "articles": null,
+    "why": null,
+    "body": 19
+  },
+  {
+    "path": "/services",
+    "width": 1440,
+    "overflow": false,
+    "h1": 44,
+    "section": 32,
+    "faq": 32,
+    "rails": [
+      {
+        "left": 160,
+        "right": 1280,
+        "width": 1120
+      },
+      {
+        "left": 160,
+        "right": 1280,
+        "width": 1120
+      },
+      {
+        "left": 160,
+        "right": 1280,
+        "width": 1120
+      },
+      {
+        "left": 160,
+        "right": 1280,
+        "width": 1120
+      }
+    ],
+    "articles": null,
+    "why": null,
+    "body": 20
+  },
+  {
+    "path": "/services",
+    "width": 1920,
+    "overflow": false,
+    "h1": 48,
+    "section": 38,
+    "faq": 38,
+    "rails": [
+      {
+        "left": 320,
+        "right": 1600,
+        "width": 1280
+      },
+      {
+        "left": 320,
+        "right": 1600,
+        "width": 1280
+      },
+      {
+        "left": 320,
+        "right": 1600,
+        "width": 1280
+      },
+      {
+        "left": 320,
+        "right": 1600,
+        "width": 1280
+      }
+    ],
+    "articles": null,
+    "why": null,
+    "body": 22
+  }
+]

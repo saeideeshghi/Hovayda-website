@@ -1,0 +1,25 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #ffe04c;
+  transition: color var(--motion-card) var(--motion-ease);
+}
+.link:hover,
+.link:focus-visible {
+  color: #5cc9bf;
+}
+.phone {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: currentColor;
+  mask: url("/approved-home/phone1.svg") center/contain no-repeat;
+}
+@media (min-width: 48rem) {
+  .phone {
+    width: 28px;
+    height: 28px;
+  }
+}

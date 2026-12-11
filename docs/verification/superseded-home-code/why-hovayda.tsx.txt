@@ -1,0 +1,15 @@
+import Image from "next/image";
+import Link from "next/link";
+import styles from "./why-hovayda.module.css";
+export function WhyHovayda() {
+  return <section className={styles.section} aria-labelledby="why-title">
+    <h2 id="why-title">چرا هویدا</h2>
+    <p className={styles.tagline}>چون ما کیفیت رو برای تو جدی می‌گیریم</p>
+    <p className={styles.description}>در هویدا، ما باور داریم کیفیت نباید امتیازی لوکس یا انتخابی اضافه باشه , باید حق هر برندی باشه که می‌خواد بدرخشه. ما با وسواس در جزئیات، خلاقیت در طراحی و احترام به هویت برندت، کاری می‌کنیم خروجی نه‌فقط زیبا، بلکه اثرگذار و ماندگار باشه. چون وقتی کیفیت به حقیقت تبدیل می‌شه، اعتماد و نتیجه هم خودش میاد.</p>
+    <Link className={styles.cta} href="/contact" prefetch={false}>
+      <span>وقتشه هویدا بشی</span>
+      <Image className={styles.arrow} src="/assets/home/why-arrow.svg" alt="" width={45} height={36}/>
+      <Image data-mascot className={styles.mascot} src="/assets/home/mascot.png" alt="" width={164} height={164}/>
+    </Link>
+  </section>;
+}

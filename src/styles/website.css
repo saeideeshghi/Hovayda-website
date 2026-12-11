@@ -1,0 +1,104 @@
+/* Approved website foundations. All public pages consume this single theme and type scale. */
+@font-face {
+  font-family: ApprovedPeyda;
+  src: url("/approved-home/fonts/Peyda.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: ApprovedKalameh;
+  src: url("/approved-home/fonts/Kalameh.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: ApprovedDanstevis;
+  src: url("/approved-home/fonts/danstevis.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@layer base {
+  .website-shell {
+    color-scheme: light;
+  }
+  .website-shell {
+    font-family: ApprovedPeyda, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: white;
+    min-height: 100vh;
+  }
+  .website-shell :is(h1, h2, h3, h4) {
+    font-family: ApprovedKalameh, ApprovedPeyda, system-ui, sans-serif;
+  }
+}
+@layer utilities {
+  .website-shell .font-ui {
+    font-family: ApprovedPeyda, system-ui, sans-serif;
+  }
+  .website-shell .font-display {
+    font-family: ApprovedKalameh, ApprovedPeyda, system-ui, sans-serif;
+  }
+  .website-shell .font-signature {
+    font-family: ApprovedDanstevis, ApprovedKalameh, cursive;
+  }
+}
+.website-shell .submission-notice {
+  position: fixed;
+  z-index: 60;
+  bottom: 24px;
+  inset-inline: 16px;
+  margin: auto;
+  max-width: 440px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #155d57;
+  color: white;
+  font-size: 14px;
+  text-align: center;
+}
+.website-shell [role="dialog"] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.site-hero-title {
+  font-size: var(--site-type-hero);
+}
+.site-hero-description {
+  font-size: var(--site-type-hero-body);
+}
+.website-shell[data-mode="dark"] {
+  --color-page: #191c20;
+  --color-text: #f1f5f9;
+  --color-muted: #cbd5e1;
+  --color-card: #2b3035;
+  --color-card-text: #f1f5f9;
+  --color-panel: #2b3035;
+  --color-link: #5eead4;
+  --color-services-consultation: #222b2c;
+  --color-faq-rule: #5eead466;
+  color-scheme: dark;
+}
+.website-shell[data-mode="dark"] #faq {
+  background: var(--color-page);
+  color: var(--color-text);
+}
+.website-shell[data-mode="dark"] [data-section-more] {
+  color: var(--color-muted);
+}
+.website-shell[data-mode="dark"] [data-section-more]:is(:hover, :focus-visible):not(:disabled) {
+  color: #ffe04c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .website-shell *,
+  .website-shell *::before,
+  .website-shell *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

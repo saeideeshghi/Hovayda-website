@@ -1,0 +1,2 @@
+// Fixed, trusted source only; never interpolate content or request data into this script.
+export const themeInit = `(function(){var t;try{t=localStorage.getItem('hovayda-theme')}catch(e){}document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()`;

@@ -1,0 +1,38 @@
+.navigation a {
+  color: inherit;
+  transition: color var(--motion-card) var(--motion-ease);
+}
+.navigation a > span {
+  color: inherit;
+}
+.navigation a > span:last-child {
+  width: 8px;
+  height: 1px;
+  background: #ffe04c80;
+  flex-shrink: 0;
+  transition:
+    height var(--motion-card),
+    width var(--motion-card),
+    border-radius var(--motion-card),
+    background-color var(--motion-card),
+    margin var(--motion-card);
+}
+.navigation a:hover,
+.navigation a:focus-visible {
+  color: #ffe04c;
+}
+.navigation a:hover > span:last-child,
+.navigation a:focus-visible > span:last-child {
+  width: 6px;
+  height: 6px;
+  margin-inline: 1px;
+  border-radius: 50%;
+  background: #ffe04c;
+}
+.phone a {
+  transition: color var(--motion-card);
+}
+.phone a:hover,
+.phone a:focus-visible {
+  color: #ffe04c;
+}

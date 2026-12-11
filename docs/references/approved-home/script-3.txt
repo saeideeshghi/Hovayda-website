@@ -1,0 +1,31 @@
+
+			// --- اسلایدر مقالات با Swiper ---
+			const articlesSwiper = new Swiper("#articles-swiper", {
+			  loop: true,
+			  speed: 500,
+			  spaceBetween: 16,
+			  autoplay: {
+			    delay: 5000,
+			    disableOnInteraction: false,
+			  },
+			  slidesPerView: 1,
+			  breakpoints: {
+			    640: { slidesPerView: 2 },
+			    1024: { slidesPerView: 3 },
+			  },
+			  navigation: {
+			    nextEl: "[data-articles-next]",
+			    prevEl: "[data-articles-prev]",
+			  },
+			});
+			
+			const sliderWrapper = document.querySelector("[data-articles-slider]");
+			if (sliderWrapper && articlesSwiper) {
+			  sliderWrapper.addEventListener("mouseenter", () => {
+			    articlesSwiper.autoplay.stop();
+			  });
+			  sliderWrapper.addEventListener("mouseleave", () => {
+			    articlesSwiper.autoplay.start();
+			  });
+			}
+		

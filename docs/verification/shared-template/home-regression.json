@@ -1,0 +1,97 @@
+{
+  "build": "production",
+  "channelThreshold": 12,
+  "transitions": "settled before capture",
+  "results": [
+    {
+      "comparison": "1440",
+      "size": [
+        1440,
+        2949
+      ],
+      "differentPixels": 16,
+      "percent": 0.000377
+    },
+    {
+      "comparison": "1920",
+      "size": [
+        1920,
+        2949
+      ],
+      "differentPixels": 16,
+      "percent": 0.000283
+    },
+    {
+      "comparison": "390",
+      "size": [
+        390,
+        3624
+      ],
+      "differentPixels": 15,
+      "percent": 0.001061
+    },
+    {
+      "comparison": "768",
+      "size": [
+        768,
+        3171
+      ],
+      "differentPixels": 15,
+      "percent": 0.000616
+    },
+    {
+      "comparison": "faq-open",
+      "size": [
+        1440,
+        345
+      ],
+      "differentPixels": 13,
+      "percent": 0.002617
+    },
+    {
+      "comparison": "hover-article",
+      "size": [
+        336,
+        305
+      ],
+      "differentPixels": 0,
+      "percent": 0.0
+    },
+    {
+      "comparison": "hover-expertise",
+      "size": [
+        262,
+        263
+      ],
+      "differentPixels": 0,
+      "percent": 0.0
+    },
+    {
+      "comparison": "hover-social",
+      "size": [
+        49,
+        49
+      ],
+      "differentPixels": 0,
+      "percent": 0.0
+    },
+    {
+      "comparison": "hover-why",
+      "size": [
+        208,
+        49
+      ],
+      "differentPixels": 0,
+      "percent": 0.0
+    },
+    {
+      "comparison": "menu",
+      "size": [
+        390,
+        900
+      ],
+      "differentPixels": 0,
+      "percent": 0.0
+    }
+  ]
+}

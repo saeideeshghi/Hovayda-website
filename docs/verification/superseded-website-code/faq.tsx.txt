@@ -1,0 +1,21 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { FaqMarkup } from "./faq-markup";
+export type FaqProps = {
+  open: number | null; setOpen: (index: number | null) => void;
+  heights: number[]; setBody: (index:number, element:HTMLDivElement|null) => void;
+};
+export function Faq() {
+  const [open, setOpen] = useState<number | null>(0);
+  const [heights, setHeights] = useState<number[]>([]);
+  const bodies = useRef<(HTMLDivElement | null)[]>([]);
+  const setBody = useCallback((index:number, element:HTMLDivElement|null) => {bodies.current[index]=element;}, []);
+  useEffect(() => {
+    const update = () => setHeights(bodies.current.map(body => body?.scrollHeight ?? 0));
+    const observer = new ResizeObserver(update);
+    bodies.current.forEach(body => { if (body?.firstElementChild) observer.observe(body.firstElementChild); });
+    update(); document.fonts.ready.then(update);
+    return () => observer.disconnect();
+  }, []);
+  return <FaqMarkup {...{open, setOpen, heights, setBody}} />;
+}

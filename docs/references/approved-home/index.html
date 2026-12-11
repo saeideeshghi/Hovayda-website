@@ -1,0 +1,3080 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+			/>
+		<title>Hoveyda Landing</title>
+		<!-- <link
+			rel="stylesheet"
+			href="https://unpkg.com/swiper@11/swiper-bundle.min.css"
+			/> -->
+      <link
+			rel="stylesheet"
+			href="src/swiper.css"
+			/>
+		<link href="./src/output.css" rel="stylesheet" />
+	</head>
+	<body
+		class="min-h-screen bg-[#F9FAFB] text-white font-ui"
+		dir="rtl"
+		>
+<header id="main-header" class="fixed inset-x-0 top-0 z-40">
+  <!-- نوار بالایی (موبایل + دسکتاپ) -->
+  <div
+    id="header-bg"
+    class="mt-2 border-b border-transparent bg-transparent backdrop-blur-0
+           transition-all duration-300"
+  >
+    <!-- هدر موبایل -->
+    <div
+      id="header-row-mobile"
+      class="flex items-center justify-between px-4 py-3 md:hidden"
+    >
+      <!-- دکمه همبرگری (بدون بک‌گراند، خطوط زرد) -->
+      <button
+        id="menu-toggle"
+        class="inline-flex items-center justify-center p-2"
+      >
+        <span class="sr-only">باز کردن منو</span>
+        <span class="flex flex-col gap-[4px]">
+          <span class="block w-5 h-0.5 bg-[#F8D838] rounded-full"></span>
+          <span class="block w-5 h-0.5 bg-[#F8D838] rounded-full"></span>
+          <span class="block w-5 h-0.5 bg-[#F8D838] rounded-full"></span>
+        </span>
+      </button>
+
+      <!-- آیکن‌ها + شب/روز + ورود/ثبت‌نام -->
+      <div class="relative flex items-center gap-3 text-sm">
+        <!-- دکمه شب/روز (اول) -->
+<button
+  type="button"
+  class="theme-toggle inline-flex items-center justify-center
+         h-8 w-8 rounded-full border border-slate-300/80
+         cursor-pointer bg-black/20 md:bg-transparent"
+  data-mode="dark"
+  title="حالت شب / روز"
+>
+  <!-- ماه -->
+  <span data-icon="moon" class="block">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      class="w-4 h-4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <!-- ماه ساده وسط دایره -->
+      <path
+        d="M15.5 4.5A6.5 6.5 0 0 1 11 17.5
+           7 7 0 0 0 15.5 4.5Z"
+      />
+    </svg>
+  </span>
+
+  <!-- خورشید (اول مخفی) -->
+  <span data-icon="sun" class="hidden">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      class="w-4 h-4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <!-- دایره وسط -->
+      <circle cx="12" cy="12" r="4" />
+      <!-- پرتوها -->
+      <line x1="12" y1="3"  x2="12" y2="1" />
+      <line x1="12" y1="23" x2="12" y2="21" />
+      <line x1="4.22" y1="4.22" x2="2.8"  y2="2.8" />
+      <line x1="19.78" y1="19.78" x2="21.2" y2="21.2" />
+      <line x1="3"    y1="12"   x2="1"   y2="12" />
+      <line x1="23"   y1="12"   x2="21"  y2="12" />
+      <line x1="4.22" y1="19.78" x2="2.8"  y2="21.2" />
+      <line x1="19.78" y1="4.22" x2="21.2" y2="2.8" />
+    </svg>
+  </span>
+</button>
+
+        <!-- ورود / ثبت‌نام (حذف نشه در موبایل) -->
+        <button
+          class="text-[13px]"
+          data-auth-open
+        >
+          ورود / ثبت‌نام
+        </button>
+
+        <!-- آیکن کاربر -->
+        <button
+          class="inline-flex items-center justify-center"
+          data-user-menu-trigger
+          data-user-menu-target="user-menu-mobile"
+        >
+          <img
+            src="./assets/contact.png"
+            alt="حساب کاربری"
+            class="w-5 h-5"
+          />
+        </button>
+
+        <!-- خط جداکننده بین کاربر و سرچ -->
+        <span class="h-5 w-px bg-[#F8D838]/80"></span>
+
+        <!-- آیکن سرچ -->
+        <button
+          id="mobile-search-open"
+          class="inline-flex items-center justify-center"
+        >
+          <img
+            src="./assets/search.png"
+            alt="جستجو"
+            class="w-5 h-5"
+          />
+        </button>
+
+        <!-- منوی کاربر (موبایل) -->
+        <div
+          id="user-menu-mobile"
+          class="hidden absolute left-0 top-full mt-2
+                 w-40 rounded-xl bg-slate-900/95 border border-slate-700
+                 shadow-lg text-[11px] text-slate-100"
+        >
+          <button
+            class="w-full text-right px-3 py-2 hover:bg-slate-800/80"
+          >
+            پروفایل من
+          </button>
+          <button
+            class="w-full text-right px-3 py-2 hover:bg-slate-800/80"
+          >
+            داشبورد
+          </button>
+          <button
+            class="w-full text-right px-3 py-2 hover:bg-slate-800/80"
+          >
+            تنظیمات
+          </button>
+          <button
+            class="w-full text-right px-3 py-2 text-red-300 hover:bg-slate-800/80"
+          >
+            خروج
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- هدر دسکتاپ -->
+    <div
+      id="header-row-desktop"
+      class="hidden md:flex items-center justify-between px-8 lg:px-16 py-4"
+    >
+      <!-- لوگو + منو -->
+      <div class="flex items-center gap-6 lg:gap-5">
+        <a href="#" class="shrink-0 flex items-center">
+          <img
+            src="./assets/logo-hoveyda.png"
+            alt="Hoveyda logo"
+            class="h-10 md:h-12 w-auto"
+          />
+        </a>
+
+<!-- منو دسکتاپ -->
+<ul
+  class="hidden md:flex items-center gap-5 lg:gap-8
+         text-[13px] md:text-sm lg:text-[15px]"
+>
+  <!-- فعال -->
+  <li>
+    <a
+      href="#"
+      class="group flex flex-col items-center gap-1 pb-2
+             text-[#F8D838]
+             "
+    >
+      <span class="transition-colors duration-150">
+        صفحه اصلی
+      </span>
+      <span
+        class="h-2 w-2 rounded-full bg-[#F8D838]
+               opacity-100 transition-opacity duration-150"
+      ></span>
+    </a>
+  </li>
+
+  <!-- سایر آیتم‌ها -->
+  <li>
+    <a
+      href="#services"
+      class="group flex flex-col items-center gap-1
+             text-white/90 transform
+             transition-all duration-200
+             hover:-translate-y-0.5"
+    >
+      <span
+        class="transition-colors duration-150 group-hover:text-[#F8D838]"
+      >
+        خدمات
+      </span>
+      <span
+        class="h-2 w-2 rounded-full bg-[#F8D838]
+               opacity-0 group-hover:opacity-100
+               transition-opacity duration-150"
+      ></span>
+    </a>
+  </li>
+
+  <li>
+    <a
+      href="#works"
+      class="group flex flex-col items-center gap-1
+             text-white/90 transform
+             transition-all duration-200
+             hover:-translate-y-0.5"
+    >
+      <span
+        class="transition-colors duration-150 group-hover:text-[#F8D838]"
+      >
+        نمونه کارها
+      </span>
+      <span
+        class="h-2 w-2 rounded-full bg-[#F8D838]
+               opacity-0 group-hover:opacity-100
+               transition-opacity duration-150"
+      ></span>
+    </a>
+  </li>
+
+  <li>
+    <a
+      href="#about"
+      class="group flex flex-col items-center gap-1
+             text-white/90 transform
+             transition-all duration-200
+             hover:-translate-y-0.5"
+    >
+      <span
+        class="transition-colors duration-150 group-hover:text-[#F8D838]"
+      >
+        درباره ما
+      </span>
+      <span
+        class="h-2 w-2 rounded-full bg-[#F8D838]
+               opacity-0 group-hover:opacity-100
+               transition-opacity duration-150"
+      ></span>
+    </a>
+  </li>
+
+  <li>
+    <a
+      href="#contact"
+      class="group flex flex-col items-center gap-1
+             text-white/90 transform
+             transition-all duration-200
+             hover:-translate-y-0.5"
+    >
+      <span
+        class="transition-colors duration-150 group-hover:text-[#F8D838]"
+      >
+        تماس با ما
+      </span>
+      <span
+        class="h-2 w-2 rounded-full bg-[#F8D838]
+               opacity-0 group-hover:opacity-100
+               transition-opacity duration-150"
+      ></span>
+    </a>
+  </li>
+
+  <li>
+    <a
+      href="#pricing"
+      class="group flex flex-col items-center gap-1
+             text-white/90 transform
+             transition-all duration-200
+             hover:-translate-y-0.5"
+    >
+      <span
+        class="transition-colors duration-150 group-hover:text-[#F8D838]"
+      >
+        تعرفه‌ها
+      </span>
+      <span
+        class="h-2 w-2 rounded-full bg-[#F8D838]
+               opacity-0 group-hover:opacity-100
+               transition-opacity duration-150"
+      ></span>
+    </a>
+  </li>
+</ul>
+
+      </div>
+
+      <!-- شب/روز + ورود/ثبت‌نام + کاربر + سرچ -->
+      <div class="relative flex items-center gap-3 md:gap-4 text-sm">
+        <!-- دکمه شب/روز (اول) -->
+<button
+  type="button"
+  class="theme-toggle inline-flex items-center justify-center
+         h-8 w-8 rounded-full border border-slate-300/80
+         cursor-pointer bg-black/20 md:bg-transparent"
+  data-mode="dark"
+  title="حالت شب / روز"
+>
+  <!-- ماه -->
+  <span data-icon="moon" class="block">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      class="w-4 h-4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <!-- ماه ساده وسط دایره -->
+      <path
+        d="M15.5 4.5A6.5 6.5 0 0 1 11 17.5
+           7 7 0 0 0 15.5 4.5Z"
+      />
+    </svg>
+  </span>
+
+  <!-- خورشید (اول مخفی) -->
+  <span data-icon="sun" class="hidden">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      class="w-4 h-4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <!-- دایره وسط -->
+      <circle cx="12" cy="12" r="4" />
+      <!-- پرتوها -->
+      <line x1="12" y1="3"  x2="12" y2="1" />
+      <line x1="12" y1="23" x2="12" y2="21" />
+      <line x1="4.22" y1="4.22" x2="2.8"  y2="2.8" />
+      <line x1="19.78" y1="19.78" x2="21.2" y2="21.2" />
+      <line x1="3"    y1="12"   x2="1"   y2="12" />
+      <line x1="23"   y1="12"   x2="21"  y2="12" />
+      <line x1="4.22" y1="19.78" x2="2.8"  y2="21.2" />
+      <line x1="19.78" y1="4.22" x2="21.2" y2="2.8" />
+    </svg>
+  </span>
+</button>
+
+
+
+<script>
+  const themeToggles = document.querySelectorAll(".theme-toggle");
+
+  if (themeToggles.length > 0) {
+    themeToggles.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const currentMode = btn.dataset.mode || "dark";
+        const nextMode = currentMode === "dark" ? "light" : "dark";
+
+        // روی همه دکمه‌ها (موبایل + دسکتاپ) اعمال کن
+        themeToggles.forEach((b) => {
+          b.dataset.mode = nextMode;
+
+          const moonIcon = b.querySelector('[data-icon="moon"]');
+          const sunIcon  = b.querySelector('[data-icon="sun"]');
+
+          if (!moonIcon || !sunIcon) return;
+
+          if (nextMode === "dark") {
+            moonIcon.classList.remove("hidden");
+            sunIcon.classList.add("hidden");
+          } else {
+            moonIcon.classList.add("hidden");
+            sunIcon.classList.remove("hidden");
+          }
+        });
+
+        // اگر بعداً تم واقعی dark/light خواستی:
+        // document.documentElement.classList.toggle("dark", nextMode === "dark");
+      });
+    });
+  }
+</script>
+
+
+
+        <!-- ورود / ثبت‌نام -->
+        <button
+          class="text-[13px] md:text-sm cursor-pointer
+                 transition-colors duration-150 hover:text-[#F8D838]"
+          data-auth-open
+        >
+          ورود / ثبت‌نام
+        </button>
+
+<!-- آیکن کاربر -->
+<button
+  class="relative inline-flex items-center justify-center cursor-pointer group"
+  data-user-menu-trigger
+  data-user-menu-target="user-menu-desktop"
+>
+  <!-- آیکن پیش‌فرض -->
+  <img
+    src="./assets/contact.svg"
+    alt="حساب کاربری"
+    class="w-5 h-5 transition-all duration-150 ease-out
+           opacity-100 scale-100
+           group-hover:opacity-0 group-hover:scale-75"
+  />
+
+  <!-- آیکن هنگام هاور -->
+  <img
+    src="./assets/contac2.svg"
+    alt="حساب کاربری"
+    class="w-5 h-5 absolute transition-all duration-150 ease-out
+           opacity-0 scale-75
+           group-hover:opacity-100 group-hover:scale-100"
+  />
+</button>
+
+        <!-- خط جداکننده بین کاربر و سرچ -->
+        <span class="h-5 w-px bg-[#F8D838]/80"></span>
+
+<!-- آیکن سرچ -->
+<button
+  id="desktop-search-open"
+  class="relative inline-flex items-center justify-center cursor-pointer group"
+>
+  <img
+    src="./assets/search.svg"
+    alt="جستجو"
+    class="w-5 h-5 transition-all duration-150 ease-out
+           opacity-100 scale-100
+           group-hover:opacity-0 group-hover:scale-75"
+  />
+
+  <img
+    src="./assets/search1.svg"
+    alt="جستجو"
+    class="w-5 h-5 absolute transition-all duration-150 ease-out
+           opacity-0 scale-75
+           group-hover:opacity-100 group-hover:scale-100"
+  />
+</button>
+
+
+        <!-- منوی کاربر (دسکتاپ) -->
+        <div
+          id="user-menu-desktop"
+          class="hidden absolute left-0 top-full mt-2
+                 w-44 rounded-xl bg-slate-900/95 border border-slate-700
+                 shadow-lg text-xs text-slate-100"
+        >
+          <button
+            class="w-full text-right px-3 py-2 hover:bg-slate-800/80"
+          >
+            پروفایل من
+          </button>
+          <button
+            class="w-full text-right px-3 py-2 hover:bg-slate-800/80"
+          >
+            داشبورد
+          </button>
+          <button
+            class="w-full text-right px-3 py-2 hover:bg-slate-800/80"
+          >
+            تنظیمات
+          </button>
+          <button
+            class="w-full text-right px-3 py-2 text-red-300 hover:bg-slate-800/80"
+          >
+            خروج
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- منوی موبایل فول‌اسکرین -->
+  <div
+    id="mobile-menu-overlay"
+    class="fixed inset-0 z-40 hidden md:hidden"
+  >
+    <!-- پس‌زمینه تیره -->
+    <div class="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
+
+    <div class="relative z-10 flex flex-col h-full">
+      <!-- بالا: لوگو وسط + دکمه بستن راست -->
+      <div class="relative px-4 pt-4 pb-4 flex justify-end">
+        <!-- لوگو وسط -->
+        <div
+          class="absolute inset-x-0 top-4 flex justify-center pointer-events-none"
+        >
+          <img
+            src="./assets/logo-hoveyda.png"
+            alt="Hoveyda logo"
+            class="h-9 w-auto"
+          />
+        </div>
+
+        <!-- دکمه بستن -->
+        <button
+          id="menu-close"
+          class="inline-flex items-center justify-center rounded-full
+                 border border-white/30 bg-black/40 p-2"
+        >
+          <span class="sr-only">بستن منو</span>
+          <span class="relative inline-block w-5 h-5">
+            <span
+              class="absolute left-0 top-1/2 block w-5 h-0.5 bg-[#F8D838]
+                     -translate-y-1/2 rotate-45"
+            ></span>
+            <span
+              class="absolute left-0 top-1/2 block w-5 h-0.5 bg-[#F8D838]
+                     -translate-y-1/2 -rotate-45"
+            ></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- لیست منوها با خط ساده زیر هر آیتم -->
+      <nav
+        class="flex-1 flex flex-col items-center justify-start
+               px-8 pt-6 space-y-6 text-base"
+      >
+        <!-- فعال -->
+        <a
+          href="#"
+          class="group flex flex-col items-center gap-2 text-[#F8D838]"
+          data-mobile-nav-link
+        >
+          <span>صفحه اصلی</span>
+          <span
+            class="h-[1px] w-28 rounded-full
+                   bg-[#F8D838]/80"
+          ></span>
+        </a>
+
+        <!-- بقیه آیتم‌ها -->
+        <a
+          href="#services"
+          class="group flex flex-col items-center gap-2 text-slate-100"
+          data-mobile-nav-link
+        >
+          <span
+            class="group-hover:text-[#F8D838] transition-colors duration-200"
+          >
+            خدمات
+          </span>
+          <span
+            class="h-[1px] w-28 rounded-full
+                   bg-[#F8D838]/30 group-hover:bg-[#F8D838]/80
+                   transition-colors duration-200"
+          ></span>
+        </a>
+
+        <a
+          href="#works"
+          class="group flex flex-col items-center gap-2 text-slate-100"
+          data-mobile-nav-link
+        >
+          <span
+            class="group-hover:text-[#F8D838] transition-colors duration-200"
+          >
+            نمونه کارها
+          </span>
+          <span
+            class="h-[1px] w-28 rounded-full
+                   bg-[#F8D838]/30 group-hover:bg-[#F8D838]/80
+                   transition-colors duration-200"
+          ></span>
+        </a>
+
+        <a
+          href="#about"
+          class="group flex flex-col items-center gap-2 text-slate-100"
+          data-mobile-nav-link
+        >
+          <span
+            class="group-hover:text-[#F8D838] transition-colors duration-200"
+          >
+            درباره ما
+          </span>
+          <span
+            class="h-[1px] w-28 rounded-full
+                   bg-[#F8D838]/30 group-hover:bg-[#F8D838]/80
+                   transition-colors duration-200"
+          ></span>
+        </a>
+
+        <a
+          href="#contact"
+          class="group flex flex-col items-center gap-2 text-slate-100"
+          data-mobile-nav-link
+        >
+          <span
+            class="group-hover:text-[#F8D838] transition-colors duration-200"
+          >
+            تماس با ما
+          </span>
+          <span
+            class="h-[1px] w-28 rounded-full
+                   bg-[#F8D838]/30 group-hover:bg-[#F8D838]/80
+                   transition-colors duration-200"
+          ></span>
+        </a>
+
+        <a
+          href="#pricing"
+          class="group flex flex-col items-center gap-2 text-slate-100"
+          data-mobile-nav-link
+        >
+          <span
+            class="group-hover:text-[#F8D838] transition-colors duration-200"
+          >
+            تعرفه‌ها
+          </span>
+          <span
+            class="h-[1px] w-28 rounded-full
+                   bg-[#F8D838]/30 group-hover:bg-[#F8D838]/80
+                   transition-colors duration-200"
+          ></span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+
+
+<!-- ===== سکشن هرو ===== -->
+<section
+  id="hero-section"
+  class="relative flex flex-col min-h-screen pt-16 md:pt-20"
+>
+  <!-- پس‌زمینه هرو -->
+  <div class="absolute inset-0 -z-10">
+    <!-- موبایل -->
+    <img
+      src="./assets/hoveyda-hero-mobile.png"
+      alt="Hoveyda hero background mobile"
+      class="block h-full w-full object-cover md:hidden"
+    />
+    <!-- دسکتاپ -->
+    <img
+      src="./assets/hoveyda-hero-desktop.png"
+      alt="Hoveyda hero background desktop"
+      class="hidden h-full w-full object-cover md:block"
+    />
+    <!-- overlay کمی تیره برای خوانایی بهتر -->
+    <div class="absolute inset-0 bg-black/30"></div>
+  </div>
+
+  <!-- محتوای هرو (مرکز صفحه) -->
+  <div
+    class="relative z-10 flex flex-1 items-center justify-center px-6 lg:px-20"
+  >
+    <div
+      class="mx-auto flex max-w-7xl flex-col items-center text-center"
+    >
+      <!-- متن بالا: هویدا، معمار... -->
+      <p
+        class="font-signature
+               text-[24px] sm:text-[32px] lg:text-[42px]
+               mb-[28px] sm:mb-[36px] lg:mb-[26px]"
+      >
+                <span class="text-[#F8D838]"> هویدا،</span>
+
+       
+         معمارِ ظهور برند تو!
+
+      </p>
+
+      <!-- عنوان اصلی + خط‌های کناری -->
+      <div
+        class="mb-[24px] sm:mb-[30px] lg:mb-[36px]
+               flex items-center justify-center gap-3"
+      >
+        <!-- خط سمت راست -->
+        <span
+          class="hidden sm:inline-flex h-[3px] w-[44px]
+                 rounded-full bg-[#FFE04C]/20"
+        ></span>
+
+        <h1
+          class="text-[28px] sm:text-[36px] lg:text-[54px]
+                 leading-tight font-extrabold"
+        >
+          دیده شدن اتفاقی نیست،
+          <span class="text-[#F8D838]">انتخابه</span>
+        </h1>
+
+        <!-- خط سمت چپ -->
+        <span
+          class="hidden sm:inline-flex h-[3px] w-[44px]
+                 rounded-full bg-[#FFE04C]/20"
+        ></span>
+      </div>
+
+      <!-- متن توضیح پایین -->
+      <p
+        class="text-[14px] sm:text-[16px] lg:text-[22px]
+               leading-relaxed max-w-8xl text-[#d5d5d5] font-ui "
+      >
+        هیچ برندی تصادفی دیده نمی‌شود، همه چیز با انتخاب درست شروع می‌شود.
+        هویدا به تو کمک می‌کند تا برندت را متمایز کنی، مسیرت را مشخص کنی و
+        با حرفه‌ای‌ها در یک سطح دیده شوی. همین حالا اقدام کن و فرصتت برای
+        دیده شدن را از دست نده.
+      </p>
+    </div>
+  </div>
+
+  <!-- نوار CTA پایین هرو (چسبیده به پایین سکشن) -->
+  <div class="relative z-10 px-0 pb-0">
+    <div
+      class="flex w-full items-center justify-center
+             min-h-[90px] sm:min-h-[100px] md:min-h-[120px]
+             bg-[#363535]/50 backdrop-blur-[10px]"
+    >
+      <div class="flex items-center gap-3 md:gap-3">
+        <a
+          href="#consult"
+          class="inline-flex items-center justify-center
+                 px-[0px]
+                 text-[18px] sm:text-[24px] lg:text-[32px]
+                 font-semibold text-white
+                 transition-colors duration-200
+                 hover:text-[#259086]"
+        >
+          مشاوره‌ی رایگان
+        </a>
+        <img
+          src="./assets/phone.svg"
+          alt="مشاوره"
+          class="h-7 w-7 md:h-10 md:w-10"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ===== مودال جستجو (دسکتاپ + موبایل) ===== -->
+<div
+  id="search-overlay"
+  class="fixed inset-0 z-40 hidden"
+>
+  <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+
+  <div
+    class="relative z-10 flex items-center justify-center
+           min-h-screen px-4"
+  >
+    <div
+      class="w-full max-w-md rounded-2xl
+             bg-slate-900/95 border border-[#259086]/40
+             shadow-2xl px-4 py-4 md:px-5 md:py-5"
+    >
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-sm md:text-[15px] text-slate-100">
+          جستجو در هویدا
+        </span>
+        <button
+          id="search-close"
+          class="inline-flex items-center justify-center rounded-full
+                 border border-white/30 bg-black/40 p-2"
+        >
+          <span class="sr-only">بستن جستجو</span>
+          <span class="relative inline-block w-5 h-5">
+            <span
+              class="absolute left-0 top-1/2 block w-5 h-0.5 bg-white
+                     -translate-y-1/2 rotate-45"
+            ></span>
+            <span
+              class="absolute left-0 top-1/2 block w-5 h-0.5 bg-white
+                     -translate-y-1/2 -rotate-45"
+            ></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="mt-1">
+        <div class="relative">
+          <input
+            type="text"
+            placeholder="مثلاً: کمپین اینستاگرام، سئو، هویت بصری..."
+            class="w-full rounded-full bg-white/10 border border-white/30
+                   px-10 py-2.5 text-sm text-white
+                   placeholder:text-slate-300
+                   focus:outline-none focus:ring-2 focus:ring-[#259086]
+                   focus:border-transparent"
+          />
+          <span
+            class="absolute right-3 top-1/2 -translate-y-1/2 opacity-80"
+          >
+            <img
+              src="./assets/search.png"
+              alt=""
+              class="w-4 h-4"
+            />
+          </span>
+        </div>
+      </div>
+
+      <p class="mt-3 text-[11px] text-slate-400">
+        چند نمونه برای جستجو:
+        «نمونه‌کار اینستاگرام»، «آموزش سئو»، «طراحی هویت بصری».
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== مودال ورود / ثبت‌نام ===== -->
+<div
+  id="auth-overlay"
+  class="fixed inset-0 z-50 hidden"
+>
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+
+  <div
+    class="relative z-10 flex items-center justify-center
+           min-h-screen px-4"
+  >
+    <div
+      class="w-full max-w-md rounded-3xl
+             bg-slate-900/95 border border-[#259086]/40
+             shadow-2xl px-5 py-6 md:px-7 md:py-7"
+    >
+      <!-- هدر مودال -->
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base md:text-lg font-semibold text-white">
+          حساب کاربری هویدا
+        </h2>
+        <button
+          id="auth-close"
+          class="inline-flex items-center justify-center rounded-full
+                 border border-white/30 bg-black/40 p-2"
+        >
+          <span class="sr-only">بستن</span>
+          <span class="relative inline-block w-5 h-5">
+            <span
+              class="absolute left-0 top-1/2 block w-5 h-0.5 bg-white
+                     -translate-y-1/2 rotate-45"
+            ></span>
+            <span
+              class="absolute left-0 top-1/2 block w-5 h-0.5 bg-white
+                     -translate-y-1/2 -rotate-45"
+            ></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- تب‌ها -->
+      <div
+        class="flex items-center mb-5 bg-slate-800/80
+               rounded-full p-1 text-xs md:text-sm"
+      >
+        <button
+          type="button"
+          data-auth-tab="login"
+          class="flex-1 py-2 rounded-full text-center
+                 text-white bg-[#259086] shadow"
+        >
+          ورود
+        </button>
+        <button
+          type="button"
+          data-auth-tab="register"
+          class="flex-1 py-2 rounded-full text-center
+                 text-slate-200 hover:text-white"
+        >
+          ثبت‌نام
+        </button>
+      </div>
+
+      <!-- فرم ورود -->
+      <form id="auth-form-login" class="space-y-4">
+        <div class="space-y-1.5">
+          <label
+            class="block text-xs md:text-[13px] text-slate-200"
+          >
+            ایمیل یا شماره موبایل
+          </label>
+          <input
+            type="text"
+            class="w-full rounded-xl bg-slate-800/80
+                   border border-slate-600
+                   px-3.5 py-2 text-sm text-white
+                   placeholder:text-slate-400
+                   focus:outline-none focus:ring-2 focus:ring-[#259086]
+                   focus:border-transparent"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label
+            class="block text-xs md:text-[13px] text-slate-200"
+          >
+            رمز عبور
+          </label>
+          <input
+            type="password"
+            class="w-full rounded-xl bg-slate-800/80
+                   border border-slate-600
+                   px-3.5 py-2 text-sm text-white
+                   placeholder:text-slate-400
+                   focus:outline-none focus:ring-2 focus:ring-[#259086]
+                   focus:border-transparent"
+            placeholder="••••••••"
+          />
+        </div>
+
+        <!-- یادآوری + فراموشی رمز عبور -->
+        <div
+          class="flex items-center justify-between
+                 text-[11px] text-slate-400"
+        >
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input
+              type="checkbox"
+              class="w-3.5 h-3.5 rounded border-slate-500 bg-slate-800
+                     text-[#259086] focus:ring-0"
+            />
+            <span>مرا به خاطر بسپار</span>
+          </label>
+          <button
+            type="button"
+            class="text-[#FCA311] hover:underline"
+          >
+            فراموشی رمز عبور؟
+          </button>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full mt-2 inline-flex items-center justify-center
+                 rounded-full bg-[#FCA311] text-slate-900
+                 font-semibold text-sm md:text-[15px] py-2.5
+                 transition-colors duration-200
+                 hover:bg-[#fbbf24]"
+        >
+          ورود به هویدا
+        </button>
+
+        <p class="mt-2 text-[11px] text-slate-400 text-center">
+          با ورود، <a href="#rules" class="text-[#FCA311] hover:underline">شرایط و قوانین</a> را می‌پذیری.
+        </p>
+      </form>
+
+      <!-- فرم ثبت‌نام -->
+      <form
+        id="auth-form-register"
+        class="space-y-4 hidden"
+      >
+        <div class="space-y-1.5">
+          <label
+            class="block text-xs md:text-[13px] text-slate-200"
+          >
+            نام کامل
+          </label>
+          <input
+            type="text"
+            class="w-full rounded-xl bg-slate-800/80
+                   border border-slate-600
+                   px-3.5 py-2 text-sm text-white
+                   placeholder:text-slate-400
+                   focus:outline-none focus:ring-2 focus:ring-[#259086]
+                   focus:border-transparent"
+            placeholder="نام و نام خانوادگی"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label
+            class="block text-xs md:text-[13px] text-slate-200"
+          >
+            ایمیل یا شماره موبایل
+          </label>
+          <input
+            type="text"
+            class="w-full rounded-xl bg-slate-800/80
+                   border border-slate-600
+                   px-3.5 py-2 text-sm text-white
+                   placeholder:text-slate-400
+                   focus:outline-none focus:ring-2 focus:ring-[#259086]
+                   focus:border-transparent"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label
+            class="block text-xs md:text-[13px] text-slate-200"
+          >
+            رمز عبور
+          </label>
+          <input
+            type="password"
+            class="w-full rounded-xl bg-slate-800/80
+                   border border-slate-600
+                   px-3.5 py-2 text-sm text-white
+                   placeholder:text-slate-400
+                   focus:outline-none focus:ring-2 focus:ring-[#259086]
+                   focus:border-transparent"
+            placeholder="حداقل ۸ کاراکتر"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full mt-2 inline-flex items-center justify-center
+                 rounded-full bg-[#259086] text-white
+                 font-semibold text-sm md:text-[15px] py-2.5
+                 transition-colors duration-200
+                 hover:bg-[#1f7a71]"
+        >
+          ساخت حساب
+        </button>
+
+        <p class="mt-2 text-[11px] text-slate-400 text-center">
+          با ساخت حساب، <a href="#rules" class="text-[#FCA311] hover:underline">شرایط و قوانین</a> را می‌پذیری.
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== دکمه و پنل گفت‌وگو آنلاین (شناور) ===== -->
+<button
+  id="chat-toggle"
+  class="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 cursor-pointer
+         z-40 inline-flex items-center justify-center
+         rounded-full bg-[#F8D838] text-white
+         w-14 h-14 shadow-lg shadow-black/40
+         hover:bg-[#fbbf24] transition-all duration-200"
+>
+  <img
+    src="./assets/sup.png"
+    alt="گفت‌وگو آنلاین"
+    class="w-10 h-10"
+  />
+</button>
+
+
+<div
+  id="chat-panel"
+  class="hidden fixed bottom-20 left-4 sm:bottom-24 sm:left-6
+         z-40 w-72 sm:w-80
+         rounded-2xl bg-slate-900/95 border border-[#259086]/40
+         shadow-2xl p-4 text-right"
+>
+  <div class="flex items-center justify-between mb-3">
+    <div class="flex items-center gap-2">
+      <img
+        src="./assets/hoveyda-mascot.png"
+        alt="Hoveyda chat"
+        class="w-7 h-7"
+      />
+      <div>
+        <p class="text-[13px] font-semibold text-white">
+          گفت‌وگو آنلاین با هویدا
+        </p>
+        <p class="text-[11px] text-slate-300">
+          اطلاعاتت رو بنویس تا ادامه گفتگو رو شروع کنیم.
+        </p>
+      </div>
+    </div>
+    <button
+      id="chat-close"
+      class="inline-flex items-center justify-center rounded-full
+             border border-white/30 bg-black/40 p-1.5"
+    >
+      <span class="sr-only">بستن</span>
+      <span class="relative inline-block w-4 h-4">
+        <span
+          class="absolute left-0 top-1/2 block w-4 h-0.5 bg-white
+                 -translate-y-1/2 rotate-45"
+        ></span>
+        <span
+          class="absolute left-0 top-1/2 block w-4 h-0.5 bg-white
+                 -translate-y-1/2 -rotate-45"
+        ></span>
+      </span>
+    </button>
+  </div>
+
+  <form class="space-y-3 text-[12px]">
+    <div class="space-y-1">
+      <label class="block text-slate-200">نام و نام خانوادگی</label>
+      <input
+        type="text"
+        class="w-full rounded-xl bg-slate-800/80
+               border border-slate-600
+               px-3 py-1.5 text-[12px] text-white
+               placeholder:text-slate-400
+               focus:outline-none focus:ring-2 focus:ring-[#259086]
+               focus:border-transparent"
+        placeholder="مثلاً: علی رضایی"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label class="block text-slate-200">شماره تلفن</label>
+      <input
+        type="tel"
+        dir="ltr"
+        class="w-full rounded-xl bg-slate-800/80
+               border border-slate-600
+               px-3 py-1.5 text-[12px] text-white
+               placeholder:text-slate-400
+               focus:outline-none focus:ring-2 focus:ring-[#259086]
+               focus:border-transparent"
+        placeholder="09XXXXXXXXX"
+      />
+    </div>
+
+    <div class="space-y-1">
+      <label class="block text-slate-200">پیام اولیه</label>
+      <textarea
+        rows="3"
+        class="w-full rounded-xl bg-slate-800/80
+               border border-slate-600
+               px-3 py-1.5 text-[12px] text-white
+               placeholder:text-slate-400
+               focus:outline-none focus:ring-2 focus:ring-[#259086]
+               focus:border-transparent resize-none"
+        placeholder="خیلی کوتاه بگو در چه موردی می‌خوای صحبت کنیم..."
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      class="w-full inline-flex items-center justify-center
+             rounded-full bg-[#259086] text-white
+             font-semibold text-[12px] py-2
+             transition-colors duration-200
+             hover:bg-[#1f7a71]"
+    >
+      شروع گفت‌وگو
+    </button>
+  </form>
+</div>
+
+
+
+
+
+
+<!-- سکشن حوزه‌های تخصصی هویدا -->
+<section class="relative z-10 bg-[#F9FAFB] text-slate-900 py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <!-- هدر -->
+    <div class="mb-6 flex items-center justify-between">
+      <h2 class="font-ui text-[#373733] text-2xl font-bold md:text-3xl">
+        حوزه‌های تخصصی هویدا
+      </h2>
+      <button
+        class="flex items-center gap-2 text-xs text-black/50 transition-colors hover:text-[#FFE04C] md:text-sm"
+      >
+        <span class="cursor-pointer">بیشتر ببینید</span>
+        <span class="inline-block cursor-pointer text-lg leading-none">
+          &rsaquo;
+        </span>
+      </button>
+    </div>
+
+    <!-- گرید کارت‌ها: زیر 675 = 1 ستون، 675–1020 = 2 ستون، بالای 1020 = 4 ستون -->
+    <div
+      class="grid gap-6
+             grid-cols-1
+             min-[675px]:grid-cols-2
+             min-[1020px]:grid-cols-4"
+    >
+
+      <!-- ========== کارت ۱ (کادر سبز) ========== -->
+      <article
+        class="group relative overflow-hidden rounded-[16px]
+               border border-[#D3D3D3]
+               bg-white text-[#191818]
+               shadow-[0_0_30px_rgba(0,0,0,0.04)]
+               transition-transform duration-300 ease-out
+               "
+      >
+        <!-- overlay هاور -->
+        <div
+          class="pointer-events-none absolute inset-0 z-0
+                 rounded-[16px] bg-[#363535]/80
+                 opacity-0 group-hover:opacity-100
+                 backdrop-blur-[20px]
+                 shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+                 transition-all duration-300"
+        ></div>
+
+        <!-- کادر سبز -->
+        <span
+          class="pointer-events-none absolute top-0 right-0 z-20
+                 w-[64px] h-[64px]
+                 rounded-tr-[16px] border-[3px] border-[#259086]
+                 border-l-transparent border-b-transparent"
+        ></span>
+        <span
+          class="pointer-events-none absolute top-0 right-[32px] z-20
+                 w-[calc(50%-32px)] border-t-[3px] border-[#259086]"
+        ></span>
+        <span
+          class="pointer-events-none absolute top-[32px] right-0 z-20
+                 h-[calc(50%-32px)] border-r-[3px] border-[#259086]"
+        ></span>
+        <span
+          class="pointer-events-none absolute bottom-0 left-0 z-20
+                 w-[64px] h-[64px]
+                 rounded-bl-[16px] border-[3px] border-[#259086]
+                 border-r-transparent border-t-transparent"
+        ></span>
+        <span
+          class="pointer-events-none absolute bottom-0 left-[32px] z-20
+                 w-[calc(50%-32px)] border-b-[3px] border-[#259086]"
+        ></span>
+        <span
+          class="pointer-events-none absolute bottom-[32px] left-0 z-20
+                 h-[calc(50%-32px)] border-l-[3px] border-[#259086]"
+        ></span>
+
+        <!-- محتوا -->
+        <div
+          class="relative z-30 flex h-full
+                 flex-row-reverse min-[1020px]:flex-col
+                 items-stretch
+                 px-4 py-4 md:px-5 md:py-5 min-[1020px]:px-6 min-[1020px]:py-7
+                 min-h-[150px] md:min-h-[180px] min-[1020px]:min-h-[260px]"
+        >
+          <!-- آیکون + تیتر (راست) -->
+          <div
+            class="flex-shrink-0
+                   w-[40%] min-[1020px]:w-full max-[675px]:w-1/2
+                   flex flex-col items-center justify-center
+                   text-right min-[1020px]:text-center gap-2"
+          >
+            <img
+              src="./assets/headphone icon.svg"
+              alt="پشتیبانی ۲۴ ساعته"
+              class="w-[56px] h-[56px]
+                     md:w-[72px] md:h-[72px]
+                     min-[1020px]:w-[88px] min-[1020px]:h-[88px]
+                     object-contain"
+            />
+            <h3
+              class="font-ui font-bold
+                     text-[13px] md:text-[14px] min-[1020px]:text-[15px]
+                     text-[#191818]
+                     group-hover:text-white
+                     transition-colors duration-300"
+            >
+              پشتیبانی ۲۴ ساعته
+            </h3>
+          </div>
+
+          <!-- متن + CTA (چپ) -->
+          <div
+            class="flex-1 flex flex-col justify-center gap-2
+                   pr-3 min-[1020px]:pr-0 min-[1020px]:mt-4
+                   text-right min-[1020px]:text-center
+                   max-[675px]:w-1/2 max-[675px]:pr-0 max-[675px]:mx-auto
+                   max-[675px]:items-center max-[675px]:text-center"
+          >
+            <p
+              class="font-display
+                     text-[11px] md:text-[13px]
+                     leading-relaxed
+                     text-slate-700
+                     group-hover:text-slate-100
+                     transition-colors duration-300
+                     mb-1 min-[1020px]:mb-2"
+            >
+              وقتی سؤال یا مشکلی داری، تیم پشتیبانی ما ۲۴ ساعته کنار توست؛
+              از تنظیم کمپین تا تحلیل نتایج، قدم‌به‌قدم همراهت هستیم تا تنها نمانی.
+            </p>
+
+            <button
+              class="mt-1 min-[1020px]:mt-2
+                     inline-flex items-center justify-center gap-3
+                     text-[11px] md:text-xs font-ui font-medium
+                     text-[#155D57] group-hover:text-[#FFE04C]
+                     cursor-pointer transition-colors duration-300"
+            >
+              <span
+                class="hidden sm:inline-block h-px w-8
+                       bg-[#155D57]/25 group-hover:bg-[#FFE04C]/60"
+              ></span>
+              <span>بیشتر بدانید</span>
+              <span
+                class="hidden sm:inline-block h-px w-8
+                       bg-[#155D57]/25 group-hover:bg-[#FFE04C]/60"
+              ></span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ========== کارت ۲ ========== -->
+      <article
+        class="group relative overflow-hidden rounded-[16px]
+               border border-[#D3D3D3]
+               bg-[#363535] text-slate-50
+               shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+               transition-transform duration-300 ease-out
+               
+               min-[1020px]:bg-white min-[1020px]:text-[#191818]
+               min-[1020px]:shadow-[0_0_30px_rgba(0,0,0,0.04)]"
+      >
+        <!-- overlay هاور -->
+        <div
+          class="pointer-events-none absolute inset-0 z-0
+                 rounded-[16px] bg-[#363535]/85
+                 opacity-0 group-hover:opacity-100
+                 backdrop-blur-[20px]
+                 shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+                 transition-all duration-300"
+        ></div>
+
+        <div
+          class="relative z-30 flex h-full
+                 flex-row-reverse min-[1020px]:flex-col
+                 items-stretch
+                 px-4 py-4 md:px-5 md:py-5 min-[1020px]:px-6 min-[1020px]:py-7
+                 min-h-[150px] md:min-h-[180px] min-[1020px]:min-h-[260px]"
+        >
+          <div
+            class="flex-shrink-0
+                   w-[40%] min-[1020px]:w-full max-[675px]:w-1/2
+                   flex flex-col items-center justify-center
+                   text-right min-[1020px]:text-center gap-2"
+          >
+            <img
+              src="./assets/google icon.svg"
+              alt="صدر نتایج گوگل"
+              class="w-[56px] h-[56px]
+                     md:w-[72px] md:h-[72px]
+                     min-[1020px]:w-[88px] min-[1020px]:h-[88px]
+                     object-contain"
+            />
+            <h3
+              class="font-ui font-bold
+                     text-[13px] md:text-[14px] min-[1020px]:text-[15px]
+                     text-slate-50 min-[1020px]:text-[#191818]
+                     group-hover:text-white
+                     transition-colors	duration-300"
+            >
+              صدر نتایج گوگل
+            </h3>
+          </div>
+
+          <div
+            class="flex-1 flex flex-col justify-center gap-2
+                   pr-3 min-[1020px]:pr-0 min-[1020px]:mt-4
+                   text-right min-[1020px]:text-center
+                   max-[675px]:w-1/2 max-[675px]:pr-0 max-[675px]:mx-auto
+                   max-[675px]:items-center max-[675px]:text-center"
+          >
+            <p
+              class="font-display
+                     text-[11px] md:text-[13px]
+                     leading-relaxed
+                     text-slate-100 min-[1020px]:text-slate-700
+                     group-hover:text-slate-100
+                     transition-colors duration-300
+                     mb-1 min-[1020px]:mb-2"
+            >
+              با سئوی هوشمند، لندینگ دقیق و رصد مداوم داده‌ها کمک می‌کنیم
+              در سرچ‌های مهم، برندت بالاتر دیده شود و کلیک‌های باکیفیت بگیری.
+            </p>
+
+            <button
+              class="mt-1 min-[1020px]:mt-2
+                     inline-flex items-center justify-center gap-3
+                     text-[11px] md:text-xs font-ui font-medium
+                     text-[#FFE04C] min-[1020px]:text-[#155D57]
+                     group-hover:text-[#FFE04C]
+                     cursor-pointer transition-colors duration-300"
+            >
+              <span
+                class="hidden sm:inline-block h-px w-8
+                       bg-[#FFE04C]/60 min-[1020px]:bg-[#155D57]/25
+                       group-hover:bg-[#FFE04C]/60"
+              ></span>
+              <span>بیشتر بدانید</span>
+              <span
+                class="hidden sm:inline-block h-px w-8
+                       bg-[#FFE04C]/60 min-[1020px]:bg-[#155D57]/25
+                       group-hover:bg-[#FFE04C]/60"
+              ></span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ========== کارت ۳ (کادر سبز) ========== -->
+      <article
+        class="group relative overflow-hidden rounded-[16px]
+               border border-[#D3D3D3]
+               bg-white text-[#191818]
+               shadow-[0_0_30px_rgba(0,0,0,0.04)]
+               transition-transform duration-300 ease-out
+               "
+      >
+        <!-- overlay -->
+        <div
+          class="pointer-events-none absolute inset-0 z-0
+                 rounded-[16px] bg-[#363535]/80
+                 opacity-0 group-hover:opacity-100
+                 backdrop-blur-[20px]
+                 shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+                 transition-all duration-300"
+        ></div>
+
+        <!-- کادر سبز -->
+        <span
+          class="pointer-events-none absolute top-0 right-0 z-20
+                 w-[64px] h-[64px]
+                 rounded-tr-[16px] border-[3px] border-[#259086]
+                 border-l-transparent border-b-transparent"
+        ></span>
+        <span
+          class="pointer-events-none absolute top-0 right-[32px] z-20
+                 w-[calc(50%-32px)] border-t-[3px] border-[#259086]"
+        ></span>
+        <span
+          class="pointer-events-none absolute top-[32px] right-0 z-20
+                 h-[calc(50%-32px)] border-r-[3px] border-[#259086]"
+        ></span>
+        <span
+          class="pointer-events-none absolute bottom-0 left-0 z-20
+                 w-[64px] h-[64px]
+                 rounded-bl-[16px] border-[3px] border-[#259086]
+                 border-r-transparent border-t-transparent"
+        ></span>
+        <span
+          class="pointer-events-none absolute bottom-0 left-[32px] z-20
+                 w-[calc(50%-32px)] border-b-[3px] border-[#259086]"
+        ></span>
+        <span
+          class="pointer-events-none absolute bottom-[32px] left-0 z-20
+                 h-[calc(50%-32px)] border-l-[3px] border-[#259086]"
+        ></span>
+
+        <div
+          class="relative z-30 flex h-full
+                 flex-row-reverse min-[1020px]:flex-col
+                 items-stretch
+                 px-4 py-4 md:px-5 md:py-5 min-[1020px]:px-6 min-[1020px]:py-7
+                 min-h-[150px] md:min-h-[180px] min-[1020px]:min-h-[260px]"
+        >
+          <div
+            class="flex-shrink-0
+                   w-[40%] min-[1020px]:w-full max-[675px]:w-1/2
+                   flex flex-col items-center justify-center
+                   text-right min-[1020px]:text-center gap-2"
+          >
+            <img
+              src="./assets/icons8_google_meet 2.svg"
+              alt="تولید محتوای اثرگذار"
+              class="w-[56px] h-[56px]
+                     md:w-[72px] md:h-[72px]
+                     min-[1020px]:w-[88px] min-[1020px]:h-[88px]
+                     object-contain"
+            />
+            <h3
+              class="font-ui font-bold
+                     text-[13px] md:text-[14px] min-[1020px]:text-[15px]
+                     text-[#191818]
+                     group-hover:text-white
+                     transition-colors duration-300"
+            >
+              تولید محتوای اثرگذار
+            </h3>
+          </div>
+
+          <div
+            class="flex-1 flex flex-col justify-center gap-2
+                   pr-3 min-[1020px]:pr-0 min-[1020px]:mt-4
+                   text-right min-[1020px]:text-center
+                   max-[675px]:w-1/2 max-[675px]:pr-0 max-[675px]:mx-auto
+                   max-[675px]:items-center max-[675px]:text-center"
+          >
+            <p
+              class="font-display
+                     text-[11px] md:text-[13px]
+                     leading-relaxed
+                     text-slate-700
+                     group-hover:text-slate-100
+                     transition-colors duration-300
+                     mb-1 min-[1020px]:mb-2"
+            >
+              محتوایی می‌سازیم که فقط تقویم را پر نکند؛
+              شخصیت برندت را نشان بدهد و مخاطب را به اقدام واقعی نزدیک کند.
+            </p>
+
+            <button
+              class="mt-1 min-[1020px]:mt-2
+                     inline-flex items-center justify-center gap-3
+                     text-[11px] md:text-xs font-ui font-medium
+                     text-[#155D57] group-hover:text-[#FFE04C]
+                     cursor-pointer transition-colors duration-300"
+            >
+              <span
+                class="hidden sm:inline-block h-px w-8
+                       bg-[#155D57]/25 group-hover:bg-[#FFE04C]/60"
+              ></span>
+              <span>بیشتر بدانید</span>
+              <span
+                class="hidden sm:inline-block h-px w-8
+                       bg-[#155D57]/25 group-hover:bg-[#FFE04C]/60"
+              ></span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ========== کارت ۴ ========== -->
+      <article
+        class="group relative overflow-hidden rounded-[16px]
+               border border-[#D3D3D3]
+               bg-[#363535] text-slate-50
+               shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+               transition-transform duration-300 ease-out
+               
+               min-[1020px]:bg-white min-[1020px]:text-[#191818]
+               min-[1020px]:shadow-[0_0_30px_rgba(0,0,0,0.04)]"
+      >
+        <!-- overlay -->
+        <div
+          class="pointer-events-none absolute inset-0 z-0
+                 rounded-[16px] bg-[#363535]/85
+                 opacity-0 group-hover:opacity-100
+                 backdrop-blur-[20px]
+                 shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+                 transition-all duration-300"
+        ></div>
+
+        <div
+          class="relative z-30 flex h-full
+                 flex-row-reverse min-[1020px]:flex-col
+                 items-stretch
+                 px-4 py-4 md:px-5 md:py-5 min-[1020px]:px-6 min-[1020px]:py-7
+                 min-h-[150px] md:min-h-[180px] min-[1020px]:min-h-[260px]"
+        >
+          <div
+            class="flex-shrink-0
+                   w-[40%] min-[1020px]:w-full max-[675px]:w-1/2
+                   flex flex-col items-center justify-center
+                   text-right min-[1020px]:text-center gap-2"
+          >
+            <img
+              src="./assets/Vector.svg"
+              alt="مسیر رشد برند شما"
+              class="w-[56px] h-[56px]
+                     md:w-[72px] md:h-[72px]
+                     min-[1020px]:w-[88px] min-[1020px]:h-[88px]
+                     object-contain"
+            />
+            <h3
+              class="font-ui font-bold
+                     text-[13px] md:text-[14px] min-[1020px]:text-[15px]
+                     text-slate-50 min-[1020px]:text-[#191818]
+                     group-hover:text-white
+                     transition-colors duration-300"
+            >
+              مسیر رشد برند شما
+            </h3>
+          </div>
+
+          <div
+            class="flex-1 flex flex-col justify-center gap-2
+                   pr-3 min-[1020px]:pr-0 min-[1020px]:mt-4
+                   text-right min-[1020px]:text-center
+                   max-[675px]:w-1/2 max-[675px]:pr-0 max-[675px]:mx-auto
+                   max-[675px]:items-center max-[675px]:text-center"
+          >
+            <p
+              class="font-display
+                     text-[11px] md:text-[13px]
+                     leading-relaxed
+                     text-slate-100 min-[1020px]:text-slate-700
+                     group-hover:text-slate-100
+                     transition-colors duration-300
+                     mb-1 min-[1020px]:mb-2"
+            >
+              از شناخت بازار و پرسونای مخاطب تا طراحی قیف فروش،
+              مسیری می‌چینیم که هر قدمش قابل اندازه‌گیری و بهینه‌سازی باشد.
+            </p>
+
+            <button
+              class="mt-1 min-[1020px]:mt-2
+                     inline-flex items-center justify-center gap-3
+                     text-[11px] md:text-xs font-ui font-medium
+                     text-[#FFE04C] min-[1020px]:text-[#155D57]
+                     group-hover:text-[#FFE04C]
+                     cursor-pointer transition-colors duration-300"
+            >
+              <span
+                class="hidden sm:inline-block h-px w-8
+                       bg-[#FFE04C]/60 min-[1020px]:bg-[#155D57]/25
+                       group-hover:bg-[#FFE04C]/60"
+              ></span>
+              <span>بیشتر بدانید</span>
+              <span
+                class="hidden sm:inline-block h-px w-8
+                       bg-[#FFE04C]/60 min-[1020px]:bg-[#155D57]/25
+                       group-hover:bg-[#FFE04C]/60"
+              ></span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+		<!-- سکشن "چرا هویدا" + CTA -->
+		<section class="relative z-10 bg-[#F9FAFB] text-slate-900 py-3">
+			<div class="max-w-3xl mx-auto px-4 text-center">
+				<h2 class="font-ui font-bold text-2xl md:text-3xl mb-4 text-[#373733]">
+					چرا هویدا
+				</h2>
+				<div class="mb-6 flex items-center justify-center gap-3 md:gap-4">
+					<span class="h-[1px] w-8 md:w-8 bg-[#259086]/30 rounded-full"></span>
+					<p
+						class="font-signature text-xl md:text-2xl text-emerald-700 whitespace-nowrap"
+						>
+						چرا ما کیفیت رو برای تو جدی می‌گیریم
+					</p>
+					<span class="h-[1px] w-8 md:w-8 bg-[#259086]/30 rounded-full"></span>
+				</div>
+				<p
+					class="text-sm md:text-[15px] leading-relaxed text-slate-700 mb-10 text-right"
+					>
+					در هویدا، ما باور داریم کیفیت نباید امتیازی لوکس یا انتخابی اضافه
+					باشه، باید حق هر برندی باشه که می‌خواد بدرخشه. ما با وسواس در
+					جزئیات، خلاقیت در طراحی و احترام به هویت برندت، کاری می‌کنیم خروجی
+					فقط زیبا نباشه، بلکه اثرگذار و ماندگار باشه؛ چون وقتی کیفیت به
+					حقیقت تبدیل می‌شه، اعتماد و نتیجه هم خودش میاد.
+				</p>
+				<div class="flex justify-center">
+					<div class="relative inline-flex items-center">
+						<a
+							href="#consult"
+							class="relative z-10 inline-flex items-center gap-3
+							 px-4.5 pr-12 py-3
+							rounded-2xl bg-[#259086] text-white
+							text-sm md:text-base font-medium
+							transition-all duration-300
+							hover:bg-[#FCA311] hover:shadow-lg hover:-translate-y-1"
+							>
+						<span class="whitespace-nowrap">
+						وقتشه هویدا باشی
+						</span>
+						<span class="text-xl leading-none pt-1">
+						&#8592;
+						</span>
+						</a>
+						<img
+							src="./assets/hoveyda-mascot.png"
+							alt="هویدا"
+							class="absolute -right-5 md:-right-8 bottom-[5px]
+							h-16 md:h-20 w-auto
+							translate-y-2 translate-x-1
+							pointer-events-none select-none z-20"
+							/>
+					</div>
+				</div>
+			</div>
+		</section>
+<section
+  id="articles"
+  class="relative z-10 bg-slate-50 text-slate-900 py-8 "
+>
+  <div class="mx-auto max-w-6xl px-4">
+    <!-- هدر -->
+    <div class="mb-6 flex items-center justify-between">
+      <h2 class="font-ui text-[#373733] text-2xl font-bold md:text-3xl">
+        مقالات
+      </h2>
+      <button
+        class="flex items-center gap-2 text-xs text-black/50 transition-colors hover:text-[#FFE04C] md:text-sm"
+      >
+        <span class="cursor-pointer">بیشتر بخوانید</span>
+        <span class="inline-block cursor-pointer text-lg leading-none">
+          &rsaquo;
+        </span>
+      </button>
+    </div>
+
+    <!-- رپر اسلایدر -->
+    <div class="relative mt-4" data-articles-slider>
+      <!-- فلش قبلی -->
+      <button
+        type="button"
+        data-articles-prev
+        class="absolute right-0 top-[115px] z-10 hidden h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-lg text-emerald-700 md:flex"
+      >
+        <span class="text-2xl">&#x276E;</span>
+      </button>
+
+      <!-- فلش بعدی -->
+      <button
+        type="button"
+        data-articles-next
+        class="absolute left-0 top-[115px] z-10 hidden h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-lg text-emerald-700 md:flex"
+      >
+        <span class="text-2xl">&#x276F;</span>
+      </button>
+
+      <!-- ویوپورت Swiper -->
+      <div class="md:px-10">
+        <div id="articles-swiper" class="swiper">
+          <div class="swiper-wrapper">
+            <!-- ***** اسلاید ۱ ***** -->
+            <div class="swiper-slide">
+              <article class="group font-ui cursor-pointer">
+                <!-- تصویر با رادیوس 16 + افکت هاور -->
+                <div
+                  class="relative w-full aspect-[16/10]
+                         overflow-hidden rounded-[16px]"
+                >
+                  <img
+                    src="./assets/article-1.jpg"
+                    alt=""
+                    class="h-full w-full object-cover
+                           transition-transform duration-300
+                           group-hover:scale-[1.03]"
+                  />
+
+                  <!-- اوورلی هاور -->
+                  <div
+                    class="absolute inset-0 flex items-center justify-center
+                           bg-slate-900/40 opacity-0
+                           transition-all duration-300
+                           backdrop-blur-[10px]
+                           shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+                           group-hover:opacity-100"
+                  >
+                    <div class="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                      <!-- عنوان + دو خط زرد -->
+                      <div class="mb-4 flex items-center justify-center gap-3">
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                        <h3
+                          class="text-[18px] md:text-[20px] font-semibold text-[#FFE04C]"
+                        >
+                          تبلیغات خلاقانه
+                        </h3>
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                      </div>
+
+                      <!-- متن کوتاه -->
+                      <p
+                        class="text-xs text-slate-50/90 md:text-sm md:max-w-md"
+                      >
+                        سمپل متن کوتاه درباره‌ی نقش تبلیغات خلاقانه در
+                        دنیای شلوغ رسانه‌ای و این‌که چطور می‌توان با ایده‌ی
+                        درست دیده شد.
+                      </p>
+
+                      <!-- دکمه بیشتر بدانید -->
+                      <button
+                        class="mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#FFE04C] md:text-sm"
+                      >
+                        <span>بیشتر بدانید</span>
+                        <span class="text-base md:text-lg">&rsaquo;</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- عنوان زیر تصویر -->
+                <div class="mt-[28px] flex flex-col px-1 pb-[28px]">
+                  <h3
+                    class="font-ui text-sm font-semibold text-slate-900 transition-colors duration-300 md:text-base group-hover:text-[#155D57]"
+                  >
+                    تبلیغات خلاقانه؛ هنر دیده شدن در دنیای شلوغ
+                  </h3>
+                  <span
+                    class="mt-3 h-[2px] w-20 rounded-full bg-[#155D57]/40
+                           transition-all duration-300
+                           group-hover:w-32 group-hover:bg-[#155D57]"
+                  ></span>
+                </div>
+              </article>
+            </div>
+
+            <!-- ***** اسلاید ۲ ***** -->
+            <div class="swiper-slide">
+              <article class="group font-ui cursor-pointer">
+                <div
+                  class="relative w-full aspect-[16/10]
+                         overflow-hidden rounded-[16px]"
+                >
+                  <img
+                    src="./assets/article-2.jpg"
+                    alt=""
+                    class="h-full w-full object-cover
+                           transition-transform duration-300
+                           group-hover:scale-[1.03]"
+                  />
+
+                  <div
+                    class="absolute inset-0 flex items-center justify-center
+                           bg-slate-900/40 opacity-0
+                           transition-all duration-300
+                           backdrop-blur-[10px]
+                           shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+                           group-hover:opacity-100"
+                  >
+                    <div class="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                      <div class="mb-4 flex items-center justify-center gap-3">
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                        <h3
+                          class="text-[18px] md:text-[20px] font-semibold text-[#FFE04C]"
+                        >
+                          استراتژی محتوا
+                        </h3>
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                      </div>
+
+                      <p
+                        class="text-xs text-slate-50/90 md:text-sm md:max-w-md"
+                      >
+                        سمپل توضیح کوتاه درباره‌ی این‌که چرا استراتژی محتوا
+                        قلب بازاریابی مدرن است و چطور روی نتایج اثر می‌گذارد.
+                      </p>
+
+                      <button
+                        class="mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#FFE04C] md:text-sm"
+                      >
+                        <span>بیشتر بدانید</span>
+                        <span class="text-base md:text-lg">&rsaquo;</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-[28px] flex flex-col px-1 pb-[28px]">
+                  <h3
+                    class="font-ui text-sm font-semibold text-slate-900 transition-colors duration-300 md:text-base group-hover:text-[#155D57]"
+                  >
+                    چرا استراتژی محتوا قلب بازاریابی مدرن است؟
+                  </h3>
+                  <span
+                    class="mt-3 h-[2px] w-20 rounded-full bg-[#155D57]/40
+                           transition-all duration-300
+                           group-hover:w-32 group-hover:bg-[#155D57]"
+                  ></span>
+                </div>
+              </article>
+            </div>
+
+            <!-- ***** اسلاید ۳ ***** -->
+            <div class="swiper-slide">
+              <article class="group font-ui cursor-pointer">
+                <div
+                  class="relative w-full aspect-[16/10]
+                         overflow-hidden rounded-[16px]"
+                >
+                  <img
+                    src="./assets/article-3.jpg"
+                    alt=""
+                    class="h-full w-full object-cover
+                           transition-transform duration-300
+                           group-hover:scale-[1.03]"
+                  />
+
+                  <div
+                    class="absolute inset-0 flex items-center justify-center
+                           bg-slate-900/40 opacity-0
+                           transition-all duration-300
+                           backdrop-blur-[10px]
+                           shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+                           group-hover:opacity-100"
+                  >
+                    <div class="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                      <div class="mb-4 flex items-center justify-center gap-3">
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                        <h3
+                          class="text-[18px] md:text-[20px] font-semibold text-[#FFE04C]"
+                        >
+                          هویت بصری
+                        </h3>
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                      </div>
+
+                      <p
+                        class="text-xs text-slate-50/90 md:text-sm md:max-w-md"
+                      >
+                        سمپل متن درباره‌ی اهمیت داشتن هویت بصری منسجم برای
+                        ایجاد اعتماد و ماندگاری در ذهن مخاطب.
+                      </p>
+
+                      <button
+                        class="mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#FFE04C] md:text-sm"
+                      >
+                        <span>بیشتر بدانید</span>
+                        <span class="text-base md:text-lg">&rsaquo;</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-[28px] flex flex-col px-1 pb-[28px]">
+                  <h3
+                    class="font-ui text-sm font-semibold text-slate-900 transition-colors duration-300 md:text-base group-hover:text-[#155D57]"
+                  >
+                    چرا هر برند به هویت بصری منسجم نیاز دارد؟
+                  </h3>
+                  <span
+                    class="mt-3 h-[2px] w-20 rounded-full bg-[#155D57]/40
+                           transition-all duration-300
+                           group-hover:w-32 group-hover:bg-[#155D57]"
+                  ></span>
+                </div>
+              </article>
+            </div>
+
+            <!-- ***** اسلاید ۴ ***** -->
+            <div class="swiper-slide">
+              <article class="group font-ui cursor-pointer">
+                <div
+                  class="relative w-full aspect-[16/10]
+                         overflow-hidden rounded-[16px]"
+                >
+                  <img
+                    src="./assets/article-4.jpg"
+                    alt=""
+                    class="h-full w-full object-cover
+                           transition-transform duration-300
+                           group-hover:scale-[1.03]"
+                  />
+
+                  <div
+                    class="absolute inset-0 flex items-center justify-center
+                           bg-slate-900/40 opacity-0
+                           transition-all duration-300
+                           backdrop-blur-[10px]
+                           shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+                           group-hover:opacity-100"
+                  >
+                    <div class="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                      <div class="mb-4 flex items-center justify-center gap-3">
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                        <h3
+                          class="text-[18px] md:text-[20px] font-semibold text-[#FFE04C]"
+                        >
+                          جایگاه‌سازی برند
+                        </h3>
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                      </div>
+
+                      <p
+                        class="text-xs text-slate-50/90 md:text-sm md:max-w-md"
+                      >
+                        سمپل کوتاه در مورد این‌که چطور می‌توان جایگاه برند را
+                        در ذهن مخاطب تثبیت کرد.
+                      </p>
+
+                      <button
+                        class="mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#FFE04C] md:text-sm"
+                      >
+                        <span>بیشتر بدانید</span>
+                        <span class="text-base md:text-lg">&rsaquo;</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-[28px] flex flex-col px-1 pb-[28px]">
+                  <h3
+                    class="font-ui text-sm font-semibold text-slate-900 transition-colors duration-300 md:text-base group-hover:text-[#155D57]"
+                  >
+                    چطور برندت را در ذهن مخاطب قفل می‌کنی؟
+                  </h3>
+                  <span
+                    class="mt-3 h-[2px] w-20 rounded-full bg-[#155D57]/40
+                           transition-all duration-300
+                           group-hover:w-32 group-hover:bg-[#155D57]"
+                  ></span>
+                </div>
+              </article>
+            </div>
+
+            <!-- ***** اسلاید ۵ ***** -->
+            <div class="swiper-slide">
+              <article class="group font-ui cursor-pointer">
+                <div
+                  class="relative w-full aspect-[16/10]
+                         overflow-hidden rounded-[16px]"
+                >
+                  <img
+                    src="./assets/article-5.jpg"
+                    alt=""
+                    class="h-full w-full object-cover
+                           transition-transform duration-300
+                           group-hover:scale-[1.03]"
+                  />
+
+                  <div
+                    class="absolute inset-0 flex items-center justify-center
+                           bg-slate-900/40 opacity-0
+                           transition-all duration-300
+                           backdrop-blur-[10px]
+                           shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+                           group-hover:opacity-100"
+                  >
+                    <div class="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                      <div class="mb-4 flex items-center justify-center gap-3">
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                        <h3
+                          class="text-[18px] md:text-[20px] font-semibold text-[#FFE04C]"
+                        >
+                          قیف بازاریابی دیجیتال
+                        </h3>
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                      </div>
+
+                      <p
+                        class="text-xs text-slate-50/90 md:text-sm md:max-w-md"
+                      >
+                        توضیح سمپل درباره‌ی مسیر آگاهی تا خرید در قیف
+                        بازاریابی و نقاط کلیدی آن.
+                      </p>
+
+                      <button
+                        class="mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#FFE04C] md:text-sm"
+                      >
+                        <span>بیشتر بدانید</span>
+                        <span class="text-base md:text-lg">&rsaquo;</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-[28px] flex flex-col px-1 pb-[28px]">
+                  <h3
+                    class="font-ui text-sm font-semibold text-slate-900 transition-colors duration-300 md:text-base group-hover:text-[#155D57]"
+                  >
+                    قیف بازاریابی دیجیتال دقیقاً چطور کار می‌کند؟
+                  </h3>
+                  <span
+                    class="mt-3 h-[2px] w-20 rounded-full bg-[#155D57]/40
+                           transition-all duration-300
+                           group-hover:w-32 group-hover:bg-[#155D57]"
+                  ></span>
+                </div>
+              </article>
+            </div>
+
+            <!-- ***** اسلاید ۶ ***** -->
+            <div class="swiper-slide">
+              <article class="group font-ui cursor-pointer">
+                <div
+                  class="relative w-full aspect-[16/10]
+                         overflow-hidden rounded-[16px]"
+                >
+                  <img
+                    src="./assets/article-6.jpg"
+                    alt=""
+                    class="h-full w-full object-cover
+                           transition-transform duration-300
+                           group-hover:scale-[1.03]"
+                  />
+
+                  <div
+                    class="absolute inset-0 flex items-center justify-center
+                           bg-slate-900/40 opacity-0
+                           transition-all duration-300
+                           backdrop-blur-[10px]
+                           shadow-[0_4px_20px_rgba(0,0,0,0.25)]
+                           group-hover:opacity-100"
+                  >
+                    <div class="flex h-full w-full flex-col items-center justify-center px-6 text-center">
+                      <div class="mb-4 flex items-center justify-center gap-3">
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                        <h3
+                          class="text-[18px] md:text-[20px] font-semibold text-[#FFE04C]"
+                        >
+                          تحلیل کمپین
+                        </h3>
+                        <span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+                      </div>
+
+                      <p
+                        class="text-xs text-slate-50/90 md:text-sm md:max-w-md"
+                      >
+                        سمپل متن درباره‌ی ۵ اشتباه رایج در تحلیل نتایج کمپین
+                        و راه حل‌های آن‌ها.
+                      </p>
+
+                      <button
+                        class="mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#FFE04C] md:text-sm"
+                      >
+                        <span>بیشتر بدانید</span>
+                        <span class="text-base md:text-lg">&rsaquo;</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-[28px] flex flex-col px-1 pb-[28px]">
+                  <h3
+                    class="font-ui text-sm font-semibold text-slate-900 transition-colors duration-300 md:text-base group-hover:text-[#155D57]"
+                  >
+                    ۵ اشتباه رایج در تحلیل کمپین‌های تبلیغاتی
+                  </h3>
+                  <span
+                    class="mt-3 h-[2px] w-20 rounded-full bg-[#155D57]/40
+                           transition-all duration-300
+                           group-hover:w-32 group-hover:bg-[#155D57]"
+                  ></span>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== سکشن سوالات متداول (FAQ) ===== -->
+<section
+  id="faq"
+  class="relative z-10 bg-slate-50 text-slate-900 py-6 pb-10"
+>
+  <div class="mx-auto max-w-6xl px-4">
+    <!-- هدر -->
+    <div class="mb-8 flex items-center justify-between">
+      <h2 class="font-ui font-bold sm:text-2xl md:text-5xl lg:text-3xl text-[#373733]">
+        سوالات متداول
+      </h2>
+      <button
+        class="flex cursor-pointer items-center gap-2 text-xs text-black/50 transition-colors hover:text-[#FFE04C] md:text-sm"
+      >
+        <span>بیشتر بخوانید</span>
+        <span class="inline-block text-lg leading-none">&rsaquo;</span>
+      </button>
+    </div>
+
+    <!-- آکاردئون -->
+    <div
+      class="rounded-2xl 
+             divide-y divide-slate-200"
+    >
+      <!-- آیتم ۱ -->
+      <div class="faq-item" data-faq-item>
+        <button
+          type="button"
+          class="flex w-full items-center justify-between gap-4 px-5 py-4
+                 text-right text-[13px] font-semibold
+                 text-[#191818] md:text-[16px]"
+          data-faq-trigger
+        >
+          <span>
+            چطور می‌تونید به رشد فروش یا دیده‌شدن برند من کمک کنید؟
+          </span>
+          <!-- آیکن چورون -->
+          <span
+            class="faq-icon inline-flex items-center justify-center
+                   text-slate-500 transition-transform duration-300"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              class="h-6 w-6"
+            >
+              <path
+                d="M6 9l6 6 6-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </button>
+        <div
+          class="faq-body max-h-0 overflow-hidden px-5 pt-0 pb-0
+                 text-[11px] leading-relaxed text-slate-600
+                 opacity-0 transition-all duration-300 md:text-[15px]"
+          data-faq-body
+        >
+          <p>
+            با تحلیل برند شما و اجرای تبلیغات هدفمند، محتوای حرفه‌ای و استراتژی
+            درست، باعث بیشتر دیده‌شدن و جذب مشتری می‌شیم.
+          </p>
+
+          <!-- خط گرادینتی زیر متن برای آیتم باز -->
+          <div
+            class="mt-3 md:mt-4 border-t-2
+                   [border-image-slice:1]
+                   [border-image-source:linear-gradient(90deg,rgba(249,250,251,0.5)_0%,rgba(21,93,87,0.5)_28.85%,rgba(21,93,87,0.5)_64.9%,rgba(249,250,251,0.5)_100%)]"
+            data-faq-separator
+          ></div>
+        </div>
+      </div>
+
+      <!-- آیتم ۲ -->
+      <div class="faq-item" data-faq-item>
+        <button
+          type="button"
+          class="flex w-full items-center justify-between gap-4 px-5 py-4
+                 text-right text-[13px] font-semibold
+                 text-[#191818] md:text-[16px]"
+          data-faq-trigger
+        >
+          <span>چطور بفهمم کدوم سرویس برای کسب‌وکار من مناسبه؟</span>
+          <span
+            class="faq-icon inline-flex items-center justify-center
+                   text-slate-500 transition-transform duration-300"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              class="h-6 w-6"
+            >
+              <path
+                d="M6 9l6 6 6-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </button>
+        <div
+          class="faq-body max-h-0 overflow-hidden px-5 pt-0 pb-0
+                 text-[13px] leading-relaxed text-slate-600
+                 opacity-0 transition-all duration-300 md:text-[15px]"
+          data-faq-body
+        >
+          <p>
+            اول وضعیت فعلی، مخاطب هدف و بودجه‌ات رو بررسی می‌کنیم، بعد متناسب با
+            هدفت (رشد فروش، آگاهی از برند، لیدگیری و...) سرویس ترکیبی پیشنهاد
+            می‌دیم.
+          </p>
+
+          <div
+            class="mt-3 md:mt-4 border-t-2
+                   [border-image-slice:1]
+                   [border-image-source:linear-gradient(90deg,rgba(249,250,251,0.5)_0%,rgba(21,93,87,0.5)_28.85%,rgba(21,93,87,0.5)_64.9%,rgba(249,250,251,0.5)_100%)]"
+            data-faq-separator
+          ></div>
+        </div>
+      </div>
+
+      <!-- آیتم ۳ -->
+      <div class="faq-item" data-faq-item>
+        <button
+          type="button"
+          class="flex w-full items-center justify-between gap-4 px-5 py-4
+                 text-right text-[13px] font-semibold
+                 text-[#191818] md:text-[16px]"
+          data-faq-trigger
+        >
+          <span>چطور می‌تونید به رشد فروش یا دیده‌شدن برند من کمک کنید؟</span>
+          <span
+            class="faq-icon inline-flex items-center justify-center
+                   text-slate-500 transition-transform duration-300"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              class="h-6 w-6"
+            >
+              <path
+                d="M6 9l6 6 6-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        </button>
+        <div
+          class="faq-body max-h-0 overflow-hidden px-5 pt-0 pb-0
+                 text-[13px] leading-relaxed text-slate-600
+                 opacity-0 transition-all duration-300 md:text-[15px]"
+          data-faq-body
+        >
+          <p>
+            با ترکیب استراتژی محتوایی، تبلیغات پولی، سئو و بهینه‌سازی لندینگ،
+            هم ترافیک باکیفیت می‌گیری و هم نرخ تبدیل بالا می‌ره.
+          </p>
+
+          <div
+            class="mt-3 md:mt-4 border-t-2
+                   [border-image-slice:1]
+                   [border-image-source:linear-gradient(90deg,rgba(249,250,251,0.5)_0%,rgba(21,93,87,0.5)_28.85%,rgba(21,93,87,0.5)_64.9%,rgba(249,250,251,0.5)_100%)]"
+            data-faq-separator
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+		<!-- سکشن CTA پایین صفحه -->
+		<section class="relative z-10 text-white w-full">
+			<div class="w-full mx-auto">
+				<div class="relative overflow-hidden">
+					<!-- بک‌گراند تصویر با BLUR -->
+					<img
+						src="./assets/cta-bg.png"
+						alt=""
+						class="absolute inset-0 w-full h-full object-cover
+						blur-[8px] md:blur-[8px] scale-105"
+						/>
+					<!-- اورلی تیره نیمه‌شفاف -->
+					<div class="absolute inset-0 bg-slate-900/50"></div>
+					<!-- محتوا -->
+					<div
+						class="relative z-10 py-10 md:py-12
+						flex flex-col items-center text-center gap-6"
+						>
+						<!-- تیتر اصلی با دو خط چپ و راست و کلمه زرد -->
+						<div
+							class="font-signature flex items-center justify-center gap-3 md:gap-4 mb-2
+							text-lg md:text-4xl"
+							>
+							<span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+							<span>
+							با
+							<span class="text-[#FFE04C]">هویدا</span>
+							وارد جهان تبلیغات شوید
+							</span>
+							<span class="hidden sm:inline-block h-px w-10 md:w-16 bg-[#FFE04C]/30"></span>
+						</div>
+
+      <div class="flex items-center gap-2 md:gap-2">
+        <a
+          href="#consult"
+          class="inline-flex items-center justify-center
+                 px-0 py-0 rounded-full
+                  text-[#FFE04C]
+                 text-sm md:text-2xl font-semibold
+"
+        >
+          مشاوره‌ی رایگان
+        </a>
+        <img
+          src="./assets/phone1.svg"
+          alt="مشاوره"
+          class="w-6 h-6 md:w-7 md:h-7"
+        />
+      </div>
+					</div>
+				</div>
+			</div>
+		</section>
+<footer class="bg-[#5A5752] text-[#F5F2E9] pt-10 md:pt-12 pb-6">
+  <div class="max-w-6xl mx-auto px-4">
+    <!-- محتوای اصلی فوتر -->
+    <div
+      class="flex flex-col md:flex-row
+             gap-10 md:gap-12
+             md:items-center md:justify-between
+             text-right"
+    >
+      <!-- ستون ۱: لوگو + متن معرفی -->
+      <div class="flex-1 flex flex-col items-center md:items-start space-y-4">
+        <div class="flex items-center justify-center md:justify-start gap-3">
+          <img
+            src="./assets/logo-hoveyda.png"
+            alt="هویدا"
+            class="h-12 md:h-15 w-auto"
+          />
+          <h3 class="font-signature text-lg md:text-4xl ">
+            
+            <span class="font-signature text-[#F8D838]"> تیم تبلیغاتی هویدا</span>
+          </h3>
+        </div>
+
+        <p
+          class="max-w-xl text-[14px] md:text-[15px]
+                 leading-relaxed text-[#E2DFD4]
+                 text-center md:text-justify"
+        >
+          در هویدا، ما طراحی را فقط برای زیبا کردن نمی‌دانیم؛ هر پروژه فرصتی‌ست
+          برای ساختن هویتی که ماندگار بماند و تأثیر بگذارد. با ترکیب خلاقیت،
+          دقت و شناخت برند، کمک می‌کنیم صدای واقعی کسب‌وکارت شنیده شود؛ چون
+          زمانش رسیده هویدا شوی.
+        </p>
+      </div>
+
+      <!-- ستون ۲: منوها (وسط) -->
+      <div
+        class="flex-1 flex flex-col items-center md:items-center
+               text-[12px] md:text-[13px]"
+      >
+        <div class="grid grid-cols-2 gap-x-14 md:gap-x-20 gap-y-3">
+          <!-- ستون منو راست -->
+          <div class="space-y-3">
+
+
+            <a
+              href="#services"
+              class="group flex items-center justify-end flex-row-reverse gap-2 transition-colors duration-300"
+            >
+              <span
+                class="transition-colors duration-300 group-hover:text-[#FCA311]"
+              >
+                خدمات
+              </span>
+              <span
+                class="h-px w-2 bg-[#E2DFD4]/70
+                       transition-all duration-300
+                       group-hover:w-3 group-hover:bg-[#FCA311]"
+              ></span>
+            </a>
+
+            <a
+              href="#works"
+              class="group flex items-center justify-end flex-row-reverse gap-2 transition-colors duration-300"
+            >
+              <span
+                class="transition-colors duration-300 group-hover:text-[#FCA311]"
+              >
+پروژه ها              </span>
+              <span
+                class="h-px w-2 bg-[#E2DFD4]/70
+                       transition-all duration-300
+                       group-hover:w-3 group-hover:bg-[#FCA311]"
+              ></span>
+            </a>
+
+
+                        <a
+              href="#blog"
+              class="group flex items-center justify-end flex-row-reverse gap-2 transition-colors duration-300"
+            >
+              <span
+                class="transition-colors duration-300 group-hover:text-[#FCA311]"
+              >
+                وبلاگ
+              </span>
+              <span
+                class="h-px w-2 bg-[#E2DFD4]/70
+                       transition-all duration-300
+                       group-hover:w-3 group-hover:bg-[#FCA311]"
+              ></span>
+            </a>
+                        <a
+              href="#about"
+              class="group flex items-center justify-end flex-row-reverse gap-2 transition-colors duration-300"
+            >
+              <span
+                class="transition-colors duration-300 group-hover:text-[#FCA311]"
+              >
+                درباره ما
+              </span>
+              <span
+                class="h-px w-2 bg-[#E2DFD4]/70
+                       transition-all duration-300
+                       group-hover:w-3 group-hover:bg-[#FCA311]"
+              ></span>
+            </a>
+          </div>
+          
+
+          <!-- ستون منو چپ -->
+          <div class="space-y-3">
+
+            <a
+              href="#courses"
+              class="group flex items-center justify-end flex-row-reverse gap-2 transition-colors duration-300"
+            >
+              <span
+                class="transition-colors duration-300 group-hover:text-[#FCA311]"
+              >
+                دوره ها
+              </span>
+              <span
+                class="h-px w-2 bg-[#E2DFD4]/70
+                       transition-all duration-300
+                       group-hover:w-3 group-hover:bg-[#FCA311]"
+              ></span>
+            </a>
+            <a
+              href="#cooperate"
+              class="group flex items-center justify-end flex-row-reverse gap-2 transition-colors duration-300"
+            >
+              <span
+                class="transition-colors duration-300 group-hover:text-[#FCA311]"
+              >
+                همکاری 
+              </span>
+              <span
+                class="h-px w-2 bg-[#E2DFD4]/70
+                       transition-all duration-300
+                       group-hover:w-3 group-hover:bg-[#FCA311]"
+              ></span>
+            </a>
+
+            <a
+              href="#contact"
+              class="group flex items-center justify-end flex-row-reverse gap-2 transition-colors duration-300"
+            >
+              <span
+                class="transition-colors duration-300 group-hover:text-[#FCA311]"
+              >
+                تماس با ما
+              </span>
+              <span
+                class="h-px w-2 bg-[#E2DFD4]/70
+                       transition-all duration-300
+                       group-hover:w-3 group-hover:bg-[#FCA311]"
+              ></span>
+            </a>
+
+            <a
+              href="#rules"
+              class="group flex items-center justify-end flex-row-reverse gap-2 transition-colors duration-300"
+            >
+              <span
+                class="transition-colors duration-300 group-hover:text-[#FCA311]"
+              >
+                  قوانین
+              </span>
+              <span
+                class="h-px w-2 bg-[#E2DFD4]/70
+                       transition-all duration-300
+                       group-hover:w-3 group-hover:bg-[#FCA311]"
+              ></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ستون ۳: آیکن‌ها + تلفن -->
+      <div class="flex-1 flex flex-col items-center md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <!-- اینستاگرام -->
+          <a
+            href="#"
+            class="group relative inline-flex items-center justify-center
+                   w-12 h-12 rounded-full border border-[#F5F2E9]/50
+                   overflow-hidden transition-colors duration-300
+                   hover:border-[#FCA311]"
+          >
+            <img
+              src="./assets/insta icon.svg"
+              alt="Instagram"
+              class="w-6 h-6 opacity-100 transition-opacity duration-200
+                     group-hover:opacity-0"
+            />
+            <img
+              src="./assets/icon-instagram-yellow.svg"
+              alt=""
+              class="absolute inset-0 m-auto w-6 h-6 opacity-0
+                     transition-opacity duration-200
+                     group-hover:opacity-100"
+            />
+          </a>
+
+          <!-- تلگرام -->
+          <a
+            href="#"
+            class="group relative inline-flex items-center justify-center
+                   w-12 h-12 rounded-full border border-[#F5F2E9]/50
+                   overflow-hidden transition-colors duration-300
+                   hover:border-[#FCA311]"
+          >
+            <img
+              src="./assets/telegram icon.svg"
+              alt="Telegram"
+              class="w-6 h-6 opacity-100 transition-opacity duration-200
+                     group-hover:opacity-0"
+            />
+            <img
+              src="./assets/icon-telegram-yellow.svg"
+              alt=""
+              class="absolute inset-0 m-auto w-6 h-6 opacity-0
+                     transition-opacity duration-200
+                     group-hover:opacity-100"
+            />
+          </a>
+
+          <!-- واتساپ -->
+          <a
+            href="#"
+            class="group relative inline-flex items-center justify-center
+                   w-12 h-12 rounded-full border border-[#F5F2E9]/50
+                   overflow-hidden transition-colors duration-300
+                   hover:border-[#FCA311]"
+          >
+            <img
+              src="./assets/watsup icon.svg"
+              alt="WhatsApp"
+              class="w-6 h-6 opacity-100 transition-opacity duration-200
+                     group-hover:opacity-0"
+            />
+            <img
+              src="./assets/icon-whatsapp-yellow.svg"
+              alt=""
+              class="absolute inset-0 m-auto w-6 h-6 opacity-0
+                     transition-opacity duration-200
+                     group-hover:opacity-100"
+            />
+          </a>
+        </div>
+
+        <div class="text-[13px] md:text-[16px] font-medium ">
+          051-97767101
+        </div>
+      </div>
+    </div>
+
+    <!-- خط جداکننده + کپی‌رایت -->
+<div
+  class="mt-6 pt-4
+         border-t-[3px] border-solid
+         [border-image-source:linear-gradient(90deg,rgba(104,104,101,0.2)_0%,rgba(207,182,62,0.2)_17.31%,rgba(255,224,76,0.2)_80.29%,rgba(104,104,101,0.2)_100%)]
+         [border-image-slice:1]
+         text-[12px] md:text-[14px] md:text-right text-[#FFE04C]/40 sm:text-center"
+>
+  تمامی حقوق این وب‌سایت متعلق به تیم تبلیغاتی هویدا و همکارانش است.
+</div>
+
+  </div>
+</footer>
+
+<!-- ===== اسکریپت‌های هدر / سرچ / Auth / منوی کاربر / چت ===== -->
+<!-- ===== اسکریپت‌های هدر / سرچ / Auth / منوی کاربر / چت ===== -->
+<script>
+  // وضعیت لاگین - بعدها به لاجیک واقعی وصل کن
+  let isLoggedIn = false;
+  const headerRowMobile = document.getElementById("header-row-mobile");
+  const headerRowDesktop = document.getElementById("header-row-desktop");
+
+  const heroSection = document.getElementById("hero-section");
+  const headerBg = document.getElementById("header-bg");
+
+  // منوی موبایل
+  const menuBtn = document.getElementById("menu-toggle");
+  const menuOverlay = document.getElementById("mobile-menu-overlay");
+  const menuClose = document.getElementById("menu-close");
+  const mobileLinks = document.querySelectorAll("[data-mobile-nav-link]");
+
+  function openMenu() {
+    if (menuOverlay) menuOverlay.classList.remove("hidden");
+  }
+
+  function closeMenu() {
+    if (menuOverlay) menuOverlay.classList.add("hidden");
+  }
+
+  if (menuBtn) menuBtn.addEventListener("click", openMenu);
+  if (menuClose) menuClose.addEventListener("click", closeMenu);
+  mobileLinks.forEach((link) => link.addEventListener("click", closeMenu));
+
+  // مودال جستجو (دسکتاپ + موبایل)
+  const desktopSearchBtn = document.getElementById("desktop-search-open");
+  const mobileSearchBtn = document.getElementById("mobile-search-open");
+  const searchOverlay = document.getElementById("search-overlay");
+  const searchCloseBtn = document.getElementById("search-close");
+
+  function openSearch() {
+    if (!searchOverlay) return;
+    searchOverlay.classList.remove("hidden");
+    document.body.classList.add("overflow-hidden");
+  }
+
+  function closeSearch() {
+    if (!searchOverlay) return;
+    searchOverlay.classList.add("hidden");
+    document.body.classList.remove("overflow-hidden");
+  }
+
+  if (desktopSearchBtn) desktopSearchBtn.addEventListener("click", openSearch);
+  if (mobileSearchBtn) mobileSearchBtn.addEventListener("click", openSearch);
+  if (searchCloseBtn) searchCloseBtn.addEventListener("click", closeSearch);
+
+  if (searchOverlay) {
+    searchOverlay.addEventListener("click", (e) => {
+      if (e.target === searchOverlay) closeSearch();
+    });
+  }
+
+  // مودال ورود / ثبت‌نام
+  const authOverlay = document.getElementById("auth-overlay");
+  const authOpenButtons = document.querySelectorAll("[data-auth-open]");
+  const authCloseBtn = document.getElementById("auth-close");
+  const authTabButtons = document.querySelectorAll("[data-auth-tab]");
+  const authLoginForm = document.getElementById("auth-form-login");
+  const authRegisterForm = document.getElementById("auth-form-register");
+
+  function openAuthModal(initialTab = "login") {
+    if (!authOverlay) return;
+    authOverlay.classList.remove("hidden");
+    document.body.classList.add("overflow-hidden");
+    setActiveAuthTab(initialTab);
+  }
+
+  function closeAuthModal() {
+    if (!authOverlay) return;
+    authOverlay.classList.add("hidden");
+    document.body.classList.remove("overflow-hidden");
+  }
+
+  function setActiveAuthTab(tab) {
+    authTabButtons.forEach((btn) => {
+      const target = btn.getAttribute("data-auth-tab");
+      const isActive = target === tab;
+
+      if (isActive) {
+        btn.classList.add("bg-[#259086]", "text-white", "shadow");
+        btn.classList.remove("text-slate-200");
+      } else {
+        btn.classList.remove("bg-[#259086]", "text-white", "shadow");
+        btn.classList.add("text-slate-200");
+      }
+    });
+
+    if (!authLoginForm || !authRegisterForm) return;
+    if (tab === "login") {
+      authLoginForm.classList.remove("hidden");
+      authRegisterForm.classList.add("hidden");
+    } else {
+      authRegisterForm.classList.remove("hidden");
+      authLoginForm.classList.add("hidden");
+    }
+  }
+
+  authOpenButtons.forEach((btn) => {
+    btn.addEventListener("click", () => openAuthModal("login"));
+  });
+
+  if (authCloseBtn) {
+    authCloseBtn.addEventListener("click", closeAuthModal);
+  }
+
+  if (authOverlay) {
+    authOverlay.addEventListener("click", (e) => {
+      if (e.target === authOverlay) {
+        closeAuthModal();
+      }
+    });
+  }
+
+  authTabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-auth-tab") || "login";
+      setActiveAuthTab(target);
+    });
+  });
+
+  // ESC برای بستن مودال‌ها/اوورلی‌ها
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeAuthModal();
+      closeSearch();
+      if (menuOverlay) menuOverlay.classList.add("hidden");
+      if (chatPanel) chatPanel.classList.add("hidden");
+    }
+  });
+
+  // منوی کاربر (اگر لاگین باشد)
+  const userMenuTriggers = document.querySelectorAll("[data-user-menu-trigger]");
+  const userMenus = document.querySelectorAll("#user-menu-mobile, #user-menu-desktop");
+
+  function closeAllUserMenus() {
+    userMenus.forEach((menu) => {
+      menu.classList.add("hidden");
+    });
+  }
+
+  userMenuTriggers.forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const targetId = btn.getAttribute("data-user-menu-target");
+      const menuEl = targetId ? document.getElementById(targetId) : null;
+
+      if (!menuEl) {
+        openAuthModal("login");
+        return;
+      }
+
+      if (!isLoggedIn) {
+        openAuthModal("login");
+      } else {
+        const isHidden = menuEl.classList.contains("hidden");
+        closeAllUserMenus();
+        if (isHidden) {
+          menuEl.classList.remove("hidden");
+        }
+      }
+    });
+  });
+
+  document.addEventListener("click", () => {
+    closeAllUserMenus();
+  });
+
+  userMenus.forEach((menu) => {
+    menu.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+  });
+
+  // چت آنلاین - فقط بعد از تمام‌شدن هرو نمایش داده شود
+  const chatToggle = document.getElementById("chat-toggle");
+  const chatPanel = document.getElementById("chat-panel");
+  const chatClose = document.getElementById("chat-close");
+
+
+// اگر قبلاً chatToggle و chatPanel تعریف کردی، همونو نگه دار
+// const chatToggle = document.getElementById("chat-toggle");
+// const chatPanel  = document.getElementById("chat-panel");
+
+function updateOnScroll() {
+  if (!heroSection) return;
+
+  const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+  const scrollY = window.scrollY || window.pageYOffset;
+  const pastHero = scrollY > heroBottom - 80;
+
+  // نمایش دکمه چت بعد از Hero (اگر داری)
+  if (typeof chatToggle !== "undefined") {
+    if (pastHero) {
+      chatToggle.classList.remove("hidden");
+    } else {
+      chatToggle.classList.add("hidden");
+      if (typeof chatPanel !== "undefined" && chatPanel) {
+        chatPanel.classList.add("hidden");
+      }
+    }
+  }
+
+  // بک‌گراند و فاصله هدر: شفاف + فاصله قبل از Hero، شیشه‌ای + بدون فاصله بعدش
+  if (headerBg) {
+    if (pastHero) {
+      headerBg.classList.add(
+        "bg-[#363535]/50",
+        "backdrop-blur-[20px]",
+        "shadow-md",
+        "border-white/10"
+      );
+      headerBg.classList.remove(
+        "bg-transparent",
+        "border-transparent",
+        "backdrop-blur-0",
+        "mt-2"          // فاصله از بالا حذف شود
+      );
+    } else {
+      headerBg.classList.add(
+        "bg-transparent",
+        "border-transparent",
+        "backdrop-blur-0",
+        "mt-2"          // قبل از Hero کمی از بالا فاصله داشته باشد
+      );
+      headerBg.classList.remove(
+        "bg-[#363535]/50",
+        "backdrop-blur-[20px]",
+        "shadow-md",
+        "border-white/10"
+      );
+    }
+  }
+
+  // ارتفاع هدر موبایل
+  if (headerRowMobile) {
+    if (pastHero) {
+      headerRowMobile.classList.remove("py-3");
+      headerRowMobile.classList.add("py-2");
+    } else {
+      headerRowMobile.classList.remove("py-2");
+      headerRowMobile.classList.add("py-3");
+    }
+  }
+
+  // ارتفاع هدر دسکتاپ
+  if (headerRowDesktop) {
+    if (pastHero) {
+      headerRowDesktop.classList.remove("py-4");
+      headerRowDesktop.classList.add("py-2");
+    } else {
+      headerRowDesktop.classList.remove("py-2");
+      headerRowDesktop.classList.add("py-4");
+    }
+  }
+}
+
+window.addEventListener("scroll", updateOnScroll);
+window.addEventListener("load", updateOnScroll);
+window.addEventListener("resize", updateOnScroll);
+
+
+  if (chatToggle && chatPanel) {
+    chatToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      chatPanel.classList.toggle("hidden");
+    });
+  }
+
+  if (chatClose && chatPanel) {
+    chatClose.addEventListener("click", (e) => {
+      e.stopPropagation();
+      chatPanel.classList.add("hidden");
+    });
+  }
+
+  if (chatPanel) {
+    chatPanel.addEventListener("click", (e) => e.stopPropagation());
+  }
+</script>
+		<!-- <script src="https://unpkg.com/swiper@11/swiper-bundle.min.js"></script> -->
+		<script src="src/swiper.js"></script>
+		<script>
+			// --- اسلایدر مقالات با Swiper ---
+			const articlesSwiper = new Swiper("#articles-swiper", {
+			  loop: true,
+			  speed: 500,
+			  spaceBetween: 16,
+			  autoplay: {
+			    delay: 5000,
+			    disableOnInteraction: false,
+			  },
+			  slidesPerView: 1,
+			  breakpoints: {
+			    640: { slidesPerView: 2 },
+			    1024: { slidesPerView: 3 },
+			  },
+			  navigation: {
+			    nextEl: "[data-articles-next]",
+			    prevEl: "[data-articles-prev]",
+			  },
+			});
+			
+			const sliderWrapper = document.querySelector("[data-articles-slider]");
+			if (sliderWrapper && articlesSwiper) {
+			  sliderWrapper.addEventListener("mouseenter", () => {
+			    articlesSwiper.autoplay.stop();
+			  });
+			  sliderWrapper.addEventListener("mouseleave", () => {
+			    articlesSwiper.autoplay.start();
+			  });
+			}
+		</script>
+<script>
+  // آکاردئون سوالات متداول
+  function initHoveydaFaqAccordion() {
+    const faqItems = document.querySelectorAll("[data-faq-item]");
+    if (!faqItems.length) return;
+
+    faqItems.forEach((item, index) => {
+      const btn = item.querySelector("[data-faq-trigger]");
+      const body = item.querySelector("[data-faq-body]");
+      const icon = item.querySelector(".faq-icon");
+      const separator = item.querySelector("[data-faq-separator]");
+      if (!btn || !body || !icon) return;
+
+      const closeItem = () => {
+        body.style.maxHeight = "0px";
+        body.classList.add("opacity-0");
+        body.classList.remove("text-[#155D57]");
+        body.classList.add("text-slate-600");
+
+        btn.classList.remove("text-[#155D57]");
+        btn.classList.add("text-[#191818]");
+
+        icon.classList.remove("text-emerald-600");
+        icon.classList.add("text-slate-500");
+        icon.style.transform = "rotate(180deg)";
+      };
+
+      const openItem = () => {
+        body.style.maxHeight = body.scrollHeight + "px";
+        body.classList.remove("opacity-0");
+        body.classList.remove("text-slate-600");
+        body.classList.add("text-[#155D57]");
+
+        btn.classList.remove("text-[#191818]");
+        btn.classList.add("text-[#155D57]");
+
+        icon.classList.remove("text-slate-500");
+        icon.classList.add("text-emerald-600");
+        icon.style.transform = "rotate(0deg)";
+      };
+
+      // آیتم اول: باز پیش‌فرض
+      if (index === 0) {
+        openItem();
+      } else {
+        closeItem();
+      }
+
+      btn.addEventListener("click", () => {
+        const isOpen =
+          body.style.maxHeight && body.style.maxHeight !== "0px";
+
+        // همه آیتم‌ها رو ببند
+        faqItems.forEach((other) => {
+          const ob = other.querySelector("[data-faq-body]");
+          const obBtn = other.querySelector("[data-faq-trigger]");
+          const obIcon = other.querySelector(".faq-icon");
+
+          if (!ob || !obBtn || !obIcon) return;
+
+          ob.style.maxHeight = "0px";
+          ob.classList.add("opacity-0");
+          ob.classList.remove("text-[#155D57]");
+          ob.classList.add("text-slate-600");
+
+          obBtn.classList.remove("text-[#155D57]");
+          obBtn.classList.add("text-[#191818]");
+
+          obIcon.classList.remove("text-emerald-600");
+          obIcon.classList.add("text-slate-500");
+          obIcon.style.transform = "rotate(180deg)";
+        });
+
+        // اگر این یکی بسته بود، بازش کن
+        if (!isOpen) {
+          openItem();
+        }
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", initHoveydaFaqAccordion);
+</script>
+	</body>
+</html>

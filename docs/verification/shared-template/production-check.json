@@ -1,0 +1,80 @@
+[
+  {
+    "width": 390,
+    "route": "services",
+    "status": 200,
+    "errors": [],
+    "layout": {
+      "overflow": false,
+      "headers": 1,
+      "footers": 1,
+      "hero": 900,
+      "brokenImages": []
+    }
+  },
+  {
+    "width": 390,
+    "route": "contact",
+    "status": 200,
+    "errors": [],
+    "layout": {
+      "overflow": false,
+      "headers": 1,
+      "footers": 1,
+      "hero": 900,
+      "brokenImages": []
+    }
+  },
+  {
+    "width": 768,
+    "route": "services",
+    "status": 200,
+    "errors": [],
+    "layout": {
+      "overflow": false,
+      "headers": 1,
+      "footers": 1,
+      "hero": 900,
+      "brokenImages": []
+    }
+  },
+  {
+    "width": 768,
+    "route": "contact",
+    "status": 200,
+    "errors": [],
+    "layout": {
+      "overflow": false,
+      "headers": 1,
+      "footers": 1,
+      "hero": 900,
+      "brokenImages": []
+    }
+  },
+  {
+    "width": 1440,
+    "route": "services",
+    "status": 200,
+    "errors": [],
+    "layout": {
+      "overflow": false,
+      "headers": 1,
+      "footers": 1,
+      "hero": 900,
+      "brokenImages": []
+    }
+  },
+  {
+    "width": 1440,
+    "route": "contact",
+    "status": 200,
+    "errors": [],
+    "layout": {
+      "overflow": false,
+      "headers": 1,
+      "footers": 1,
+      "hero": 900,
+      "brokenImages": []
+    }
+  }
+]
