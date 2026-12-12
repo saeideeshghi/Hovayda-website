@@ -66,7 +66,7 @@ export function HeaderMarkup({
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M15.5 4.5A6.5 6.5 0 0 1 11 17.5\n           7 7 0 0 0 15.5 4.5Z"></path>
+                  <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
                 </svg>
               </span>
               <span className={dark === true ? "" : "hidden hidden"} data-icon="sun">
@@ -133,7 +133,7 @@ export function HeaderMarkup({
           id="header-row-desktop"
         >
           <div className="flex items-center gap-6 lg:gap-5">
-            <Link href="/" className="shrink-0 flex items-center">
+            <Link href="/" className="header-brand shrink-0 flex items-center">
               <img
                 src="/approved-home/logo-hoveyda.png"
                 alt="Hoveyda logo"
@@ -161,7 +161,7 @@ export function HeaderMarkup({
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <path d="M15.5 4.5A6.5 6.5 0 0 1 11 17.5\n           7 7 0 0 0 15.5 4.5Z"></path>
+                  <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
                 </svg>
               </span>
               <span className={dark === true ? "" : "hidden hidden"} data-icon="sun">

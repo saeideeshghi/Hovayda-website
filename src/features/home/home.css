@@ -93,3 +93,123 @@
     transparent 270deg 360deg
   );
 }
+/* One shared card structure; text stays above the hover surface without blur. */
+.expertise-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+}
+.website-shell #expertise article {
+  position: relative;
+  border: 1px solid #d3d3d3;
+  border-radius: 16px;
+  background: #f7f8f8;
+  color: #191818;
+  overflow: hidden;
+  box-shadow: 0 6px 18px #00000008;
+  transition:
+    background-color 350ms ease,
+    color 350ms ease;
+}
+.expertise-content {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 16px;
+  padding: 24px 18px;
+  min-height: 190px;
+  position: relative;
+  z-index: 30;
+}
+.expertise-heading {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.expertise-heading img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+.website-shell #expertise h3 {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.8;
+  text-align: center;
+}
+.expertise-description {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+}
+.website-shell #expertise article p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.95;
+  color: #343b3c;
+}
+.website-shell #expertise article button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #155d57;
+}
+.expertise-description button span {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.website-shell #expertise article:is(:hover, :focus-within) {
+  background: #666763;
+  color: white;
+}
+.website-shell #expertise article:is(:hover, :focus-within) :is(h3, p) {
+  color: white;
+}
+.website-shell #expertise article:is(:hover, :focus-within) button {
+  color: #ffe04c;
+}
+@media (min-width: 675px) {
+  .expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1020px) {
+  .expertise-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .expertise-content {
+    min-height: 350px;
+    flex-direction: column;
+    padding: 28px 20px;
+  }
+  .expertise-heading {
+    flex: 0 0 auto;
+  }
+  .expertise-description {
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+}
+.website-shell .header-brand {
+  width: 72px;
+  height: 76px;
+  justify-content: center;
+}
+.website-shell .header-brand img {
+  height: 120px;
+  width: 120px;
+  max-width: none;
+  object-fit: contain;
+}

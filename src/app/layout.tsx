@@ -12,7 +12,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <head>
-        {["Peyda.ttf", "Kalameh.ttf", "danstevis.otf"].map((file) => (
+        {["Peyda-clean.ttf", "Kalameh-clean.ttf", "danstevis.otf"].map((file) => (
           <link
             key={file}
             rel="preload"

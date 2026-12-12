@@ -42,7 +42,7 @@ export function SiteFooter() {
               ))}
             </nav>
           </div>
-          <div className="flex-1 flex flex-col items-center md:items-center gap-4">
+          <div className={`${styles.social} flex-1 flex flex-col items-center gap-4`}>
             <div className="flex items-center gap-3">
               <span
                 className="group relative inline-flex items-center justify-center w-12 h-12 rounded-full border border-[#F5F2E9]/50 overflow-hidden transition-colors duration-300 hover:border-[#FCA311]"

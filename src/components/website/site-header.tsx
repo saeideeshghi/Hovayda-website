@@ -35,6 +35,34 @@ export type PanelProps = Pick<
 };
 export function SiteHeader() {
   const pathname = usePathname();
+  useEffect(() => {
+    const alignChat = () => {
+      const row = document.getElementById(
+        window.innerWidth >= 768 ? "header-row-desktop" : "header-row-mobile",
+      );
+      const search = row?.querySelector<HTMLElement>('[aria-label="جستجو"]');
+      const account = row?.querySelector<HTMLElement>("[data-user-menu-trigger]");
+      if (!search || !account) return;
+      const a = search.getBoundingClientRect();
+      const b = account.getBoundingClientRect();
+      const center = (a.left + a.width / 2 + b.left + b.width / 2) / 2;
+      document
+        .querySelector<HTMLElement>(".website-shell")
+        ?.style.setProperty("--chat-left", `${center - 28}px`);
+    };
+    alignChat();
+    const observer = new ResizeObserver(alignChat);
+    for (const id of ["header-row-desktop", "header-row-mobile"]) {
+      const row = document.getElementById(id);
+      if (row) observer.observe(row);
+    }
+    window.addEventListener("resize", alignChat);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", alignChat);
+    };
+  }, []);
+
   const [pastHero, setPastHero] = useState(false);
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [authTab, setAuthTab] = useState<"login" | "register">("login");

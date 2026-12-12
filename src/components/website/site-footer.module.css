@@ -36,3 +36,13 @@
 .phone a:focus-visible {
   color: #ffe04c;
 }
+
+.social > div {
+  width: 168px;
+  text-align: center;
+}
+@media (min-width: 48rem) {
+  .social {
+    align-items: flex-end;
+  }
+}
