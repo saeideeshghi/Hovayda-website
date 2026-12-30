@@ -64,7 +64,10 @@ function useHeaderScroll() {
 
 function returnToTop() {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelector<HTMLElement>("header > a")?.focus({ preventScroll: true });
+  const target = window.matchMedia("(max-width: 1100px)").matches
+    ? "header > .toggle"
+    : "header > a";
+  document.querySelector<HTMLElement>(target)?.focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
 }
 

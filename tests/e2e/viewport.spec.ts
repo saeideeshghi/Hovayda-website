@@ -108,6 +108,8 @@ test("compact menu keeps search and sign-in accessible in portrait and landscape
   ] as const) {
     await page.setViewportSize({ width, height });
     await expect(page.locator("header > .header-actions")).toBeHidden();
+    await expect(page.locator("header > a")).toBeHidden();
+    expect((await page.locator("header > .toggle").boundingBox())!.x).toBeGreaterThan(width / 2);
     await page.getByRole("button", { name: "منو" }).click();
     const menu = page.getByRole("dialog");
     await expect(menu.getByRole("switch", { name: "حالت تیره" })).toBeInViewport({ ratio: 0.99 });
@@ -226,5 +228,34 @@ test("service actions and process descriptions stay aligned at every breakpoint"
       return { misaligned, wrapped };
     });
     expect.soft(result, String(width)).toEqual({ misaligned: false, wrapped: [] });
+  }
+});
+
+test("mobile hero fills both edges and contact links share an axis", async ({ page }) => {
+  for (const route of ["/", "/contact"]) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 390, 440, 760]) {
+      await page.setViewportSize({ width, height: 844 });
+      const edges = await page.locator(".hero").evaluate((hero) => {
+        const area = hero.getBoundingClientRect();
+        const image = hero.querySelector(".back")!.getBoundingClientRect();
+        return image.left <= area.left && image.right >= area.right;
+      });
+      expect(edges).toBe(true);
+      if (route === "/contact") {
+        for (const selector of [
+          ".glass > div > :first-child",
+          ".glass > div > a",
+          ".glass > div > small",
+        ]) {
+          const right = await page
+            .locator(".contact " + selector)
+            .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().right));
+          expect(right).toHaveLength(2);
+          expect(right[0]).toBe(right[1]);
+        }
+      }
+    }
   }
 });

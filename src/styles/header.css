@@ -66,9 +66,14 @@ header > nav a:is(:hover, :focus-visible, [aria-current]):after {
   text-underline-offset: 5px;
 }
 @media (max-width: 1100px) {
+  header > a,
   header > nav,
   header > .header-actions {
     display: none;
+  }
+  header {
+    min-height: 66px;
+    justify-content: flex-start;
   }
   .toggle {
     display: grid;
@@ -258,11 +263,6 @@ header > nav a:is(:hover, :focus-visible, [aria-current]):after {
   }
 }
 @media (max-width: 760px) {
-  header img {
-    width: 94px;
-    height: 94px;
-    margin-inline-start: max(-18px, -5vw);
-  }
   header {
     top: 22px;
     padding-inline: 5.5%;
@@ -401,11 +401,6 @@ header:not([data-mode="hero"]) > nav a::after {
 @media (max-width: 760px) {
   html {
     scroll-padding-top: 76px;
-  }
-  header:not([data-mode="hero"]) > a img {
-    width: 66px;
-    height: 66px;
-    margin-inline-start: -12px;
   }
   .back-to-top {
     bottom: max(16px, env(safe-area-inset-bottom));

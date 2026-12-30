@@ -109,7 +109,8 @@ h1 {
   }
   .home .back {
     transform-origin: center;
-    transform: translateX(-15%) scale(1.13);
+    object-position: 56% center;
+    transform: scale(1.13);
   }
   h1 {
     font-size: clamp(19px, 5.45vw, 29px);

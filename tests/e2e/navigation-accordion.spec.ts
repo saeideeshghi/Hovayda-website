@@ -124,7 +124,10 @@ test("consultation pills keep their focus style and the yellow draft button turn
   }
 });
 
-test("a direct link opens its category and keeps the return button usable", async ({ page }) => {
+test("a direct link opens its category and keeps the return button usable", async ({
+  page,
+  isMobile,
+}) => {
   const errors: string[] = [];
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
@@ -136,7 +139,7 @@ test("a direct link opens its category and keeps the return button usable", asyn
   expect(errors).toEqual([]);
   await page.getByRole("button", { name: "بازگشت به بالا" }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-  await expect(page.locator("header > a")).toBeFocused();
+  await expect(page.locator(isMobile ? "header > .toggle" : "header > a")).toBeFocused();
 });
 
 test("opening a question or category closes only its siblings", async ({ page }) => {
