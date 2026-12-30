@@ -67,11 +67,20 @@ try {
       const response = await page.goto(`http://127.0.0.1:3200${prefix}/${route}`);
       assert.equal(response.status(), 200);
       await page.evaluate(() => document.fonts.ready);
-      await page.evaluate(() => {
-        for (const image of document.images) image.loading = "eager";
+      // Trigger lazy loading without changing server-rendered attributes.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += innerHeight) {
+          window.scrollTo(0, y);
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          );
+        }
+        window.scrollTo(0, 0);
       });
       await page.waitForFunction(() =>
-        Array.from(document.images).every((image) => image.complete),
+        Array.from(document.images).every(
+          (image) => image.complete || !image.getClientRects().length,
+        ),
       );
       if (route !== "login/") {
         const toggle = page.getByRole("button", { name: "حالت تاریک" });

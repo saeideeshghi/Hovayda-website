@@ -82,11 +82,12 @@
   .consult-strip {
     padding-block: 32px;
   }
-  .consult-strip h3 {
-    display: none;
-  }
   .consult-strip .wrap > div {
     flex: 0 0 auto;
+  }
+  .consult-strip h3 {
+    font-size: clamp(19px, 1.8vw, 26px);
+    margin-bottom: 16px;
   }
   .consult-strip p {
     font-size: clamp(19px, 1.6vw, 23px);
@@ -105,9 +106,6 @@
 @media (min-width: 761px) and (max-width: 1100px) {
   .consult-strip .wrap {
     flex-direction: column;
-  }
-  .consult-strip h3 {
-    display: block;
   }
 }
 @media (max-width: 760px) {

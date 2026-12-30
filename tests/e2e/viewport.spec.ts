@@ -166,6 +166,7 @@ test("service actions and process descriptions stay aligned at every breakpoint"
   isMobile,
 }) => {
   await page.goto("/services#service-8");
+  await expect(page.locator(".consult-strip h3")).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator("#service-panel a")).toHaveAttribute("href", /service=8/);
   for (const width of isMobile
