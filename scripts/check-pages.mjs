@@ -83,7 +83,11 @@ try {
         ),
       );
       if (route !== "login/") {
-        const toggle = page.getByRole("button", { name: "حالت تاریک" });
+        const compact = width <= 1100;
+        if (compact) await page.getByRole("button", { name: "منو" }).click();
+        const toggle = compact
+          ? page.getByRole("switch", { name: "حالت تیره" })
+          : page.getByRole("button", { name: "حالت تاریک" });
         await toggle.click();
         await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
         assert.equal(
@@ -93,6 +97,7 @@ try {
         );
         await toggle.click();
         await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
+        if (compact) await page.keyboard.press("Escape");
       }
       const broken = await page
         .locator("img")

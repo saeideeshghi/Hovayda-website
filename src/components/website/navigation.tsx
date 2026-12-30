@@ -122,9 +122,7 @@ export function Header() {
           <div>
             <div className="row">
               <Logo onClick={close} />
-              <button aria-label="بستن" onClick={close}>
-                ×
-              </button>
+              <button aria-label="بستن" onClick={close} />
             </div>
             {searching ? (
               <>
@@ -143,6 +141,7 @@ export function Header() {
               <>
                 <Navigation close={close} />
                 <div className="menu-actions">
+                  <ThemeToggle menu />
                   <button
                     ref={searchButton}
                     className="search-toggle"

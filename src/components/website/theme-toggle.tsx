@@ -35,9 +35,24 @@ function toggle() {
   }
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ menu = false }: { menu?: boolean }) {
   const ready = useHydrated();
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
+  if (menu) {
+    return (
+      <button
+        className="theme-switch"
+        type="button"
+        role="switch"
+        aria-checked={dark}
+        disabled={!ready}
+        onClick={toggle}
+      >
+        حالت تیره
+        <span aria-hidden="true" />
+      </button>
+    );
+  }
   return (
     <button
       className="theme-toggle"

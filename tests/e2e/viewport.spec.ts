@@ -104,10 +104,13 @@ test("compact menu keeps search and sign-in accessible in portrait and landscape
     [568, 320],
     [844, 390],
     [1024, 600],
+    [1100, 800],
   ] as const) {
     await page.setViewportSize({ width, height });
+    await expect(page.locator("header > .header-actions")).toBeHidden();
     await page.getByRole("button", { name: "منو" }).click();
     const menu = page.getByRole("dialog");
+    await expect(menu.getByRole("switch", { name: "حالت تیره" })).toBeInViewport({ ratio: 0.99 });
     await expect(menu.getByRole("link", { name: /ورود/ })).toBeInViewport({ ratio: 0.99 });
     const excess = await menu.evaluate((el) => [
       el.scrollWidth - el.clientWidth,
@@ -146,19 +149,50 @@ test("return button stays clear of the copyright text at the end of the page", a
 
 test("theme persists across routes and reloads, login has an explicit home action", async ({
   page,
+  isMobile,
 }) => {
+  const menu = page.getByRole("button", { name: "منو" });
+  const toggle = isMobile
+    ? page.getByRole("switch", { name: "حالت تیره" })
+    : page.getByRole("button", { name: "حالت تاریک" });
+  const state = isMobile ? "aria-checked" : "aria-pressed";
   await page.goto("/");
-  const toggle = page.getByRole("button", { name: "حالت تاریک" });
-  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  if (isMobile) await menu.click();
+  await expect(toggle).toHaveAttribute(state, "false");
   await toggle.click();
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(25, 28, 32)");
   await page.reload();
-  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  if (isMobile) await menu.click();
+  await expect(toggle).toHaveAttribute(state, "true");
   await page.goto("/login");
   await page.getByRole("link", { name: "بازگشت به صفحه اصلی" }).click();
-  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  if (isMobile) await menu.click();
+  await expect(toggle).toHaveAttribute(state, "true");
   await toggle.click();
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+});
+
+test("the open service carries the tab into the photo only on accordion layouts", async ({
+  page,
+}) => {
+  await page.goto("/services");
+  for (const width of [320, 440, 760, 761]) {
+    await page.setViewportSize({ width, height: 844 });
+    const selected = page.locator('.selection > a[aria-current="true"]');
+    const tab = await selected.evaluate((el) => {
+      const style = getComputedStyle(el, "::after");
+      return [style.backgroundImage, style.bottom, style.width];
+    });
+    if (width <= 760) {
+      expect(tab[0]).toContain("service-tab.svg");
+      expect(tab.slice(1)).toEqual(["-29px", "38px"]);
+    } else expect(tab[0]).not.toContain("service-tab.svg");
+  }
+  await page.setViewportSize({ width: 440, height: 844 });
+  const next = page.locator('.selection > a[href="#service-0"]');
+  await next.click();
+  await expect(next).toHaveAttribute("aria-current", "true");
+  await expect(page.locator('.selection > a[aria-current="true"]')).toHaveCount(1);
 });
 
 test("service actions and process descriptions stay aligned at every breakpoint", async ({

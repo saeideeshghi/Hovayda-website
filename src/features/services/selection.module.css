@@ -104,14 +104,18 @@
     order: -1;
   }
   .option[aria-current="true"] {
-    background: var(--solid-teal);
+    position: relative;
+    z-index: 1;
+    min-height: 61px;
+    padding-left: 56px;
+    background: #155d57;
     color: white;
     border-radius: 16px 16px 0 0;
   }
   .panel {
     border-radius: 0 0 16px 16px;
     margin-top: -9px;
-    padding: 24px 20px;
+    padding: 32px 20px 24px;
     min-height: 240px;
   }
   .panel p {
@@ -136,9 +140,16 @@
     margin: 0;
   }
   .option[aria-current="true"]::after {
-    mask-image: url("/assets/chevron-double.svg");
+    position: absolute;
+    left: 15px;
+    bottom: -29px;
+    width: 38px;
+    height: 36px;
+    mask: none;
+    background: url("/assets/service-tab.svg") center/contain no-repeat;
+    pointer-events: none;
   }
-  .option:focus-visible::after {
+  .option:not([aria-current="true"]):focus-visible::after {
     transform: translateY(3px);
   }
 }
