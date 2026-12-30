@@ -1,0 +1,165 @@
+.selection {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  margin-top: 30px;
+  background: var(--soft);
+  border-top: 15px solid #259086;
+  border-radius: 0 0 32px 32px;
+  overflow: clip;
+}
+.option {
+  grid-column: 1;
+  display: grid;
+  place-items: center;
+  min-height: clamp(72px, 6.9vw, 100px);
+  padding: 12px 16px;
+  font-weight: bold;
+  font-size: clamp(16px, 1.65vw, 24px);
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.option:focus-visible {
+  outline-offset: -4px;
+}
+.option[aria-current="true"] {
+  background: var(--tint);
+  color: var(--teal);
+}
+.panel {
+  grid-column: 2;
+  grid-row: 1 / span 9;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  color: white;
+  padding: 8% 10%;
+  background: url("/assets/team.webp") 47% 61% / 142% auto no-repeat #241c15;
+}
+.panel h3 {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.panel p {
+  max-width: 32em;
+  text-align: justify;
+  font-size: clamp(18px, 1.65vw, 24px);
+  line-height: 1.55;
+  margin-bottom: 38px;
+}
+.panel a {
+  background: var(--solid-teal);
+  color: white;
+  display: inline-block;
+  padding: 14px clamp(16px, 1.8vw, 26px);
+  text-align: center;
+  font-size: clamp(16px, 1.5vw, 22px);
+}
+.option:not([aria-current="true"]):is(:hover, :focus-visible) {
+  background: var(--highlight);
+}
+.panel a:is(:hover, :focus-visible) {
+  background: var(--teal-light);
+  color: white;
+}
+@media (max-width: 1100px) {
+  .selection {
+    grid-template-columns: 35% 1fr;
+  }
+  .option {
+    padding-inline: 8px;
+    font-size: clamp(14px, 1.75vw, 16px);
+  }
+  .panel {
+    background-size: cover;
+    padding: 6%;
+  }
+}
+@media (max-width: 760px) {
+  .selection {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    background: var(--surface);
+  }
+  .option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    min-height: 57px;
+    padding: 12px 18px;
+    font-size: 17px;
+    border: none;
+    box-shadow: 0 4px 14px #0001;
+    border-radius: 16px;
+  }
+  .option:nth-of-type(2),
+  .option:nth-of-type(2) + .panel {
+    order: -1;
+  }
+  .option[aria-current="true"] {
+    background: var(--solid-teal);
+    color: white;
+    border-radius: 16px 16px 0 0;
+  }
+  .panel {
+    border-radius: 0 0 16px 16px;
+    margin-top: -9px;
+    padding: 24px 20px;
+    min-height: 240px;
+  }
+  .panel p {
+    font-size: 14px;
+    line-height: 1.55;
+    margin: 6px 0 20px;
+  }
+  .panel a {
+    font-size: 14px;
+    padding: 7px 15px;
+    width: 100%;
+  }
+  .option::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    background: currentColor;
+    mask: url("/assets/chevron.svg") center/contain no-repeat;
+    transform: none;
+    transition: transform 240ms;
+    margin: 0;
+  }
+  .option[aria-current="true"]::after {
+    mask-image: url("/assets/chevron-double.svg");
+  }
+  .option:focus-visible::after {
+    transform: translateY(3px);
+  }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: reveal 320ms ease-out;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 480px) {
+  .panel a span {
+    display: none;
+  }
+}

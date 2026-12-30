@@ -1,30 +1,23 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: { default: "هویدا", template: "%s | هویدا" },
+  title: { default: "هویدا | تیم نرم‌افزار و زیرساخت", template: "%s | هویدا" },
   robots: { index: false, follow: false },
 };
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Root({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fa" dir="rtl">
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
       <head>
-        {["Peyda-clean.ttf", "Kalameh-clean.ttf", "danstevis.otf"].map((file) => (
-          <link
-            key={file}
-            rel="preload"
-            href={`/approved-home/fonts/${file}`}
-            as="font"
-            type={file.endsWith("otf") ? "font/otf" : "font/ttf"}
-            crossOrigin="anonymous"
-          />
-        ))}
+        {/* Restore the saved palette before the browser paints the page. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("hovayda-home-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}',
+          }}
+        />
       </head>
       <body>
-        <a className="skip-link" href="#main">
+        <a className="skip" href="#main">
           رفتن به محتوای اصلی
         </a>
         {children}

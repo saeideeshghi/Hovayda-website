@@ -1,0 +1,347 @@
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+header,
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  position: absolute;
+  inset: 6px 0 auto;
+  padding-inline: max(5%, (100% - 1300px) / 2);
+  z-index: 8;
+  color: white;
+  font-weight: bold;
+}
+header img {
+  margin-inline-start: -35px;
+}
+header nav {
+  gap: clamp(16px, 2.3vw, 34px);
+  font-size: clamp(16px, 1.4vw, 20px);
+}
+header nav a {
+  position: relative;
+}
+header > nav a:is(:hover, :focus-visible),
+header > nav [aria-current] {
+  color: var(--gold);
+  font-style: normal;
+}
+header > nav a:after {
+  transform: scale(0);
+  transition: transform 240ms;
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  right: 47%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+header > nav a:is(:hover, :focus-visible, [aria-current]):after {
+  transform: scale(1);
+}
+.toggle {
+  display: none;
+}
+.search-toggle,
+.search-back {
+  display: block;
+  color: var(--ink);
+  padding: 10px 12px;
+  font-size: 17px;
+}
+.search-toggle {
+  padding-right: 36px;
+  background: url("/assets/search.svg") right center no-repeat;
+  margin: clamp(8px, 18dvh - 96px, 92px) 0 6px;
+}
+.search-back {
+  margin-bottom: 16px;
+  color: var(--teal);
+}
+.toggle:is(:hover, :focus-visible) {
+  color: var(--gold);
+  transform: scale(1.06);
+}
+.search-toggle:is(:hover, :focus-visible),
+.search-back:is(:hover, :focus-visible) {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 1100px) {
+  header > nav,
+  header > .header-actions > a:is(.button, .account-link) {
+    display: none;
+  }
+  .header-actions {
+    margin-inline-start: auto;
+    margin-inline-end: 10px;
+  }
+  .toggle {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: var(--gold);
+    font-size: 32px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  dialog {
+    overscroll-behavior: contain;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: none;
+    width: min(72%, 360px);
+    height: 100dvh;
+    max-height: none;
+    background: var(--soft);
+    color: var(--ink);
+    border-radius: 30px 0 0 30px;
+  }
+  dialog::backdrop {
+    background: #111b;
+  }
+  dialog > div {
+    padding: 0 20px clamp(12px, 3.2dvh, 32px);
+  }
+  dialog .row {
+    margin: 0;
+    min-height: clamp(64px, 14dvh, 125px);
+    color: #be8700;
+    font-size: 30px;
+  }
+  dialog nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  dialog nav a {
+    border-bottom: 1px solid #155d5777;
+    min-height: 44px;
+    padding: clamp(6px, 5dvh - 22px, 22px) 10px;
+    font-size: clamp(16px, 4.1vw, 18px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  dialog nav a:after {
+    content: "‹";
+    direction: ltr;
+    color: var(--teal);
+  }
+  dialog .row img {
+    margin: 0;
+    width: clamp(60px, 12dvh, 112px);
+    height: auto;
+  }
+  dialog .row button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  dialog nav [aria-current],
+  dialog nav a:hover {
+    color: var(--teal);
+  }
+}
+@media (min-width: 520px) and (max-width: 1100px) and (max-height: 540px) {
+  dialog {
+    width: min(90%, 560px);
+  }
+  dialog nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  dialog nav a {
+    font-size: 16px;
+  }
+  .menu-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-toggle {
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  header img {
+    width: 94px;
+    height: 94px;
+    margin-inline-start: max(-18px, -5vw);
+  }
+  header {
+    top: 22px;
+    padding-inline: 5.5%;
+  }
+}
+.header-actions,
+.account-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.account-link::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  mask: url("/assets/account.svg") center/contain no-repeat;
+}
+.theme-toggle,
+.header-actions .account-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #f8d83866;
+  border-radius: 50%;
+  color: var(--gold);
+}
+.theme-toggle:is(:hover, :focus-visible),
+.header-actions .account-link:is(:hover, :focus-visible) {
+  background: var(--gold);
+  color: #373733;
+}
+.theme-toggle .sun,
+[data-theme="dark"] .theme-toggle .moon {
+  display: none;
+}
+[data-theme="dark"] .theme-toggle .sun {
+  display: inline;
+}
+dialog .account-link {
+  width: fit-content;
+  min-height: 44px;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 400;
+}
+dialog .account-link::before,
+dialog .account-link:is(:hover, :focus-visible) {
+  color: var(--teal);
+}
+@media (min-width: 1101px) and (max-width: 1250px) {
+  header nav {
+    gap: 16px;
+    font-size: 16px;
+  }
+  .header-actions .button {
+    font-size: 16px;
+    padding-inline: 18px;
+  }
+}
+
+html {
+  scroll-padding-top: 92px;
+}
+header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: rgb(54 53 53 / 60%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #ffffff1a;
+  box-shadow: 0 4px 10px #0002;
+  transition: opacity 300ms ease;
+}
+header:not([data-mode="hero"]) {
+  position: fixed;
+  top: 0;
+}
+header:not([data-mode="hero"])::before {
+  opacity: 1;
+}
+header[data-mode="leaving"] {
+  transform: translateY(-115%);
+  visibility: hidden;
+  transition:
+    transform 280ms ease-in,
+    visibility 280ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  header[data-mode="compact"] {
+    animation: reveal-navigation 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes reveal-navigation {
+    from {
+      transform: translateY(-105%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+}
+header:not([data-mode="hero"]) > a img {
+  width: 80px;
+  height: 80px;
+  margin-inline-start: -16px;
+}
+header:not([data-mode="hero"]) > nav a::after {
+  bottom: -6px;
+}
+.back-to-top {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  z-index: 6;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  right: max(var(--top-button-offset), env(safe-area-inset-right));
+  width: var(--top-button-size);
+  height: var(--top-button-size);
+  color: #373733;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 6px 18px #0003;
+  transition:
+    opacity 250ms,
+    visibility 250ms,
+    transform 250ms,
+    background-color 250ms;
+}
+.back-to-top[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.94);
+}
+.back-to-top:is(:hover, :focus-visible) {
+  background: var(--action-hover);
+  transform: translateY(-3px);
+}
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+  header:not([data-mode="hero"]) > a img {
+    width: 66px;
+    height: 66px;
+    margin-inline-start: -12px;
+  }
+  .back-to-top {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+[data-theme="dark"] header::before {
+  background: rgb(17 22 25 / 88%);
+}
+[data-theme="dark"] dialog nav a {
+  border-color: var(--line);
+}
+[data-theme="dark"] .search-toggle {
+  color: var(--teal);
+}

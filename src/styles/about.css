@@ -1,0 +1,236 @@
+.panel {
+  background: var(--soft);
+  padding: 44px 0;
+  margin-block: 36px;
+}
+.avatar {
+  float: right;
+  border-radius: 50%;
+  margin-left: 20px;
+}
+.panel p {
+  clear: both;
+  padding-top: 12px;
+}
+.panel h2,
+.panel .more {
+  text-align: center;
+  color: var(--teal);
+  display: block;
+}
+.panel .grid {
+  gap: 48px 80px;
+}
+.panel.compact {
+  background: var(--surface);
+  padding: 8px 0;
+}
+.panel.compact h2 {
+  text-align: right;
+  color: var(--ink);
+}
+.panel.compact .grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  font-size: 16px;
+}
+.compact h3 {
+  font-size: 21px;
+}
+.panel p,
+.example p {
+  text-align: justify;
+}
+.example h2 {
+  color: var(--teal);
+}
+.panel:not(.compact) h3 {
+  font:
+    clamp(24px, 2.2vw, 32px)/1.65 ScriptFa,
+    cursive;
+}
+.panel:not(.compact) span {
+  color: var(--muted);
+  font-size: 0.88em;
+}
+.panel:not(.compact) .avatar {
+  width: clamp(78px, 6.45vw, 94px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.panel:not(.compact) .grid {
+  align-items: start;
+}
+.example .photo {
+  border-radius: 0;
+}
+.why .script:before,
+.why .script:after {
+  content: "";
+  display: inline-block;
+  width: 3vw;
+  height: 1px;
+  background: #259086;
+  vertical-align: middle;
+  margin-inline: 2vw;
+}
+.why p {
+  text-align: right;
+  font:
+    clamp(20px, 2.1vw, 31px)/1.65 Kalameh,
+    sans-serif;
+  opacity: 0.82;
+  margin: 0;
+}
+.why {
+  text-align: center;
+}
+.why .script {
+  color: var(--teal);
+  font-size: clamp(28px, 2.95vw, 44px);
+  margin: 18px 0;
+}
+.why > a {
+  position: relative;
+  display: block;
+  margin-inline: auto;
+  background: #259086;
+  color: white;
+  padding: 13px 15px;
+  border-radius: 32px;
+  font-size: 32px;
+  font-weight: bold;
+  max-width: 85%;
+  width: 413px;
+  margin-top: 80px;
+}
+.why img {
+  position: absolute;
+  right: -60px;
+  bottom: -12px;
+}
+.why > a:is(:hover, :focus-visible) {
+  background: var(--action-hover);
+  transform: translateY(-4px);
+  box-shadow:
+    0 10px 15px #0002,
+    0 4px 6px #0001;
+}
+@media (min-width: 761px) {
+  .compact .avatar {
+    width: 6vw;
+    height: 6vw;
+    max-width: 88px;
+    max-height: 88px;
+  }
+  .panel:not(.compact) .grid {
+    gap: 30px 7%;
+  }
+  .panel:not(.compact) .more {
+    margin: 0 auto;
+  }
+  .panel:not(.compact) p {
+    font-size: clamp(18px, 1.4vw, 21px);
+  }
+  .example {
+    column-gap: 6%;
+    grid-template-columns: 1fr 44%;
+    align-items: start;
+  }
+  .example p {
+    line-height: 1.7;
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .panel.compact .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .compact .avatar {
+    width: 72px;
+    height: 72px;
+  }
+  .panel:not(.compact) .grid {
+    gap: 24px;
+  }
+  .compact h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .panel .grid {
+    gap: 24px;
+  }
+  .compact .grid {
+    text-align: center;
+  }
+  .compact .avatar {
+    float: none;
+    margin: 0 auto 4px;
+    width: 62px;
+    height: 62px;
+  }
+  .compact h3 {
+    font-size: 17px;
+  }
+  .panel.compact .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+    font-size: 12px;
+  }
+  .example img {
+    order: -1;
+  }
+  .panel.compact {
+    margin: 12px 0 0;
+  }
+  .panel:not(.compact) h3 {
+    font-size: 26px;
+  }
+  .panel:not(.compact) .avatar {
+    width: 90px;
+  }
+  .panel:not(.compact) .grid {
+    gap: 30px;
+  }
+  .panel:not(.compact) p {
+    line-height: 1.65;
+  }
+  .panel:not(.compact) .more {
+    margin-bottom: 0;
+  }
+  .example p {
+    font-size: 16px;
+  }
+  .why p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .why .script {
+    font-size: clamp(16px, 5vw, 26px);
+    white-space: nowrap;
+    gap: 0;
+  }
+  .why .script:before,
+  .why .script:after {
+    margin-inline: 1vw;
+    width: 2vw;
+  }
+  .why > a {
+    width: 260px;
+    font-size: 20px;
+    border-radius: 20px;
+    margin-top: 42px;
+  }
+  .why img {
+    width: min(28vw, 115px);
+    height: auto;
+    right: max(-45px, -10vw);
+  }
+}
+
+.example + .process {
+  margin-top: clamp(72px, 7vw, 100px);
+}

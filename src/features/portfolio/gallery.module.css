@@ -1,0 +1,195 @@
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  gap: 8px;
+}
+.filters button {
+  display: flex;
+  align-items: center;
+  font-size: clamp(16px, 1.53vw, 22px);
+  font-weight: bold;
+  gap: 6px;
+  border-bottom: 2px solid transparent;
+}
+.filters button img {
+  width: clamp(44px, 4.72vw, 68px);
+  height: auto;
+  object-fit: contain;
+}
+.filters button[aria-pressed="true"] {
+  color: var(--teal);
+  border-color: #008574;
+}
+.filters button:not([aria-pressed="true"]) img {
+  filter: grayscale(1);
+}
+section .gallery {
+  gap: 20px;
+  margin-top: 28px;
+}
+.gallery a {
+  display: flex;
+  flex-direction: column;
+  border-radius: 42px;
+  overflow: hidden;
+  padding-bottom: 24px;
+  box-shadow: 0 5px 65px #0002;
+  background: var(--surface);
+  color: var(--ink);
+}
+.gallery :global(.picture) {
+  margin-bottom: 16px;
+}
+.gallery :global(.picture) span {
+  text-align: center;
+  padding: 12px;
+  font-size: clamp(18px, 1.6vw, 23px);
+  font-weight: 700;
+}
+.gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 422/306;
+}
+/* The desktop frame focuses on the phone, while mobile shows both devices. */
+@media (min-width: 761px) {
+  .phoneDetail {
+    scale: 3.47;
+    transform-origin: left 47%;
+  }
+}
+.gallery a > :is(h3, p, small, span) {
+  padding-inline: 19px;
+}
+.gallery p {
+  font-size: 18px;
+  line-height: 1.47;
+  margin: 10px 0 22px;
+  text-align: justify;
+}
+.gallery small {
+  color: var(--teal);
+  font-weight: bold;
+  margin-top: auto;
+}
+.gallery a > span {
+  color: var(--muted);
+  text-decoration: underline;
+  text-align: left;
+  font-size: 16px;
+  margin-top: 18px;
+}
+
+@media (max-width: 1040px) {
+  .filters {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .filters button img {
+    display: none;
+  }
+  .filters button {
+    font-size: 14px;
+    background: var(--soft);
+    border-radius: 22px;
+    padding: 6px 14px;
+  }
+  .filters button[aria-pressed="true"] {
+    background: var(--tint);
+    border-color: transparent;
+  }
+}
+@media (max-width: 760px) {
+  .filters {
+    margin-top: 14px;
+  }
+  .filters button:nth-child(5) {
+    order: 1;
+  }
+  .filters button:nth-child(4) {
+    order: 2;
+  }
+  .filters button:nth-child(3) {
+    order: 3;
+  }
+  .filters button {
+    font-size: 13px;
+    padding: 4px 12px;
+    min-height: 36px;
+  }
+  section .gallery {
+    gap: 26px;
+  }
+  .gallery a {
+    border-radius: 38px;
+  }
+  .gallery img {
+    aspect-ratio: 1.38;
+  }
+  .gallery h3 {
+    font-size: 21px;
+  }
+  .gallery p {
+    font-size: 16px;
+    margin-block: 8px 18px;
+    line-height: 1.65;
+  }
+  .gallery small,
+  .gallery a > span {
+    font-size: 14px;
+  }
+  .gallery a > span {
+    margin-top: 14px;
+  }
+}
+
+.filters button img {
+  transition: filter 260ms ease;
+}
+@media (hover: hover) {
+  .filters button:not([aria-pressed="true"]):hover img {
+    filter: none;
+  }
+}
+.filters button:is(:hover, :focus-visible) {
+  color: var(--teal);
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  section .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1040px) {
+  .filters button:is(:hover, :focus-visible) {
+    background: var(--tint);
+  }
+}
+
+.more {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto;
+  color: var(--teal);
+  font-weight: bold;
+  padding: 10px 16px;
+  border-radius: 26px;
+}
+.more::after {
+  content: "";
+  width: 16px;
+  height: 12px;
+  background: currentColor;
+  mask: url("/assets/chevron.svg") center/contain no-repeat;
+}
+.more:is(:hover, :focus-visible) {
+  background: var(--tint);
+}
+:global([data-theme="dark"]) .filters button img {
+  filter: brightness(0) invert(0.9);
+}
+:global([data-theme="dark"]) .filters button[aria-pressed="true"] img {
+  filter: brightness(0) saturate(100%) invert(83%) sepia(22%) saturate(1034%) hue-rotate(114deg);
+}

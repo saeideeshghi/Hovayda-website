@@ -1,9 +1,0 @@
-export type ArticleSummary = Readonly<{
-  id: string;
-  title: string;
-  topic: string;
-  description: string;
-  cover: string;
-  href: string;
-  mobile: boolean;
-}>;

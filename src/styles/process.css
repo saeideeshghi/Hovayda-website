@@ -1,0 +1,110 @@
+.process-steps p {
+  font-size: 17px;
+}
+.process > p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 12px);
+  text-wrap: balance;
+}
+.process > p em {
+  color: #d47300;
+}
+.process > p:before,
+.process > p:after {
+  content: "";
+  border-top: 1px solid #ffa811;
+  flex: 0 1 5vw;
+}
+.process-steps {
+  --symbol-size: clamp(62px, 6.45vw, 94px);
+  --symbol-top: 18px;
+  --connector-half: 28%;
+  --gap-half: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(2 * var(--gap-half));
+  list-style: none;
+  padding: 0;
+}
+.process-steps > li {
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.process-steps h3 {
+  text-wrap: balance;
+  align-self: start;
+}
+@media (min-width: 1101px) {
+  .process-steps h3 {
+    font-size: clamp(18px, 1.58vw, 23px);
+  }
+}
+.process-steps img {
+  width: var(--symbol-size);
+  height: auto;
+  margin: var(--symbol-top) auto 28px;
+}
+.process-steps > li:not(:last-child)::before,
+.process-steps > li:not(:last-child)::after {
+  position: absolute;
+  content: "";
+  top: calc(var(--symbol-top) + var(--symbol-size) / 2);
+  left: calc(-1 * (var(--connector-half) + var(--gap-half)));
+}
+.process-steps > li:not(:last-child)::before {
+  width: calc(2 * var(--connector-half));
+  height: 1px;
+  background: repeating-linear-gradient(to left, currentColor 0 11px, transparent 11px 15px);
+}
+.process-steps > li:not(:last-child)::after {
+  width: 10px;
+  height: 10px;
+  border-left: 1px solid;
+  border-top: 1px solid;
+  transform: translateY(-45%) rotate(-45deg);
+}
+@media (max-width: 1100px) {
+  .process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .process-steps > li:nth-child(even)::before,
+  .process-steps > li:nth-child(even)::after {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .process-steps {
+    --symbol-size: 72px;
+    --symbol-top: 8px;
+    --connector-half: 24%;
+    --gap-half: 7px;
+    row-gap: 12px;
+  }
+  .process-steps p {
+    font-size: 13px;
+    line-height: 1.32;
+    margin: 5px 0;
+  }
+  .process-steps h3 {
+    font-size: 16px;
+  }
+  .process > p {
+    font-size: 15px;
+  }
+  .process .process-steps {
+    margin-block: 18px;
+  }
+  .process-steps img {
+    margin-bottom: 22px;
+  }
+}
+[data-theme="dark"] .process-steps li:not(:last-child) img {
+  filter: brightness(0) invert(0.9);
+}
+[data-theme="dark"] .process > p em {
+  color: var(--action-hover);
+}

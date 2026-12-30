@@ -1,0 +1,256 @@
+/* Native details keep the keyboard, search and hash-link behavior. */
+details {
+  --question-space: 36px;
+  --question-inset: 18px;
+  --arrow-size: 26px;
+  position: relative;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: var(--question-space) var(--question-inset);
+  font-size: clamp(18px, 1.75vw, 25px);
+  font-weight: bold;
+  line-height: 1.75;
+  transition:
+    padding-bottom 320ms cubic-bezier(0.25, 0.8, 0.25, 1),
+    color 240ms ease,
+    background-color 240ms ease;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "";
+  flex: 0 0 var(--arrow-size);
+  height: 16px;
+  color: var(--teal);
+  background: currentColor;
+  mask: url("/assets/chevron.svg") center/contain no-repeat;
+  transform: rotate(180deg);
+  transition: transform 280ms ease;
+}
+details[open] > summary::after {
+  transform: rotate(0deg);
+}
+details[open] > summary,
+details p {
+  color: var(--teal);
+}
+details[open]:not(.group) > summary:is(:hover, :focus-visible) {
+  color: var(--question-hover, #0a4b43);
+}
+details p {
+  padding: 0 var(--question-inset) var(--question-space);
+  margin: 0;
+}
+/* Figma's separators fade toward the edges, with a solid teal middle. */
+details:not(.group):not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--separator-size, 1px);
+  border-radius: 1px;
+  background: linear-gradient(to right, transparent, var(--teal) 28.846% 64.904%, transparent);
+  opacity: 0.5;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      height: 0;
+      opacity: 0;
+      transition:
+        height 320ms cubic-bezier(0.25, 0.8, 0.25, 1),
+        opacity 220ms ease,
+        content-visibility 320ms allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+}
+.questions .row {
+  margin-bottom: 28px;
+}
+.questions details {
+  --question-space: 48px;
+  --separator-size: 2px;
+}
+.questions summary {
+  font-size: clamp(18px, 2vw, 28px);
+}
+.questions p {
+  padding-bottom: 22px;
+}
+.faq-list details[open]:not(.group) > summary {
+  padding-bottom: 16px;
+}
+.faq-list details p {
+  max-width: 54em;
+  line-height: 1.85;
+}
+.faq-list > div > details {
+  --question-inset: clamp(24px, 3.3vw, 48px);
+}
+.faq-list .more {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: clamp(16px, 1.6vw, 23px);
+  margin: 44px 0;
+}
+.faq-list .more::after {
+  content: "";
+  width: 16px;
+  height: 12px;
+  background: currentColor;
+  mask: url("/assets/chevron.svg") center/contain no-repeat;
+  transition: transform 280ms;
+}
+.faq-list .more[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+.group {
+  --group-inset: clamp(24px, 3.3vw, 48px);
+  margin: 12px 0;
+}
+.group:first-of-type {
+  margin-top: 28px;
+}
+.group > summary {
+  min-height: 80px;
+  padding: 12px var(--group-inset);
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #0002;
+  font-size: clamp(20px, 2vw, 30px);
+}
+.group > summary::after {
+  mask-image: url("/assets/chevron-double.svg");
+  height: 26px;
+}
+.group[open] > summary {
+  color: white;
+  background: #155d57;
+  border-radius: 16px 16px 0 0;
+}
+.group[open] > summary::after {
+  color: white;
+}
+.group:not([open]) > summary:is(:hover, :focus-visible) {
+  color: var(--teal);
+  background: var(--highlight);
+}
+.group[open] > summary:is(:hover, :focus-visible) {
+  background: #104e48;
+}
+.group > details {
+  --question-inset: var(--group-inset);
+  --question-space: 38px;
+}
+.group > details:last-child {
+  margin-bottom: 36px;
+}
+.faq-help + h2 {
+  margin-top: 54px;
+}
+.faq .glass input {
+  width: min(864px, 89%);
+  padding: clamp(12px, 1.2vw, 18px) 32px;
+  border-radius: 50px;
+  border: 1px solid transparent;
+  font-size: clamp(16px, 2vw, 28px);
+  font-weight: 400;
+  color: var(--ink);
+  transition: border-color 250ms;
+  background: var(--surface) url("/assets/search.svg") right 20px center no-repeat;
+  padding-inline-start: clamp(48px, 5vw, 76px);
+  background-size: clamp(20px, 2.4vw, 36px);
+}
+.hero.faq h1 em {
+  color: #ffa811;
+}
+.faq .glass input:is(:hover, :focus-visible) {
+  border-color: var(--gold);
+}
+
+@media (min-width: 761px) {
+  .hero.faq .back {
+    transform: scale(1.17);
+    transform-origin: 50% 89%;
+  }
+  .hero.faq .intro p {
+    font-size: clamp(22px, 2.5vw, 36px);
+  }
+}
+@media (max-width: 760px) {
+  details {
+    --question-space: 18px;
+    --arrow-size: 18px;
+    --question-inset: 0px;
+  }
+  summary,
+  .questions summary {
+    font-size: 16px;
+  }
+  .faq-list > div > details {
+    --question-inset: 0px;
+  }
+  .faq-list details[open]:not(.group) > summary {
+    padding-bottom: 12px;
+  }
+  .faq-list details p {
+    line-height: 1.8;
+    font-size: 14px;
+  }
+  .faq-list .more {
+    margin: 28px 0;
+  }
+  .faq-list .more::after {
+    width: 12px;
+  }
+  .group {
+    --group-inset: 14px;
+    margin: 12px 0;
+  }
+  .group > summary {
+    min-height: 58px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+  .group > summary::after {
+    height: 20px;
+  }
+  .group > details {
+    --question-space: 17px;
+  }
+  .group > details:last-child {
+    margin-bottom: 22px;
+  }
+  .faq-help + h2 {
+    margin-top: 32px;
+  }
+  .questions .row {
+    margin-bottom: 10px;
+  }
+  .questions details {
+    --question-space: 17px;
+    --separator-size: 1px;
+  }
+  .questions details p {
+    font-size: 13px;
+    line-height: 1.55;
+    padding-bottom: 10px;
+  }
+  .faq .back {
+    transform: scale(1.29);
+    transform-origin: 51% 67%;
+  }
+}

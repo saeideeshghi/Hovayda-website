@@ -1,18 +1,11 @@
-import type { ReactNode } from "react";
-import { SiteHeader } from "@/components/website/site-header";
-import { SiteFooter } from "@/components/website/site-footer";
-import { ConsultationCta } from "@/components/website/consultation-cta";
-import "@/styles/website.css";
-
-export default function WebsiteLayout({ children }: { children: ReactNode }) {
+import { Header } from "@/components/website/navigation";
+import { Footer } from "@/components/website/footer";
+export default function Website({ children }: { children: React.ReactNode }) {
   return (
-    <div className="website-shell" data-mode="light">
-      <SiteHeader />
-      <main id="main">
-        {children}
-        <ConsultationCta />
-      </main>
-      <SiteFooter />
-    </div>
+    <>
+      <Header />
+      <main id="main">{children}</main>
+      <Footer />
+    </>
   );
 }

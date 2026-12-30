@@ -1,0 +1,27 @@
+.search input {
+  width: 100%;
+  border: 1px solid #97ada9;
+  background: var(--surface) url("/assets/search.svg") no-repeat right 14px center;
+  border-radius: 28px;
+  padding: 10px 43px 10px 12px;
+  font-size: 16px;
+  transition: border-color 220ms;
+}
+.search input:focus {
+  border-color: var(--teal);
+}
+.search p,
+.search small {
+  display: block;
+  color: var(--teal);
+  font-size: 14px;
+}
+.search a {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid #155d5733;
+  font-size: 16px;
+}
+.search a:hover {
+  color: var(--teal);
+}

@@ -1,0 +1,263 @@
+@font-face {
+  font-family: Peyda;
+  src: url("/fonts/Peyda-clean.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: Kalameh;
+  src: url("/fonts/Kalameh-clean.ttf");
+  font-display: swap;
+}
+@font-face {
+  font-family: ScriptFa;
+  src: url("/fonts/danstevis.otf");
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --gold: #ffdc35;
+  --teal: #156960;
+  --teal-light: #1f7f75;
+  --action-hover: #fca311;
+  --card-hover: #666763;
+  --ink: #373733;
+  --canvas: #fff;
+  --surface: #fff;
+  --soft: #f9fafb;
+  --tint: #e5efee;
+  --highlight: #f4f8f7;
+  --line: #ddd;
+  --muted: #666;
+  --danger: #a12716;
+  --solid-teal: #156960;
+  --space: clamp(32px, 4vw, 70px);
+  --top-button-size: 54px;
+  --top-button-offset: clamp(12px, 2vw, 36px);
+}
+* {
+  box-sizing: border-box;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f1f5f9;
+  --canvas: #191c20;
+  --surface: #2b3035;
+  --soft: #252b30;
+  --highlight: #29393b;
+  --tint: #223837;
+  --teal: #5eead4;
+  --muted: #cbd5e1;
+  --line: #49575b;
+  --danger: #ffab92;
+  --footer: #121517;
+  --question-hover: #9ff9eb;
+  --card-hover: #485255;
+}
+body {
+  background: var(--canvas);
+  margin: 0;
+  color: var(--ink);
+  font:
+    20px/1.8 Peyda,
+    sans-serif;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+a,
+button,
+summary {
+  transition:
+    color 240ms ease,
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 280ms ease,
+    transform 280ms ease;
+}
+:focus-visible {
+  outline: 3px solid #ee9b00;
+  outline-offset: 3px;
+}
+/* Text fields use their own border for focus. Keep the system outline in high contrast. */
+@media (forced-colors: none) {
+  :is(input:not([type="checkbox"]), textarea, select):focus-visible {
+    outline: none;
+  }
+}
+.skip {
+  position: fixed;
+  top: -150px;
+  background: var(--surface);
+  z-index: 10;
+}
+.skip:focus {
+  top: 0;
+}
+img {
+  max-width: 100%;
+  object-fit: cover;
+  display: block;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.55;
+}
+h2 {
+  font-size: clamp(22px, 2.2vw, 32px);
+}
+h3 {
+  font-size: clamp(18px, 1.8vw, 26px);
+}
+p {
+  margin-block: 18px;
+}
+.wrap {
+  width: min(90%, 1300px);
+  margin-inline: auto;
+}
+section.wrap,
+article.wrap {
+  margin-block: var(--space);
+}
+.row,
+.script {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.row {
+  margin-bottom: var(--space);
+  gap: 10px;
+}
+.row > a {
+  color: var(--muted);
+}
+.row > a:is(:hover, :focus-visible),
+.more {
+  color: var(--teal);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: #251900;
+  border-radius: 50px;
+  padding: 9px 26px;
+  font-size: 19px;
+  font-weight: bold;
+}
+.button:is(:hover, :focus-visible) {
+  background: var(--action-hover);
+  color: #111;
+}
+em {
+  color: var(--gold);
+  font-style: normal;
+}
+.script {
+  justify-content: center;
+  gap: 0.22em;
+  font:
+    clamp(25px, 2.35vw, 36px)/1.6 ScriptFa,
+    cursive;
+}
+.call-icon {
+  display: inline-block;
+  width: 46px;
+  height: 46px;
+  background: var(--gold);
+  mask: url("/assets/call.svg") center/contain no-repeat;
+}
+.center {
+  text-align: center;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-block: 36px;
+}
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.72;
+  border-radius: 18px;
+}
+.more {
+  margin-block: 28px;
+}
+.more:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  color: var(--teal);
+}
+
+@media (hover: hover) {
+  :where(a, button):hover,
+  summary:hover {
+    color: var(--teal);
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --top-button-size: 44px;
+  }
+  body {
+    font-size: 16px;
+  }
+  .wrap {
+    width: 89%;
+  }
+  .button {
+    font-size: 16px;
+    padding: 8px 22px;
+  }
+  .call-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .row > a {
+    font-size: clamp(12px, 3.4vw, 13px);
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: clamp(17px, 5.3vw, 20px);
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-block: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}

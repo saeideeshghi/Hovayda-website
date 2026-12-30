@@ -20,11 +20,11 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: "24.22.3"
-      - run: npm install --global pnpm@11.25.0
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm lint && pnpm typecheck
+          cache: npm
+      - run: npm ci
+      - run: npm run check
       - uses: actions/configure-pages@v5
-      - run: pnpm build:pages
+      - run: npm run build:pages
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/upload-pages-artifact@v4

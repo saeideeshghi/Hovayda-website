@@ -1,0 +1,227 @@
+.call .consult-action {
+  justify-self: center;
+  gap: 12px;
+  margin-top: 15px;
+  color: var(--gold);
+  font-size: 32px;
+  font-weight: bold;
+}
+.call .consult-action:is(:hover, :focus-visible) {
+  color: var(--action-hover);
+}
+.call .call-icon {
+  width: 33px;
+}
+footer {
+  background: var(--footer, #373733);
+  color: white;
+}
+.call {
+  display: grid;
+  place-content: center;
+  isolation: isolate;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  min-height: 268px;
+}
+.call:before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  filter: blur(8px);
+  z-index: -1;
+  background:
+    linear-gradient(#292929c9, #292929c9),
+    url("/assets/office.webp") center 55% / cover;
+}
+.call .script {
+  font-size: clamp(30px, 3.5vw, 52px);
+}
+.foot {
+  display: grid;
+  grid-template-columns: 40% max-content max-content;
+  justify-content: space-between;
+  align-items: start;
+  padding: 40px 0 42px;
+}
+.foot .script {
+  font-size: clamp(22px, 2.1vw, 30px);
+  color: var(--gold);
+  justify-content: flex-start;
+  text-align: right;
+  gap: 0;
+}
+.foot .script img {
+  flex-shrink: 0;
+  /* Align the painted mark, excluding the transparent padding in logo.webp. */
+  margin: -30px -32px -12px 0;
+}
+.foot p {
+  text-align: justify;
+  text-align-last: right;
+  margin: 0;
+}
+.map {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: 22px clamp(36px, 5vw, 78px);
+}
+.map a:before {
+  content: "–";
+  color: #ad9632;
+  margin-left: 10px;
+}
+.foot a:is(:hover, :focus-visible) {
+  color: var(--gold);
+}
+.number {
+  font-size: 28px;
+  text-align: center;
+}
+footer small {
+  display: block;
+  color: #dcc365;
+  border-top: 1px solid #dcc36566;
+  padding: 26px 0;
+  /* Keep the last line readable beside the fixed return button. */
+  padding-inline-start: max(0px, var(--top-button-offset) + var(--top-button-size) + 10px - 5vw);
+  font-size: 14px;
+}
+.social {
+  display: flex;
+  justify-content: space-between;
+  width: 185px;
+  aspect-ratio: 185 / 52;
+  margin: 0 auto 10px;
+}
+/* Individual 52-unit masks keep the original 185 × 52 SVG and its spacing. */
+.social > span {
+  aspect-ratio: 1;
+  height: 100%;
+  background-color: white;
+  mask: url("/assets/social.svg") var(--icon-position) center / auto 100% no-repeat;
+  transition: background-color 240ms ease;
+}
+.social .instagram {
+  --icon-position: right;
+}
+.social .telegram {
+  --icon-position: 47%;
+}
+.social .whatsapp {
+  --icon-position: left;
+}
+.social > span:hover {
+  background-color: var(--gold);
+}
+.call .script:before,
+.call .script:after {
+  content: "";
+  height: 1px;
+  width: 4vw;
+  background: #ffe04c88;
+  margin-inline: 1vw;
+}
+.foot .map a:is(:hover, :focus-visible) {
+  transform: translateX(-4px);
+}
+@media (max-width: 1100px) {
+  .foot {
+    grid-template-columns: 1fr max-content;
+    gap: 30px 5%;
+  }
+  .number {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 760px) {
+  .foot {
+    grid-template-columns: 1fr;
+    text-align: center;
+    margin: 0;
+    gap: 22px;
+    padding: 26px 0 20px;
+  }
+  .call {
+    min-height: 208px;
+  }
+  .call .consult-action {
+    font-size: 19px;
+    margin-top: 20px;
+  }
+  .call .script {
+    font-size: clamp(18px, 4.85vw, 26px);
+  }
+  .foot .script {
+    font-size: clamp(18px, 4.8vw, 24px);
+    gap: 6px;
+  }
+  .foot .script img {
+    margin: -12px -20px -4px 0;
+    width: 86px;
+    height: 86px;
+  }
+  .foot p {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .map {
+    text-align: right;
+    width: min(100%, 316px);
+    grid-template-columns: 1fr 1.4fr;
+    margin: auto;
+    gap: 20px clamp(12px, 8vw, 40px);
+  }
+  footer small {
+    padding-block: 22px;
+    font-size: 11px;
+    text-align: center;
+  }
+  .social {
+    width: 144px;
+  }
+  .number {
+    font-size: 22px;
+  }
+  .call .script:before,
+  .call .script:after {
+    width: 5.4vw;
+  }
+
+  /* Long-form mobile frames use more space between the footer groups. */
+  main:has(.reading, .project):not(:has(.case-dorehami)) + footer {
+    .foot {
+      gap: 30px;
+      padding: 26px 0 30px;
+    }
+    .social {
+      margin-bottom: 18px;
+    }
+  }
+  main:has(.project):not(:has(.case-dorehami)) + footer small {
+    padding-block: 16px;
+  }
+}
+@media (min-width: 1101px) {
+  .foot {
+    --brand-height: 76px;
+  }
+  .foot .script {
+    min-height: var(--brand-height);
+  }
+  .foot .script img {
+    margin-block: -31px;
+  }
+  .foot p {
+    margin-top: 20px;
+  }
+  .map {
+    padding-top: calc((var(--brand-height) - 1.8em) / 2);
+  }
+  .social {
+    margin-top: calc((var(--brand-height) - 52px) / 2);
+  }
+}

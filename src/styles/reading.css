@@ -1,0 +1,202 @@
+.reading h2,
+.reading aside {
+  color: var(--teal);
+}
+.reading {
+  display: grid;
+  grid-template-columns: 27% 1fr;
+  column-gap: 7%;
+  line-height: 2.1;
+}
+.reading aside {
+  --toc-top: 116px;
+  position: sticky;
+  top: var(--toc-top);
+  max-height: calc(100dvh - var(--toc-top) - 20px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  align-self: start;
+}
+.reading aside a {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: clamp(10px, 2vw, 28px);
+  font-size: clamp(16px, 1.35vw, 20px);
+  padding: 22px 10px 22px 0;
+  line-height: 1.75;
+}
+.reading h2 {
+  font-size: 23px;
+  margin-top: 36px;
+  scroll-margin-top: 24px;
+}
+.story-example {
+  border-right: 4px solid var(--gold);
+  background: var(--highlight);
+  padding: 26px;
+  margin-block: 36px;
+}
+.story-example h3 {
+  color: var(--teal);
+  font-size: 22px;
+}
+.story-example p {
+  margin-bottom: 0;
+}
+.reading > div:before {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+}
+.reading .button {
+  margin-top: 32px;
+  min-height: 60px;
+  padding-inline: clamp(18px, 4vw, 62px);
+  text-align: center;
+}
+.reading aside h3::before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: clamp(28px, 3vw, 44px);
+  height: 3px;
+  background: var(--gold);
+  margin-inline-end: 14px;
+}
+.reading aside h3 {
+  color: var(--ink);
+}
+.reading aside a > span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+.reading aside a:last-child {
+  border: 0;
+}
+.reading aside a[aria-current="location"] {
+  box-shadow: inset -3px 0 var(--gold);
+  background: var(--highlight);
+}
+.reading aside a[aria-current="location"] > span {
+  color: var(--teal);
+}
+.reading aside a:focus-visible {
+  outline-offset: -3px;
+}
+.reading aside a:is(:hover, :focus-visible, [aria-current="location"]) {
+  color: var(--teal);
+  font-weight: 700;
+}
+.reading .story-example {
+  border-radius: 8px;
+}
+.story .intro {
+  min-height: clamp(515px, 39vw, 620px);
+  max-width: 1030px;
+}
+.hero.story {
+  background: #080703;
+}
+.hero.story .back {
+  opacity: 0.72;
+}
+.story h1 em {
+  white-space: nowrap;
+}
+.hero.story .script {
+  column-gap: 0.6em;
+}
+@media (min-width: 761px) {
+  .reading > div {
+    line-height: 2.24;
+  }
+  .reading h2 {
+    margin-top: 48px;
+  }
+  .reading {
+    width: min(87%, 1250px);
+    grid-template-columns: 26% minmax(0, 1fr);
+    column-gap: 9%;
+  }
+  .hero.story .intro {
+    padding: 168px 0 38px;
+    gap: 18px;
+  }
+  .story h1 {
+    font-size: clamp(31px, 3.18vw, 46px);
+    line-height: 1.65;
+  }
+  .story .script {
+    font-size: clamp(21px, 1.95vw, 28px);
+  }
+  .story .intro p {
+    font-size: 22px;
+  }
+  .story h1 .line-end {
+    display: block;
+  }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .reading {
+    grid-template-columns: 30% minmax(0, 1fr);
+    column-gap: 5%;
+    font-size: 18px;
+  }
+}
+/* Short landscape viewports still have space for all four section links. */
+@media (min-width: 761px) and (max-height: 650px) {
+  .reading aside {
+    --toc-top: 96px;
+    max-height: calc(100dvh - var(--toc-top) - 8px);
+  }
+  .reading aside a {
+    padding-block: clamp(4px, 5dvh - 15px, 16px);
+    min-height: 44px;
+    gap: 10px;
+    font-size: clamp(14px, 2.9dvh, 16px);
+    line-height: 1.5;
+    align-items: center;
+  }
+}
+@media (max-width: 760px) {
+  .reading {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    line-height: 2.18;
+  }
+  .reading aside {
+    display: none;
+  }
+  .reading h2 {
+    font-size: 20px;
+  }
+  .reading .button {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    font-size: 15px;
+  }
+  .story-example h3 {
+    font-size: 19px;
+  }
+  .hero.story .intro {
+    gap: 14px;
+    min-height: 530px;
+    padding: 135px 0 58px;
+  }
+  .hero.story .script {
+    font-size: clamp(20px, 5.6vw, 25px);
+  }
+  .hero.story h1 {
+    line-height: 1.75;
+    max-width: 100%;
+    text-wrap: wrap;
+    font-size: clamp(21px, 6.1vw, 30px);
+  }
+  .hero.story .back {
+    object-position: center 55%;
+  }
+}

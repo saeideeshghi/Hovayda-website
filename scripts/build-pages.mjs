@@ -19,7 +19,7 @@ async function prefixAssets(directory) {
     if (entry.isDirectory()) await prefixAssets(file);
     else if (/\.(html|css|js|txt|json)$/.test(entry.name)) {
       const content = await readFile(file, "utf8");
-      const updated = content.replace(/(?<![\w/.-])\/(approved-home|assets)\//g, `${basePath}/$1/`);
+      const updated = content.replace(/(?<![\w/.-])\/(fonts|assets)\//g, `${basePath}/$1/`);
       if (updated !== content) await writeFile(file, updated);
       // Some Windows exports put segment payloads in nested directories while
       // the browser requests dot-separated names. Keep a portable static alias.

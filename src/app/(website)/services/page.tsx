@@ -1,23 +1,35 @@
-import type { Metadata } from "next";
-import { FaqSection } from "@/components/website/faq-section";
-import { ServicesHero } from "@/features/services/services-hero";
-import { ServiceSelection } from "@/features/services/service-selection";
-import { ServicesProcess, ServicesConsultation } from "@/features/services/services-process";
-import { servicesQuestions } from "@/features/services/services-content";
-
-export const metadata: Metadata = {
-  title: "خدمات",
-  description:
-    "حوزه‌های تخصص هویدا؛ از رشد برند و تولید محتوا تا تبلیغات، سئو و بهبود عملکرد وبسایت. با فرایند همکاری و مسیر مشاوره آشنا شوید.",
-};
-export default function ServicesPage() {
+import { Consult, Hero } from "@/components/website/hero";
+import { Questions } from "@/components/website/questions";
+import { Steps } from "@/components/website/about";
+import listings from "@/content/listings.json";
+import { ConsultationLinks } from "@/components/website/consultation-links";
+import Selection from "@/features/services/selection";
+export const metadata = { title: "خدمات" };
+export default function Services() {
   return (
     <>
-      <ServicesHero />
-      <ServiceSelection />
-      <ServicesProcess />
-      <ServicesConsultation />
-      <FaqSection items={servicesQuestions} headingId="services-faq-title" />
+      <Hero
+        variant="services"
+        image="/assets/services.webp"
+        title="نرم‌افزار و زیرساخت، متناسب با کار شما"
+        description="از ساخت وب‌سایت و ابزارهای اختصاصی تا اتصال سامانه‌ها و راه‌اندازی تجهیزات و شبکه؛ نقطه شروع، نیاز واقعی کسب‌وکار شماست."
+      >
+        <Consult />
+      </Hero>
+      <Selection />
+      <Steps />
+      <aside className="consult-strip">
+        <div className="wrap">
+          <p>{listings.services}</p>
+          <div>
+            <h3>
+              با <span>هویدا</span> در تماس باشید
+            </h3>
+            <ConsultationLinks />
+          </div>
+        </div>
+      </aside>
+      <Questions page="services" />
     </>
   );
 }

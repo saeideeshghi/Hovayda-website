@@ -3,7 +3,23 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { chromium } from "@playwright/test";
-const prefix = "/Hovayda-website";
+const prefix = process.env.NEXT_PUBLIC_BASE_PATH || "/Hovayda-website";
+async function paths(type) {
+  const entries = JSON.parse(await readFile("src/content/" + type + ".json", "utf8"));
+  return entries.map(({ slug }) => (type === "projects" ? "portfolio" : type) + "/" + slug + "/");
+}
+const routes = [
+  "",
+  "services/",
+  "contact/",
+  "faq/",
+  "login/",
+  "articles/",
+  "portfolio/",
+  "about/",
+  ...(await paths("projects")),
+  ...(await paths("articles")),
+];
 const root = path.resolve("out");
 const types = {
   ".html": "text/html",
@@ -46,11 +62,29 @@ page.on("response", (response) => {
 try {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ["", "services/", "contact/", "faq/"]) {
+    console.log("Checking", routes.length, "pages at", width);
+    for (const route of routes) {
       const response = await page.goto(`http://127.0.0.1:3200${prefix}/${route}`);
       assert.equal(response.status(), 200);
       await page.evaluate(() => document.fonts.ready);
-      await page.waitForTimeout(500);
+      await page.evaluate(() => {
+        for (const image of document.images) image.loading = "eager";
+      });
+      await page.waitForFunction(() =>
+        Array.from(document.images).every((image) => image.complete),
+      );
+      if (route !== "login/") {
+        const toggle = page.getByRole("button", { name: "حالت تاریک" });
+        await toggle.click();
+        await page.waitForFunction(() => document.documentElement.dataset.theme === "dark");
+        assert.equal(
+          await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+          false,
+          route + " (dark)",
+        );
+        await toggle.click();
+        await page.waitForFunction(() => document.documentElement.dataset.theme === "light");
+      }
       const broken = await page
         .locator("img")
         .evaluateAll((imgs) =>
@@ -80,7 +114,7 @@ try {
   );
   assert.deepEqual(failures, []);
   console.log(
-    "PASS: 4 routes at desktop/mobile, fonts, images, overflow, client navigation and active menu; no browser/network errors.",
+    `PASS: ${routes.length} routes, desktop/mobile, themes, images, overflow and navigation.`,
   );
 } finally {
   await browser.close();
