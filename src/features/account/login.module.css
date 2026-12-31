@@ -1,6 +1,6 @@
 .page {
   --login-gold: #f8d838;
-  min-height: 100dvh;
+  min-height: calc(100dvh / var(--layout-scale));
   display: grid;
   place-items: center;
   padding: 2dvh 4.3%;

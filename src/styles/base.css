@@ -14,6 +14,7 @@
   font-display: swap;
 }
 :root {
+  --layout-scale: 1;
   color-scheme: light;
   --gold: #ffdc35;
   --teal: #156960;
@@ -52,6 +53,15 @@ html[data-theme="dark"] {
   --footer: #121517;
   --question-hover: #9ff9eb;
   --card-hover: #485255;
+}
+/* Keep the full navigation and page content at the same desktop scale. */
+@media screen and (min-width: 1101px) {
+  :root {
+    --layout-scale: 0.9;
+  }
+  body {
+    zoom: var(--layout-scale);
+  }
 }
 body {
   background: var(--canvas);
